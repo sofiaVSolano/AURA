@@ -168,34 +168,61 @@ verificar('Medios: peticiones por rangos (206)', await ev(`fetch('/__fixtures__/
 // 4d) AURA académica
 await ir('/academica', 2200);
 await foto('30-academica-ruta', true);
-verificar('Académica: 5 etapas en la ruta', (await ev(`document.querySelectorAll('ol[aria-label] > li').length`)) === 5);
-verificar('Académica: 26 temas enlazados', (await ev(`new Set([...document.querySelectorAll('a[href^="/academica/"]')].map(a=>a.getAttribute('href')).filter(h=>!h.includes('laboratorios') && !h.includes('tesis'))).size`)) === 26);
-verificar('Académica: un laboratorio por tema (26)', (await ev(`document.querySelectorAll('a[href^="/academica/laboratorios/"]').length`)) === 26);
-await ev(`document.querySelector('a[href="/academica/documento/resumen"]').click()`);
-await dormir(1600);
-verificar('Guía: título y plantilla completa (9 secciones)', await ev(`document.querySelector('h1')?.textContent === 'Resumen' && document.querySelectorAll('nav[aria-label="En esta guía"] a').length === 9`));
+verificar('Académica: 6 etapas en el orden de la plantilla', (await ev(`document.querySelectorAll('ol[aria-label] > li').length`)) === 6);
+verificar('Académica: 28 secciones en la ruta', (await ev(`document.querySelectorAll('[class*=temaTitulo]').length`)) === 28);
+// Debe coincidir con AVANCE_OBLIGATORIO en src/features/academica/datos/catalogoAcademico.ts
+const AVANCE_OBLIGATORIO = false;
+if (AVANCE_OBLIGATORIO) verificar('Avance obligatorio: solo la primera sección está abierta', (await ev(`document.body.textContent.split('(cerrado').length - 1`)) === 27);
+else verificar('Todas las secciones abiertas (avance obligatorio apagado)', (await ev(`document.body.textContent.split('(cerrado').length - 1`)) === 0);
+verificar('Académica: el botón lleva a la primera sección', (await ev(`!!document.querySelector('#ruta-seccion a[href="/academica/capitulo-1/idea"]')`)));
+await ir('/academica/capitulo-2/marco-teorico', 1800);
+if (AVANCE_OBLIGATORIO) verificar('Avance obligatorio: una sección futura se ve cerrada', await ev(`document.body.textContent.includes('Esta sección todavía está cerrada') && !!document.querySelector('a[href="/academica/capitulo-1/idea"]')`));
+else verificar('Una sección avanzada se abre sin terminar las anteriores', await ev(`!document.body.textContent.includes('Esta sección todavía está cerrada') && document.querySelector('h1')?.textContent === 'Fundamentos teóricos'`));
+await ir('/academica/capitulo-1/idea', 1800);
+verificar('Guía: título y plantilla completa (7 secciones)', await ev(`document.querySelector('h1')?.textContent === 'Contexto' && document.querySelectorAll('nav[aria-label="En esta guía"] a').length === 7`));
+verificar('Guía: imagen explicativa', await ev(`!!document.querySelector('#que-es figure svg[role=img] title')`));
+verificar('Guía: la práctica está dentro de la guía', await ev(`!!document.querySelector('#practica textarea')`));
+verificar('Guía: sin video de un minuto', await ev(`!document.body.textContent.includes('En un minuto')`));
+if (AVANCE_OBLIGATORIO) {
+  verificar('Avance obligatorio: la siguiente sección espera la práctica', await ev(`document.body.textContent.includes('Haz la práctica y marca la sección como terminada')`));
+  verificar('Avance obligatorio: «Terminé esta sección» bloqueado sin práctica', await ev(`[...document.querySelectorAll('label')].filter(l => l.textContent.includes('Terminé esta sección')).every(l => l.querySelector('input').disabled)`));
+} else verificar('Flecha a la siguiente sección disponible sin terminar', await ev(`!!document.querySelector('nav[aria-label="Guías"] a[href="/academica/capitulo-1/problema"]')`));
 await ev(`document.querySelector('details summary').click()`);
 await ev(`document.querySelectorAll('#ejemplo [role=button]')[2].focus()`);
 await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
 await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
 await dormir(300);
-verificar('Ejemplo desglosado: explica el fragmento elegido (con teclado)', await ev(`document.querySelector('#ejemplo [aria-live]')?.textContent.includes('Metodología')`));
+verificar('Ejemplo: explica la parte elegida (con teclado)', await ev(`document.querySelector('#ejemplo [aria-live]')?.textContent.includes('Contexto específico')`));
+await ev(`[...document.querySelectorAll('#ejemplo [role=tab]')].find((t) => t.textContent.includes('parte por parte')).click()`);
+await dormir(300);
+await ev(`[...document.querySelectorAll('#ejemplo button')].find((b) => b.textContent.startsWith('Siguiente:')).click()`);
+await dormir(300);
+verificar('Ejemplo guiado: avanza parte por parte', await ev(`document.querySelector('#ejemplo').textContent.includes('Parte 2 de 4') && document.querySelector('#ejemplo').textContent.includes('Qué debe tener la tuya')`));
+await ev(`[...document.querySelectorAll('#ejemplo [role=tab]')].find((t) => t.textContent.includes('tu tesis')).click()`);
+await dormir(300);
 verificar('Errores frecuentes: la alternativa empieza oculta (visualmente)', await ev(`getComputedStyle(document.querySelector('#alternativa-0')).display === 'none'`));
 await ev(`document.querySelector('#errores button[aria-expanded]').click()`);
 await dormir(300);
 verificar('Errores frecuentes: revela la alternativa (visible de verdad)', await ev(`getComputedStyle(document.querySelector('#alternativa-0')).display !== 'none' && document.querySelector('#alternativa-0').getBoundingClientRect().height > 0`));
-await ev(`[...document.querySelectorAll('label')].find(l => l.textContent.includes('Ya lo exploré')).click()`);
-await ev(`(() => { const t = document.querySelector('textarea'); const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(t, 'Reescribí mi resumen con resultados concretos.'); t.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+// Sin IA disponible, la práctica de escritura se termina guardando la versión propia
+await ev(`(() => { const t = document.querySelector('#practica textarea'); const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(t, Array.from({ length: 160 }, (_, i) => 'palabra' + i).join(' ')); t.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+await clicTexto('Guardar mi versión y terminar', 'button');
+await dormir(500);
+await ev(`[...document.querySelectorAll('label')].find(l => l.textContent.includes('Terminé esta sección')).click()`);
+await dormir(500);
+verificar('Avance obligatorio: al terminar se abre la siguiente sección', await ev(`!!document.querySelector('nav[aria-label="Guías"] a[href="/academica/capitulo-1/problema"]')`));
+await ev(`[...document.querySelectorAll('details > summary')].find((x) => x.textContent.includes('Tus notas')).click()`);
+await ev(`(() => { const t = [...document.querySelectorAll('details')].find((d) => d.querySelector('summary')?.textContent.includes('Tus notas')).querySelector('textarea'); const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set; set.call(t, 'Reescribí mi contexto con cifras citadas.'); t.dispatchEvent(new Event('input', { bubbles: true })); })()`);
 await clicTexto('Guardar avance');
 await dormir(400);
 verificar('Avance guardado', await ev(`document.body.textContent.includes('Avance guardado')`));
 await ev(`document.querySelector('#ejemplo').scrollIntoView()`);
 await dormir(600);
-await foto('31-guia-resumen');
+await foto('31-guia-contexto');
 await ir('/academica', 1600);
-verificar('Ruta refleja el tema explorado', await ev(`document.querySelector('a[href="/academica/documento/resumen"]').textContent.includes('(explorado)')`));
-await ir('/academica/planteamiento/idea', 1500);
-verificar('Guía en preparación se indica', await ev(`document.body.textContent.includes('Esta guía está en preparación')`));
+verificar('Ruta refleja la sección terminada', await ev(`document.querySelector('a[href="/academica/capitulo-1/idea"]')?.textContent.includes('(terminado)') && !!document.querySelector('a[href="/academica/capitulo-1/problema"]')`));
+await ir('/academica/capitulo-1/problema', 1800);
+verificar('Ejemplo: la figura se anuncia y se muestra con su rótulo', await ev(`document.querySelector('#ejemplo').textContent.includes('en la Figura 1') && document.querySelector('#ejemplo').textContent.includes('Fig. 1.')`));
 await ir('/academica/laboratorios/resumen', 1800);
 const antes = await ev(`[...document.querySelectorAll('ol li p:first-child')].map(p => p.textContent.slice(0, 20)).join('|')`);
 await ev(`document.querySelector('button[aria-label="Bajar el fragmento 1"]').click()`);
@@ -207,7 +234,9 @@ verificar('Ordenar: comentarios formativos con pistas', await ev(`document.body.
 await foto('32-lab-ordenar');
 await ir('/academica/laboratorios/objetivos', 1800);
 // Las opciones salen en orden aleatorio: se eligen por su texto completo.
-await ev(`const buenas = ['Describir los hábitos de lectura de los usuarios de la biblioteca municipal', 'Diseñar un prototipo de riego', 'Identificar las barreras']; [...document.querySelectorAll('input[type=radio]')].filter(i => buenas.some(b => i.closest('label').textContent.startsWith(b))).forEach(i => i.click())`);
+await clicTexto('Verbos que se pueden verificar', 'button');
+await dormir(400);
+await ev(`const buenas = ['Caracterizar el estado actual del uso de visión', 'Diseñar una arquitectura que integre la captura', 'Validar la herramienta con usuarios del laboratorio']; [...document.querySelectorAll('input[type=radio]')].filter(i => buenas.some(b => i.closest('label').textContent.startsWith(b))).forEach(i => i.click())`);
 await dormir(400);
 await clicTexto('Revisar', 'button');
 await dormir(600);
@@ -243,7 +272,7 @@ verificar('Móvil: página de video sin desbordamiento', await ev(SIN_CORTES));
 await ir('/academica', 2000);
 await foto('15-movil-academica');
 verificar('Móvil: ruta académica sin desbordamiento', await ev(SIN_CORTES));
-await ir('/academica/planteamiento/problema', 2000);
+await ir('/academica/capitulo-1/idea', 2000);
 await foto('16-movil-guia', true);
 verificar('Móvil: guía sin desbordamiento', await ev(SIN_CORTES));
 await ir('/academica/laboratorios/planteamiento', 2000);
@@ -263,7 +292,7 @@ verificar('Borrar todo vuelve al estado inicial', await ev(`document.body.textCo
 await ir('/emocional', 1800);
 verificar('Borrar todo también elimina guardados y aprendizajes', await ev(`!document.body.textContent.includes('Tus guardados')`));
 await ir('/academica', 1800);
-verificar('Borrar todo también elimina temas marcados y avances académicos', await ev(`!document.body.textContent.includes('(explorado)') && !document.body.textContent.includes('Tus avances recientes')`));
+verificar('Borrar todo también elimina temas marcados y avances académicos', await ev(`!document.body.textContent.includes('(terminado)') && !document.body.textContent.includes('Tus avances recientes')`));
 
 // 7) Datos corruptos en el navegador: error recuperable, nunca una pantalla rota
 await ev(`new Promise((ok, mal) => { const r = indexedDB.open('aura', 3); r.onsuccess = () => { const tx = r.result.transaction(['mi-aura', 'emocional'], 'readwrite'); tx.objectStore('mi-aura').put({ version: 99, basura: true }, 'estado'); tx.objectStore('emocional').put({ version: 1, guardados: ['<script>', 42], vistos: 'x', aprendizajes: [{}] }, 'estado'); tx.oncomplete = () => { r.result.close(); ok(true); }; tx.onerror = () => mal(tx.error); }; r.onerror = () => mal(r.error); })`);

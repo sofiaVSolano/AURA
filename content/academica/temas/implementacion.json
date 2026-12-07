@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "implementacion",
+  "titulo": "Requisitos y arquitectura",
+  "queEs": "Es la subsección «Procesos Técnicos y Diseño (ISO/IEC/IEEE 12207)» del capítulo 3. Abre con un párrafo que anuncia los procesos que se documentan y luego los desarrolla en orden: identificación de stakeholders, elicitación y especificación de requisitos (SRS), diseño de la arquitectura (decisiones ADR y vistas, como el modelo 4+1 o C4), diseño detallado (modelo de datos y UX/UI) y análisis de amenazas. Cada tabla y figura se anuncia antes de mostrarse.",
+  "paraQueSirve": "Demuestra que la herramienta se diseñó con criterios de ingeniería: cada componente responde a un requisito, cada decisión tiene alternativas evaluadas y la seguridad se pensó desde el diseño.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué procesos técnicos se documentan, en qué orden y con qué estándar se relacionan." },
+    { "elemento": "Stakeholders", "descripcion": "Los interesados con su rol, influencia e interés, en una tabla anunciada antes." },
+    { "elemento": "Elicitación de requisitos", "descripcion": "Técnicas usadas (entrevistas, encuestas, observación) y lo que se encontró." },
+    { "elemento": "Especificación de requisitos (SRS)", "descripcion": "Requisitos funcionales y no funcionales con id, prioridad y criterio de aceptación, en tablas anunciadas antes; el SRS completo va en el Anexo A." },
+    { "elemento": "Arquitectura y decisiones", "descripcion": "Decisiones ADR (contexto, alternativas, decisión, consecuencias) y las vistas de la arquitectura, en figuras anunciadas antes." },
+    { "elemento": "Diseño detallado", "descripcion": "Modelo de datos (diccionario en el Anexo B) y diseño de la interfaz, con sus figuras." },
+    { "elemento": "Análisis de amenazas", "descripcion": "El modelado de amenazas (por ejemplo, STRIDE) y sus controles, en una tabla anunciada antes." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Los procesos que siguen y su relación con ISO/IEC/IEEE 12207." },
+    { "paso": "Stakeholders y elicitación", "descripcion": "Quiénes son y qué se les preguntó." },
+    { "paso": "SRS", "descripcion": "Tablas de RF y RNF, anunciadas antes." },
+    { "paso": "Arquitectura", "descripcion": "ADRs y vistas, con sus figuras." },
+    { "paso": "Diseño detallado y amenazas", "descripcion": "Modelo de datos, UX/UI y STRIDE." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de los procesos técnicos de ECOS, condensado. Las tablas y figuras se anuncian antes de mostrarse.",
+    "seccion": "3.2 Procesos Técnicos y Diseño (ISO/IEC/IEEE 12207)",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Esta sección documenta los procesos técnicos de ISO/IEC/IEEE 12207 aplicados a ECOS: la identificación de los interesados, la obtención y especificación de los requisitos, el diseño de la arquitectura y el diseño detallado, cerrando con el análisis de amenazas.", "explicacion": "Anuncia los procesos y su orden." },
+      { "elemento": "Stakeholders", "subtitulo": "Identificación de Stakeholders", "texto": "La Tabla VII identifica los interesados del sistema con su rol, su influencia y su interés frente a ECOS.", "explicacion": "Tabla anunciada antes de mostrarse.", "parrafo": true, "tabla": { "numero": "VII", "titulo": "Identificación de stakeholders de ECOS", "columnas": ["Stakeholder", "Rol", "Influencia", "Interés"], "filas": [["Comunidad universitaria", "Usuaria", "Media", "Saber en qué caneca va cada residuo"], ["Oficina de gestión ambiental", "Patrocinadora", "Alta", "Datos de separación por punto"], ["Área de TI", "Operadora", "Media", "Despliegue seguro y mantenible"]] } },
+      { "elemento": "Elicitación de requisitos", "subtitulo": "Elicitación de Requisitos", "texto": "Se realizaron tres entrevistas con la oficina ambiental y una encuesta a 112 personas; el 68 % manifestó dudar al menos una vez por semana sobre la caneca correcta.", "explicacion": "Técnicas y hallazgos con cifras.", "parrafo": true },
+      { "elemento": "Especificación de requisitos (SRS)", "subtitulo": "Especificación de Requisitos de Software (SRS)", "texto": "La Tabla VIII presenta los requisitos funcionales principales; el SRS completo se encuentra en el Anexo A.", "explicacion": "Requisitos con id, prioridad y criterio, anunciados antes.", "parrafo": true, "tabla": { "numero": "VIII", "titulo": "Requisitos funcionales principales de ECOS", "columnas": ["Id", "Requisito", "Prioridad", "Criterio de aceptación"], "filas": [["RF-01", "Capturar una fotografía desde el navegador", "Alta", "Funciona en Android e iOS"], ["RF-03", "Clasificar el residuo e indicar la caneca", "Alta", "Respuesta en menos de 1 s"], ["RF-07", "Consultar el historial de consultas", "Media", "Filtra por fecha y punto"]] } },
+      { "elemento": "Arquitectura y decisiones", "subtitulo": "Diseño de la Arquitectura", "texto": "ADR-02 registra la decisión de servir el modelo con ONNX Runtime en CPU frente a PyTorch o un servicio en la nube, por su menor latencia sin GPU. La Figura 7 presenta la vista física resultante, con los contenedores desplegados mediante Docker Compose.", "explicacion": "Decisión con alternativas y la figura anunciada antes.", "parrafo": true, "figura": { "numero": "7", "titulo": "Vista física de ECOS: contenedores desplegados con Docker Compose.", "descripcion": "Navegador → nginx → aplicación web y API (FastAPI + ONNX Runtime) → PostgreSQL.", "dibujo": "ecos-vista-fisica" } },
+      { "elemento": "Diseño detallado", "subtitulo": "Diseño Detallado", "texto": "El modelo de datos se compone de cuatro tablas (consultas, puntos ecológicos, clases y reportes), cuyo diccionario se presenta en el Anexo B; la interfaz se diseñó en tres pantallas con contraste AA.", "explicacion": "Modelo de datos y UX/UI, con remisión al anexo.", "parrafo": true },
+      { "elemento": "Análisis de amenazas", "subtitulo": "Análisis de Amenazas y Diseño Seguro", "texto": "El modelado STRIDE identificó nueve amenazas; por ejemplo, ante la denegación de servicio por imágenes muy grandes se limitó el tamaño a 5 MB y la tasa a 30 solicitudes por minuto.", "explicacion": "Amenaza concreta con su control.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Diagramas que muestran componentes que no existen.", "prueba": "Generar los diagramas a partir de lo desplegado.", "porque": "El jurado contrasta los diagramas con el sistema." },
+    { "enLugarDe": "Requisitos sin criterio de aceptación.", "prueba": "Requisitos medibles («responde en menos de 1 s»).", "porque": "Sin criterio no se puede verificar en el capítulo 4." },
+    { "enLugarDe": "Tablas y figuras que aparecen sin mencionarse.", "prueba": "Anunciar cada una en el texto antes de mostrarla.", "porque": "Es una regla del documento y guía la lectura." }
+  ],
+  "recomendaciones": [
+    "Lleva una matriz de trazabilidad: requisito → componente → prueba.",
+    "Usa el modelo 4+1 o C4 para las vistas y guarda los archivos fuente de los diagramas.",
+    "Pon el SRS completo en el Anexo A y el diccionario de datos en el B."
+  ],
+  "dependeDe": [
+    "Qué tan formal debe ser el SRS (historias de usuario o IEEE 29148) lo acuerdas con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 3: Procesos Técnicos y Diseño (ISO/IEC/IEEE 12207)." }
+  ],
+  "laboratorio": "implementacion",
+  "relacionados": ["experimentacion", "despliegue", "anexos"]
+}

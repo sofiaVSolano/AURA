@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "propuesta",
+  "titulo": "Laboratorio de propuesta de solución",
+  "descripcion": "Escribe tu propuesta de solución y recibe una evaluación formativa con IA: falencias, fortalezas y cómo mejorar.",
+  "tema": "propuesta",
+  "actividades": [
+    {
+      "tipo": "redactar",
+      "id": "redacta",
+      "titulo": "Escribe tu propuesta de solución",
+      "consigna": "Escribe tu propuesta de solución con tus propias palabras (recomendado: 150 a 500 palabras). Tu AURA lo evaluará con IA: qué falta, qué falla y cómo mejorarlo. Tienes 2 evaluaciones, úsalas bien.",
+      "elemento": "propuesta de solución",
+      "palabrasMin": 150,
+      "palabrasMax": 500
+    }
+  ]
+}

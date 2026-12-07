@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "datos-y-resultados",
+  "titulo": "Resultados",
+  "queEs": "Son las secciones de resultados del capítulo 4. Cada una abre con un párrafo que dice qué pregunta responde (¿se construyó correctamente?, ¿responde a lo que el usuario necesita?) y luego presenta la evidencia. Aquí ya no se compara: se describe el mejor modelo con sus métricas, en texto y sin repetir gráficas, y se muestra que es el que se integra en la herramienta; después vienen la verificación, la validación, la seguridad y los impactos.",
+  "paraQueSirve": "Responde con evidencia a los objetivos (en especial OE3 y OE4): qué logró el modelo, cómo funciona la herramienta y qué tanto cumple los requisitos. Es la base de la discusión y las conclusiones.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué pregunta responde la sección y en qué niveles (modelos, requisitos, usuarios)." },
+    { "elemento": "Mejor modelo y sus métricas", "descripcion": "El modelo elegido en la evaluación, con sus métricas finales en prueba descritas en texto, y su confirmación como el modelo integrado. Sin curvas ni comparaciones." },
+    { "elemento": "Resultados de verificación", "descripcion": "Pruebas de software y estado de cada requisito, en una tabla anunciada antes." },
+    { "elemento": "Resultados de validación", "descripcion": "La prueba con usuarios: método, participantes, métricas y resultados." },
+    { "elemento": "Seguridad y estándares", "descripcion": "Resultados del análisis de seguridad y del cumplimiento de los estándares del capítulo 2." },
+    { "elemento": "Impactos", "descripcion": "Impactos técnicos, sociales, económicos, ambientales y éticos, distinguiendo lo demostrado de lo proyectado." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Qué pregunta responde la sección." },
+    { "paso": "El mejor modelo", "descripcion": "Sus métricas en texto y su integración en la herramienta." },
+    { "paso": "Verificación", "descripcion": "Pruebas y requisitos, con tabla anunciada antes." },
+    { "paso": "Validación y seguridad", "descripcion": "Usuarios, métricas, análisis de seguridad." },
+    { "paso": "Impactos", "descripcion": "Lo demostrado y lo proyectado." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de los resultados de ECOS, condensado. La tabla se anuncia antes de mostrarse; no se repiten gráficas del capítulo 3.",
+    "seccion": "4.1 Resultados de Verificación · 4.2 Resultados de Validación",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Esta sección responde a la pregunta de verificación —¿se construyó el sistema correctamente, conforme a lo especificado?— en dos niveles: el desempeño del modelo integrado y el cumplimiento de los requisitos especificados en la Sección 3.2.", "explicacion": "Dice qué pregunta responde y en qué niveles." },
+      { "elemento": "Mejor modelo y sus métricas", "texto": "El modelo integrado en ECOS es EfficientNet-B0, seleccionado en la fase de evaluación (Sección 3.1.2). Sobre las 630 imágenes de prueba alcanzó una exactitud de 0,91, una precisión macro de 0,90, un recall macro de 0,88 y un F1 macro de 0,89, superando el criterio de éxito de 0,85. La clase con menor desempeño fue «vidrio» (F1 = 0,79), que se confunde con «plástico» en envases transparentes.", "explicacion": "El mejor modelo descrito en texto, sin curvas ni comparaciones.", "parrafo": true },
+      { "elemento": "Resultados de verificación", "texto": "Se ejecutaron 64 pruebas unitarias y 12 de integración, con una cobertura del 78 %, y el tiempo de clasificación fue de 0,8 s en promedio (p95 = 1,3 s). La Tabla X presenta el estado de los requisitos funcionales principales.", "explicacion": "Cifras de pruebas y tabla anunciada antes.", "parrafo": true, "tabla": { "numero": "X", "titulo": "Estado de los requisitos funcionales principales", "columnas": ["Id", "Requisito", "Estado", "Evidencia"], "filas": [["RF-01", "Capturar fotografía", "Cumplido", "Prueba E2E en Android e iOS"], ["RF-03", "Clasificar e indicar caneca", "Cumplido", "p95 = 1,3 s"], ["RF-07", "Historial de consultas", "Parcial", "Falta el filtro por punto"]] } },
+      { "elemento": "Resultados de validación", "subtitulo": "Resultados de Validación", "texto": "Mientras la sección anterior responde si el sistema se construyó correctamente, esta responde si sirve a sus usuarios. Veinte personas usaron ECOS en dos puntos ecológicos: el 85 % depositó correctamente sus residuos, frente al 52 % sin la herramienta, y la usabilidad obtuvo 81 puntos en la escala SUS.", "explicacion": "Apertura propia de la sección y resultados con usuarios.", "parrafo": true },
+      { "elemento": "Seguridad y estándares", "subtitulo": "Evaluación de la Seguridad y Estándares", "texto": "Los nueve controles del análisis STRIDE se verificaron en pruebas y la auditoría de dependencias encontró dos vulnerabilidades moderadas, ya corregidas.", "explicacion": "Seguridad con evidencia concreta.", "parrafo": true },
+      { "elemento": "Impactos", "subtitulo": "Análisis de Impactos de la Solución", "texto": "En lo ambiental, la mejora observada en la separación reduciría el material aprovechable contaminado, un impacto aún proyectado que depende de su uso sostenido; en lo ético, la aplicación no recoge datos personales y elimina las fotografías a los 30 días.", "explicacion": "Distingue lo demostrado de lo proyectado.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Repetir la tabla comparativa y las curvas de pérdida de todos los modelos.", "prueba": "Describir solo el mejor modelo y remitir a la sección del capítulo 3.", "porque": "La comparación pertenece a la metodología." },
+    { "enLugarDe": "Reportar un modelo distinto al que corre en la herramienta.", "prueba": "Verificar que modelo, versión y cifras coincidan con lo desplegado.", "porque": "El jurado puede pedir la demostración." },
+    { "enLugarDe": "Mostrar una tabla sin mencionarla antes.", "prueba": "«La Tabla X presenta…» y después la tabla.", "porque": "Toda tabla se anuncia antes de mostrarse." }
+  ],
+  "recomendaciones": [
+    "Revisa que cada cifra coincida con la del resumen y las conclusiones.",
+    "Menciona dónde falla el modelo: da credibilidad.",
+    "Reporta lo que realmente se probó; lo pendiente se declara como limitación."
+  ],
+  "dependeDe": [
+    "Qué tan profunda debe ser la validación con usuarios lo acuerdas con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 4: Verificación, Validación, Seguridad y Estándares, e Impactos." }
+  ],
+  "laboratorio": "datos-y-resultados",
+  "relacionados": ["experimentacion", "discusion", "conclusiones"]
+}

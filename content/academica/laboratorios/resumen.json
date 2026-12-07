@@ -9,40 +9,40 @@
       "tipo": "ordenar",
       "id": "ordenar-fragmentos",
       "titulo": "Ordena los fragmentos",
-      "consigna": "Estos fragmentos forman un resumen, pero están desordenados. Muévelos hasta que la lectura avance con lógica.",
+      "consigna": "Estos fragmentos forman un resumen de Ingeniería de Sistemas, pero están desordenados. Ordénalos según las cinco partes que pide el programa.",
       "items": [
         {
           "id": "resultados",
-          "texto": "La versión con recordatorios aumentó la asistencia a tutorías en un 35 % frente al semestre anterior.",
-          "pista": "Los resultados necesitan que antes se sepa qué se hizo y cómo."
+          "texto": "El modelo XGBoost obtuvo el mejor desempeño, con un F1 de 0,84 en prueba, y se integró en un tablero web que la oficina de bienestar usó durante un semestre.",
+          "pista": "Las cifras del mejor modelo y de la herramienta van después de explicar cómo se hizo."
         },
         {
-          "id": "problema",
-          "texto": "Menos de la mitad de los estudiantes de primer semestre asiste a las tutorías de matemáticas que ofrece la universidad.",
-          "pista": "El problema suele ir primero: sitúa al lector antes de todo lo demás."
+          "id": "contexto-general",
+          "texto": "La deserción en los primeros semestres es uno de los principales retos de las universidades colombianas y afecta tanto a los estudiantes como a las instituciones.",
+          "pista": "El contexto general abre el resumen: sitúa al lector antes del problema puntual."
         },
         {
-          "id": "conclusion",
-          "texto": "Los recordatorios personalizados son una estrategia de bajo costo para mejorar el uso de las tutorías.",
-          "pista": "La conclusión interpreta los resultados, así que va después de ellos."
+          "id": "conclusiones",
+          "texto": "Un modelo predictivo integrado en una herramienta de uso diario permite a bienestar intervenir antes, aunque su precisión depende de la calidad de los registros académicos.",
+          "pista": "Lo que significan los resultados cierra el resumen."
         },
         {
-          "id": "metodo",
-          "texto": "Se envió durante ocho semanas un recordatorio semanal por mensaje a 210 estudiantes y se registró su asistencia.",
-          "pista": "El método explica cómo se buscó el objetivo: va tras el objetivo y antes de los resultados."
+          "id": "metodologia",
+          "texto": "Siguiendo las fases de CRISP-ML(Q) y Scrum, se prepararon datos de 3.100 estudiantes y se compararon tres modelos: regresión logística, bosque aleatorio y XGBoost.",
+          "pista": "El método va después del contexto específico y antes de los resultados."
         },
         {
-          "id": "objetivo",
-          "texto": "Este trabajo evaluó si los recordatorios personalizados aumentan la asistencia a las tutorías.",
-          "pista": "El objetivo responde al problema y anticipa el método."
+          "id": "contexto-especifico",
+          "texto": "En la Facultad de Ingeniería, la alerta de riesgo llega cuando el estudiante ya reprobó; por eso este trabajo desarrolló una herramienta web que predice el riesgo de deserción desde la cuarta semana.",
+          "pista": "El problema concreto y la herramienta propuesta vienen justo después del contexto general."
         }
       ],
       "ordenEsperado": [
-        "problema",
-        "objetivo",
-        "metodo",
+        "contexto-general",
+        "contexto-especifico",
+        "metodologia",
         "resultados",
-        "conclusion"
+        "conclusiones"
       ],
       "nota": "Es el orden más habitual. Algunos resúmenes estructurados usan subtítulos y otras instituciones aceptan variaciones."
     },
@@ -126,10 +126,10 @@
       "tipo": "redactar",
       "id": "redacta",
       "titulo": "Escribe tu resumen",
-      "consigna": "Escribe tu resumen con tus propias palabras (recomendado: 150 a 250 palabras). Tu AURA lo evaluará con IA: qué falta, qué falla y cómo mejorarlo. Tienes 2 evaluaciones, úsalas bien.",
+      "consigna": "Escribe tu resumen en las cinco partes que pide el programa: contexto general, contexto específico, metodología, resultados y conclusiones (recomendado: 150 a 300 palabras). Tu AURA lo evaluará con IA: qué falta, qué falla y cómo mejorarlo. Tienes 2 evaluaciones, úsalas bien.",
       "elemento": "resumen",
       "palabrasMin": 150,
-      "palabrasMax": 250
+      "palabrasMax": 300
     }
   ]
 }

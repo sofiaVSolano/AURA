@@ -1,16 +1,16 @@
 {
   "version": 1,
   "id": "idea",
-  "titulo": "Laboratorio de la idea",
-  "descripcion": "Escribe tu idea de proyecto y recibe una evaluación formativa con IA: falencias, fortalezas y cómo mejorar.",
+  "titulo": "Laboratorio de contexto",
+  "descripcion": "Escribe el contexto de tu trabajo y recibe una evaluación formativa con IA.",
   "tema": "idea",
   "actividades": [
     {
       "tipo": "redactar",
       "id": "redacta",
-      "titulo": "Escribe tu idea de proyecto",
-      "consigna": "Escribe tu idea de proyecto con tus propias palabras (recomendado: 80 a 250 palabras). Tu AURA lo evaluará con IA: qué falta, qué falla y cómo mejorarlo. Tienes 2 evaluaciones, úsalas bien.",
-      "elemento": "idea de proyecto",
+      "titulo": "Escribe tu contexto",
+      "consigna": "Escribe el contexto de tu trabajo en sus dos partes: contexto general y contexto específico, con cifras citadas (recomendado: 80 a 250 palabras). Tu AURA lo evaluará con IA. Tienes 2 evaluaciones, úsalas bien.",
+      "elemento": "contexto",
       "palabrasMin": 80,
       "palabrasMax": 250
     }

@@ -33,8 +33,8 @@ const RUTAS = [
   '/emocional/tengo-miedo',
   '/emocional/tengo-miedo/hablar-en-publico',
   '/academica',
-  '/academica/documento/resumen',
-  '/academica/planteamiento/idea',
+  '/academica/capitulo-1/idea',
+  '/academica/capitulo-1/problema',
   '/academica/laboratorios/resumen',
   '/academica/laboratorios/sustentacion',
   '/recursos',
@@ -137,7 +137,7 @@ verificar('Primer Tab: «Saltar al contenido»', await ev(`document.activeElemen
 await tecla('Enter', 'Enter', 13);
 await dormir(300);
 verificar('Enter lleva el foco al contenido principal', await ev(`document.activeElement?.id === 'contenido' || location.hash === '#contenido'`));
-await ir('/academica/documento/resumen', 1600);
+await ir('/academica/capitulo-1/idea', 1600);
 const sinFoco = [];
 for (let i = 0; i < 25; i++) {
   await tecla('Tab', 'Tab', 9);
@@ -184,7 +184,7 @@ const METRICAS = `new Promise((ok) => {
     });
   }, 7000);
 })`;
-for (const ruta of ['/', '/emocional', '/academica', '/academica/documento/resumen', '/mi-aura']) {
+for (const ruta of ['/', '/emocional', '/academica', '/academica/capitulo-1/idea', '/mi-aura']) {
   await cdp('Network.clearBrowserCache');
   await ir(ruta, 300);
   const m = await ev(METRICAS);

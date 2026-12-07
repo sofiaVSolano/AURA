@@ -22,6 +22,58 @@ export interface Ruta {
   etapas: EtapaRuta[];
 }
 
+// — Ejemplo completo de una guía —
+/** Tabla comparativa que se muestra dentro del ejemplo (el texto la anuncia antes). */
+export interface TablaEjemplo {
+  /** Rótulo, sin número: «TABLA II.» lo pone la vista. */
+  titulo: string;
+  numero: string;
+  columnas: string[];
+  filas: string[][];
+}
+/** Figura dentro del ejemplo (el texto la anuncia antes), con su rótulo debajo. */
+export interface FiguraEjemplo {
+  titulo: string;
+  numero: string;
+  /** Lo que muestra la figura: es su texto alternativo (y el marco, si no tiene dibujo). */
+  descripcion: string;
+  /** Dibujo real de la figura (componentes/FigurasEcos.tsx). */
+  dibujo?: string;
+}
+export interface FragmentoEjemplo {
+  elemento: string;
+  texto: string;
+  explicacion: string;
+  /** Empieza un párrafo nuevo. */
+  parrafo?: boolean;
+  /** Título en negrita que abre el fragmento (como los subtemas en negrita de la tesis). */
+  subtitulo?: string;
+  tabla?: TablaEjemplo;
+  figura?: FiguraEjemplo;
+  /** Viñetas: en documentos, lista; en diapositivas, bloques numerados. */
+  puntos?: string[];
+  /** Código tal como se escribe (por ejemplo, una entrada de bibs/sample.bib). */
+  codigo?: string;
+  /** Entradas de la bibliografía tal como las compone biblatex-ieee: «[n] …»; _texto_ va en cursiva. */
+  referencias?: string[];
+  /** Cifra destacada de una diapositiva. */
+  cifra?: { valor: string; texto: string };
+  /** Número de la diapositiva real en la sustentación de ejemplo (descargas/ecos-sustentacion-ejemplo.pptx). */
+  diapositiva?: number;
+}
+/** Cómo se ve el ejemplo: hoja de la tesis, diapositivas o conversación con el jurado. */
+export const FORMATOS_EJEMPLO = ['documento', 'diapositivas', 'conversacion'] as const;
+export type FormatoEjemplo = (typeof FORMATOS_EJEMPLO)[number];
+export interface EjemploGuia {
+  contexto: string;
+  formato?: FormatoEjemplo;
+  /** Título de la sección en la hoja (por defecto, el de la guía). */
+  seccion?: string;
+  /** En `conversacion`: la pregunta del jurado. */
+  pregunta?: string;
+  fragmentos: FragmentoEjemplo[];
+}
+
 // — Guía de un tema (content/academica/temas/<tema>.json) —
 export interface Guia {
   version: 1;
@@ -31,7 +83,8 @@ export interface Guia {
   paraQueSirve: string;
   queDebeIncluir: Array<{ elemento: string; descripcion: string }>;
   comoSeOrganiza: Array<{ paso: string; descripcion: string }>;
-  ejemplo: { contexto: string; fragmentos: Array<{ elemento: string; texto: string; explicacion: string }> };
+  /** Ejemplo completo: un fragmento por cada parte de `queDebeIncluir` (mismo nombre, mismo color). */
+  ejemplo: EjemploGuia;
   erroresFrecuentes: Array<{ enLugarDe: string; prueba: string; porque: string }>;
   recomendaciones: string[];
   /** Normas que cambian según institución, disciplina o estilo de citación (nunca universales). */

@@ -162,7 +162,7 @@ const ETAPA_TEXTO_MAS_LARGO = ETAPAS.reduce(
   { k: 0, largo: -1 },
 ).k;
 
-const TITULAR = 'Acompañamiento para tu proyecto de grado.'.split(' ');
+const TITULAR = 'Escribe tu proyecto de grado.'.split(' ');
 
 /* ————————————————————————————————————————————————————————————————
    1 · Cosmos: tu AURA en 3D (en tus colores). Se usa dos veces: en la portada
@@ -264,7 +264,9 @@ function Cosmos({
       {enPortada && (
       <section ref={portada} className={estilos.portada} aria-labelledby="titulo-inicio">
         <div ref={portadaTexto} className={estilos.portadaTexto}>
-          {nacida && <p className={estilos.saludo}>Hola de nuevo. {nombre} te estaba esperando.</p>}
+          <p className={estilos.saludo}>
+            {nacida ? `Hola de nuevo. ${nombre} te estaba esperando.` : 'Para estudiantes de Ingeniería de Sistemas · USB Cali'}
+          </p>
           <h1 id="titulo-inicio" className={estilos.titular}>
             {TITULAR.map((palabra, i) => (
               <Fragment key={i}>
@@ -274,7 +276,7 @@ function Cosmos({
               </Fragment>
             ))}
           </h1>
-          <p className={estilos.bajada}>Guías paso a paso para escribirlo y videos breves para los días difíciles.</p>
+          <p className={estilos.bajada}>Guías paso a paso, de la idea a la sustentación, y apoyo para los días difíciles.</p>
           <div className={estilos.acciones}>
             <AccionPrincipal nacida={nacida} nombre={nombre} sesionActiva={sesionActiva} />
           </div>
@@ -362,9 +364,9 @@ function AccionPrincipal({ nacida, nombre, sesionActiva }: { nacida: boolean; no
    de la portada (antes, este mapa aparecía recién al final).
    ———————————————————————————————————————————————————————————————— */
 const SECCIONES = [
-  { to: '/academica', titulo: 'AURA académica', texto: 'Guías, ejemplos y ejercicios para cada parte de tu proyecto, de la idea a la sustentación.' },
-  { to: '/emocional', titulo: 'AURA emocional', texto: 'Videos breves para cuando sientes miedo, cansancio o frustración con tu proyecto.' },
-  { to: '/mi-aura', titulo: 'Mi AURA', texto: 'Un personaje que crece con cada guía, video o práctica que completas.' },
+  { to: '/academica', titulo: 'Guías para escribirlo', texto: 'Cada parte del documento, con ejemplos y práctica.' },
+  { to: '/emocional', titulo: 'Apoyo emocional', texto: 'Videos cortos para el miedo, el cansancio o la frustración.' },
+  { to: '/mi-aura', titulo: 'Tu progreso', texto: 'Un personaje que crece mientras avanzas.' },
 ] as const;
 
 function QueEncuentras() {
@@ -448,6 +450,16 @@ function MundoAcademico() {
           <div className={estilos.academicaTexto}>
             <h2 className={estilos.academicaTitulo}>Tu proyecto de grado, etapa por etapa.</h2>
             <div className={estilos.academicaCuerpo}>
+              {/* El índice del cuaderno: las etapas se despliegan como pestañas escalonadas */}
+              <ol className={estilos.indice} aria-hidden="true">
+                {ruta.etapas.map((etapa, k) => (
+                  <li key={etapa.id} data-tono={k === ruta.etapas.length - 1 ? 'final' : k % 3} style={{ '--k': k } as CSSProperties}>
+                    <span className={estilos.indiceNumero}>{dosCifras(k + 1)}</span>
+                    <span className={estilos.indiceTitulo}>{etapa.titulo}</span>
+                    <span className={estilos.indiceTemas}>{etapa.temas.length} temas</span>
+                  </li>
+                ))}
+              </ol>
               <p>
                 {ruta.etapas.length} etapas y {totalTemas} temas, cada uno con su guía y ejemplos.
               </p>
@@ -492,7 +504,6 @@ function MundoAcademico() {
                     </span>
                   </div>
                   <h3 className={estilos.paginaTitulo}>{etapa.titulo}</h3>
-                  <p className={estilos.paginaTexto}>{etapa.descripcion}</p>
                   {etapa.temas[0] && (
                     <Link to={rutaTema({ etapa, tema: etapa.temas[0] })} viewTransition className={estilos.paginaEnlace}>
                       Empezar por «{etapa.temas[0].titulo}» <Icono nombre="flecha" tamano={18} />
@@ -509,56 +520,123 @@ function MundoAcademico() {
 }
 
 /* ————————————————————————————————————————————————————————————————
-   3 · Mundo emocional: vuelve la noche. Las emociones giran en un
-   carrusel 3D que avanza con el scroll; la del frente se presenta.
+   3 · Mundo emocional: vuelve la noche. Las emociones forman un
+   carrusel 3D que la persona gira (deslizar, flechas, teclado o tocar
+   una esfera lateral). El scroll sigue bajando la página: el carrusel
+   no lo secuestra, así no parece el final.
    ———————————————————————————————————————————————————————————————— */
 function MundoEmocional() {
   const categorias = catalogoEmocional.categorias;
-  const anillo = useRef<HTMLDivElement>(null);
+  const n = categorias.length;
   const portada = useRef<HTMLDivElement>(null);
-  const [frente, setFrente] = useState(0);
-  const frenteRef = useRef(0);
-  const paso = 360 / categorias.length;
+  // Índice continuo (no se envuelve): el anillo siempre gira por el camino corto
+  const [indice, setIndice] = useState(0);
+  const frente = ((indice % n) + n) % n;
+  const paso = 360 / n;
+  const arrastre = useRef<{ x: number; y: number; movido: boolean } | null>(null);
 
-  const alProgreso = (p: number) => {
-    portada.current?.style.setProperty('--p', p.toFixed(4));
-    const giro = -tramo(p, 0.3, 1) * 360 * ((categorias.length - 1) / categorias.length);
-    anillo.current?.style.setProperty('--giro', `${giro}deg`);
-    const k = (Math.round(-giro / paso) + categorias.length) % categorias.length;
-    if (k !== frenteRef.current) {
-      frenteRef.current = k;
-      setFrente(k);
-    }
-  };
+  const girar = (delta: number) => setIndice((v) => v + delta);
+  /** Distancia más corta (con signo) desde la del frente hasta la emoción k. */
+  const hasta = (k: number) => ((((k - frente) % n) + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
 
   const actual = categorias[frente];
   return (
-    <TransicionTinta desde="academico" hacia="emocional" alto={420} cubreEn={0.22} etiqueta="AURA emocional" alProgreso={alProgreso}>
+    <TransicionTinta
+      desde="academico"
+      hacia="emocional"
+      alto={240}
+      cubreEn={0.4}
+      etiqueta="AURA emocional"
+      alProgreso={(p) => portada.current?.style.setProperty('--p', p.toFixed(4))}
+    >
       <div ref={portada} className={estilos.emocional}>
         <h2 className={estilos.emocionalTitulo}>{catalogoEmocional.pregunta}</h2>
-        <div className={estilos.escenario}>
-          <div ref={anillo} className={estilos.anillo} style={{ '--n': categorias.length } as CSSProperties}>
-            {categorias.map((c, i) => (
-              <Link
-                key={c.id}
-                to={`/emocional/${c.id}`}
-                viewTransition
-                className={estilos.emocion}
-                data-frente={i === frente || undefined}
-                style={{ '--angulo': `${i * paso}deg` } as CSSProperties}
-              >
-                <Orbe matiz={c.matiz} tamano={150} className={estilos.emocionOrbe} />
-                <span className={estilos.emocionNombre}>{c.nombre}</span>
-              </Link>
-            ))}
+        <div
+          className={estilos.escenario}
+          onPointerDown={(e) => {
+            arrastre.current = { x: e.clientX, y: e.clientY, movido: false };
+          }}
+          onPointerUp={(e) => {
+            const a = arrastre.current;
+            if (!a) return;
+            const dx = e.clientX - a.x;
+            // Solo un gesto claramente horizontal gira; el vertical es scroll normal
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(e.clientY - a.y) * 1.2) {
+              a.movido = true;
+              girar(dx < 0 ? 1 : -1);
+            }
+          }}
+          onPointerCancel={() => {
+            arrastre.current = null;
+          }}
+          onClickCapture={(e) => {
+            // Un deslizamiento no debe abrir la emoción sobre la que empezó
+            if (arrastre.current?.movido) e.preventDefault();
+            arrastre.current = null;
+          }}
+        >
+          <div className={estilos.anillo} style={{ '--n': n, '--giro': `${-indice * paso}deg` } as CSSProperties}>
+            {categorias.map((c, i) => {
+              const alFrente = i === frente;
+              return (
+                <Link
+                  key={c.id}
+                  to={`/emocional/${c.id}`}
+                  viewTransition
+                  className={estilos.emocion}
+                  data-frente={alFrente || undefined}
+                  tabIndex={alFrente ? 0 : -1}
+                  aria-label={alFrente ? `Entrar a «${c.nombre}»` : `Mostrar «${c.nombre}»`}
+                  style={{ '--angulo': `${i * paso}deg` } as CSSProperties}
+                  onClick={(e) => {
+                    // Tocar una esfera lateral la trae al frente; la del frente entra
+                    if (alFrente) return;
+                    e.preventDefault();
+                    girar(hasta(i));
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      girar(e.key === 'ArrowRight' ? 1 : -1);
+                    }
+                  }}
+                >
+                  <Orbe matiz={c.matiz} tamano={150} className={estilos.emocionOrbe} />
+                  <span className={estilos.emocionNombre} aria-hidden="true">
+                    {c.nombre}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
-        {actual && (
-          <p key={actual.id} className={estilos.emocionDescripcion} aria-live="polite">
-            {actual.descripcion}
-          </p>
-        )}
-        <p className={estilos.privacidad}>Tu elección no se guarda. AURA acompaña; no reemplaza la atención profesional.</p>
+
+        <div className={estilos.mando}>
+          <button type="button" className={estilos.flechaMando} data-sentido="atras" onClick={() => girar(-1)} aria-label="Emoción anterior">
+            <Icono nombre="flecha" tamano={22} />
+          </button>
+          {actual && (
+            <div key={actual.id} className={estilos.frenteTexto} aria-live="polite">
+              <Link to={`/emocional/${actual.id}`} viewTransition className={estilos.frenteNombre}>
+                {actual.nombre}
+              </Link>
+              <p className={estilos.emocionDescripcion}>{actual.descripcion}</p>
+            </div>
+          )}
+          <button type="button" className={estilos.flechaMando} onClick={() => girar(1)} aria-label="Emoción siguiente">
+            <Icono nombre="flecha" tamano={22} />
+          </button>
+        </div>
+
+        <div className={estilos.pie}>
+          <ol className={estilos.puntos} aria-hidden="true">
+            {categorias.map((c, i) => (
+              <li key={c.id} data-actual={i === frente || undefined} style={{ '--matiz': c.matiz } as CSSProperties} />
+            ))}
+          </ol>
+          <p className={estilos.pistaGiro}>Desliza para ver cada emoción. Toca la del centro para entrar.</p>
+          <p className={estilos.privacidad}>Tu elección no se guarda.</p>
+        </div>
       </div>
     </TransicionTinta>
   );
@@ -601,7 +679,7 @@ function Cierre({ nacida, preferencias, etapa }: { nacida: boolean; preferencias
             {nacida ? `${nombre} sigue aquí.` : 'No tienes que hacerlo a ciegas.'}
           </h2>
           <p className={estilos.cierreBajada}>
-            {nacida ? 'Cada paso que das la hace crecer. Las pausas nunca restan.' : 'Empieza cuando quieras y avanza a tu ritmo.'}
+            {nacida ? 'Cada paso que das la hace crecer.' : 'Empieza cuando quieras y avanza a tu ritmo.'}
           </p>
           <AccionPrincipal nacida={nacida} nombre={nombre} sesionActiva={sesion.activa} />
         </div>

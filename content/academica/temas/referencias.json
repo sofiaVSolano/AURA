@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "referencias",
+  "titulo": "Referencias (IEEE)",
+  "queEs": "La plantilla compone las referencias en estilo IEEE con biblatex y biber: guardas cada fuente en bibs/sample.bib, la citas en el texto con \\cite{clave} y al final aparecen, bajo «Referencias Bibliográficas», numeradas [1], [2]… en el orden en que las citas. Solo salen las que citas, y el formato lo pone la plantilla, no tú.",
+  "paraQueSirve": "Reconoce las fuentes, respalda tus afirmaciones y permite al jurado verificar de dónde viene cada concepto, dato o trabajo comparado.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Entrada en sample.bib",
+      "descripcion": "El tipo correcto (@article, @inproceedings, @book, @misc) y todos sus campos: autores, título, revista o congreso, volumen, número, páginas, año y DOI; si es una página o un dataset, url y urldate."
+    },
+    {
+      "elemento": "Cita en el texto",
+      "descripcion": "\\cite{clave} justo después de la idea o el dato tomado. El número sale entre corchetes y puede hacer de sustantivo: «en [4] se señala…», «Rueda et al. [4]»."
+    },
+    {
+      "elemento": "Referencia en la bibliografía",
+      "descripcion": "Lo que compone la plantilla: iniciales y apellido, «y» antes del último autor, título entre comillas «», revista o congreso en cursiva, vol., n.º, págs., año y DOI; con más de seis autores, los tres primeros y et al."
+    },
+    {
+      "elemento": "Fuentes web y datasets",
+      "descripcion": "Con url y urldate, la plantilla añade «Consultado [fecha]. Disponible en: [enlace]». Sin año, escribe s.f."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Exporta desde la fuente",
+      "descripcion": "IEEE Xplore, Scopus, Google Scholar o Zotero exportan BibTeX; pégalo en bibs/sample.bib."
+    },
+    {
+      "paso": "Revisa la entrada",
+      "descripcion": "Completa los campos que falten, protege con llaves las siglas del título ({PRISMA}, {YOLO}) para que no se vuelvan minúsculas y usa una clave legible (autor+año)."
+    },
+    {
+      "paso": "Cita en el texto",
+      "descripcion": "\\cite{clave}, o varias a la vez con \\cite{a,b}; el número sale en el orden en que aparece por primera vez."
+    },
+    {
+      "paso": "Compila y revisa el PDF",
+      "descripcion": "latexmk corre biber solo; si ves [?] o la clave en negrita, falta compilar o la clave está mal escrita. Mira la lista final: ahí se notan los campos vacíos."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Así queda en la tesis de ECOS, con el mismo formato que genera la plantilla (biblatex-ieee en español). Cada color es una parte.",
+    "seccion": "Referencias Bibliográficas",
+    "fragmentos": [
+      {
+        "elemento": "Entrada en sample.bib",
+        "texto": "En bibs/sample.bib se guarda la fuente con su tipo, sus campos y una clave legible; la sigla va entre llaves para que conserve las mayúsculas.",
+        "codigo": "@inproceedings{tan2019efficientnet,\n  author    = {Tan, Mingxing and Le, Quoc V.},\n  title     = {{EfficientNet}: Rethinking Model Scaling for\n               Convolutional Neural Networks},\n  booktitle = {Proc. 36th International Conference on\n               Machine Learning (ICML)},\n  pages     = {6105--6114},\n  year      = {2019}\n}",
+        "explicacion": "Es un artículo de congreso, por eso @inproceedings; el nombre del congreso empieza con «Proc.» y las páginas van con doble guion."
+      },
+      {
+        "elemento": "Cita en el texto",
+        "texto": "En el capítulo 2 se escribe «EfficientNet escala de forma conjunta la profundidad, el ancho y la resolución de la red \\cite{tan2019efficientnet}», y en el PDF se lee «…de la red [27]». Si nombras a los autores, el número va después: «Tan y Le [27] proponen…»; y en una revisión, «en [8] se recomienda…».",
+        "explicacion": "La cita va justo después de lo que se toma de la fuente, y el número entre corchetes se lee como parte de la frase; nunca «(Tan y Le, 2019)».",
+        "parrafo": true
+      },
+      {
+        "elemento": "Referencia en la bibliografía",
+        "texto": "Al compilar, la plantilla la compone en la lista final con su número, junto a las demás según el tipo:",
+        "referencias": [
+          "[8] M. J. Page, J. E. McKenzie, P. M. Bossuyt et al., «The PRISMA 2020 statement: an updated guideline for reporting systematic reviews», _BMJ_, vol. 372, n71, 2021. DOI: 10.1136/bmj.n71",
+          "[26] D. J. Anderson, _Kanban: Successful Evolutionary Change for Your Technology Business_. Sequim, WA, USA: Blue Hole Press, 2010.",
+          "[27] M. Tan y Q. V. Le, «EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks», en _Proc. 36th International Conference on Machine Learning (ICML)_, 2019, págs. 6105-6114."
+        ],
+        "explicacion": "Artículo de revista, libro y congreso: iniciales y apellido, «y» antes del último autor, títulos de artículo entre «» y revista, libro o congreso en cursiva. PRISMA tiene más de seis autores: salen los tres primeros y et al.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Fuentes web y datasets",
+        "texto": "El dataset y la documentación que se usaron también se citan, con la fecha en que se consultaron:",
+        "referencias": [
+          "[28] G. Thung y M. Yang, _TrashNet: Dataset of images of trash_, 2016. Consultado 12 de ago. de 2026. Disponible en: https://github.com/garythung/trashnet",
+          "[29] COCO Consortium. «COCO: Common Objects in Context — Detection Evaluation», Consultado 16 de jul. de 2026. Disponible en: https://cocodataset.org/#detection-eval"
+        ],
+        "explicacion": "Con url y urldate en la entrada, la plantilla escribe «Consultado» y «Disponible en:» en español; un autor institucional va entre llaves dobles: {{COCO Consortium}}.",
+        "parrafo": true
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Escribir las referencias a mano al final del documento.",
+      "prueba": "Guardarlas en sample.bib y citarlas con \\cite.",
+      "porque": "biblatex las numera y les da formato IEEE; a mano se descuadran la numeración y el formato."
+    },
+    {
+      "enLugarDe": "Citar en estilo APA: «(García, 2021)» o «García et al. (2021)».",
+      "prueba": "El número entre corchetes: «[12]» o «García et al. [12]».",
+      "porque": "El estilo del programa es IEEE, numérico."
+    },
+    {
+      "enLugarDe": "Entradas incompletas: sin DOI, sin páginas o una web sin urldate.",
+      "prueba": "Completar los campos antes de compilar.",
+      "porque": "La plantilla solo puede mostrar lo que tiene la entrada; los vacíos se notan en la lista final."
+    },
+    {
+      "enLugarDe": "Títulos con siglas sin llaves, que salen «Yolo» o «prisma».",
+      "prueba": "Proteger las siglas: {YOLO}, {PRISMA}, {HVAC}.",
+      "porque": "El estilo puede cambiar las mayúsculas del título."
+    },
+    {
+      "enLugarDe": "Citar una cosa y referenciar otra (por ejemplo, «versión 7» y la referencia dice «versión 4»).",
+      "prueba": "Revisar que cada referencia corresponda a lo que se afirma, o aclararlo en la nota de la entrada.",
+      "porque": "Los jurados revisan referencias al azar."
+    }
+  ],
+  "recomendaciones": [
+    "Usa Zotero con exportación a BibTeX para no perder fuentes.",
+    "Cita también el software, las librerías y los datasets que usaste (PyTorch, TrashNet…), con url y urldate.",
+    "Antes de entregar, lee la lista «Referencias Bibliográficas» del PDF: campos vacíos, siglas en minúscula, duplicados o una fuente que ya no citas."
+  ],
+  "dependeDe": [
+    "Si se exige un mínimo de referencias o un porcentaje de artículos recientes lo indica tu asesor."
+  ],
+  "orientativo": [
+    {
+      "dato": "Archivo",
+      "valor": "bibs/sample.bib; configuración en template/bibliografia.tex."
+    },
+    {
+      "dato": "Estilo",
+      "valor": "IEEE (biblatex-ieee), numérico por orden de aparición; más de seis autores: los tres primeros y et al."
+    },
+    {
+      "dato": "Título de la sección",
+      "valor": "Referencias Bibliográficas, al final, sin número y en la tabla de contenido."
+    }
+  ],
+  "laboratorio": "referencias",
+  "relacionados": [
+    "marco-teorico",
+    "antecedentes"
+  ]
+}

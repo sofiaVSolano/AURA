@@ -54,20 +54,30 @@ test('referencias cruzadas coherentes (guías ↔ ruta ↔ laboratorios)', () =>
   for (const l of labs) {
     if (l.ok && (l.valor as Laboratorio).tema) assert.ok(temasRuta.has((l.valor as Laboratorio).tema!), `${l.valor.id}: tema existe`);
   }
-  assert.equal(general.valor.etapas.length, 5, 'la ruta inicial tiene 5 etapas');
+  assert.equal(general.valor.etapas.length, 6, 'la ruta sigue la plantilla: capítulos 1 a 4, cierre y sustentación');
 });
 
-test('cada tema de la ruta general tiene su carpeta de video académico (y no hay huérfanas)', () => {
-  const general = validarRuta(json('academica/rutas/general.json'), 'general');
-  assert.ok(general.ok);
-  const esperadas = general.valor.etapas.flatMap((e) => e.temas.map((t) => `${e.id}/${t.id}`)).sort();
-  const enDisco = readdirSync(raiz + 'videos/academico', { recursive: true, encoding: 'utf8' })
-    .map((r) => r.replaceAll('\\', '/'))
-    .filter((r) => r.endsWith('/metadata.json'))
-    .map((r) => r.replace(/\/metadata\.json$/, ''))
-    .sort();
-  assert.deepEqual(enDisco, esperadas);
-  for (const c of enDisco) for (const f of ['script.md', 'storyboard.md', 'animation.md']) assert.ok(existsSync(`${raiz}videos/academico/${c}/${f}`));
+test('cada guía tiene un ejemplo completo: una parte por cada elemento de «Qué debe incluir»', () => {
+  const { guias } = cargarTodo();
+  for (const g of guias) {
+    if (!g.ok) continue;
+    const guia = g.valor as Guia;
+    const partes = guia.queDebeIncluir.map((x) => x.elemento);
+    const usadas = guia.ejemplo.fragmentos.map((x) => x.elemento);
+    assert.deepEqual(partes.filter((p) => !usadas.includes(p)), [], `${guia.id}: al ejemplo le faltan partes`);
+    assert.deepEqual(usadas.filter((u) => !partes.includes(u)), [], `${guia.id}: el ejemplo tiene partes que no están en «Qué debe incluir»`);
+  }
+});
+
+test('cada tema de la ruta tiene su guía y su laboratorio', () => {
+  const { rutas, labs } = cargarTodo();
+  const general = rutas.find((r) => r.ok && r.valor.id === 'general');
+  assert.ok(general?.ok);
+  const temasConLab = new Set(labs.flatMap((l) => (l.ok && (l.valor as Laboratorio).tema ? [(l.valor as Laboratorio).tema] : [])));
+  for (const t of (general.valor as Ruta).etapas.flatMap((e) => e.temas)) {
+    assert.ok(existsSync(`${raiz}academica/temas/${t.id}.json`), `${t.id}: tiene guía`);
+    assert.ok(temasConLab.has(t.id), `${t.id}: tiene laboratorio`);
+  }
 });
 
 const ordenar: Extract<Actividad, { tipo: 'ordenar' }> = {

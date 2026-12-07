@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "antecedentes",
+  "titulo": "Estado del arte",
+  "queEs": "Es el análisis de lo que han hecho otros con los trabajos que seleccionó la revisión sistemática. Abre con un párrafo que presenta las categorías de trabajos, desarrolla cada categoría bajo un subtítulo en negrita y cursiva (aporte y limitación de cada trabajo frente a tu alcance), resume la comparación en una tabla anunciada antes y cierra con las tendencias, las brechas y cómo se diferencia tu herramienta.",
+  "paraQueSirve": "Demuestra que tu proyecto aporta algo nuevo y prepara la discusión: los trabajos que comparas aquí son contra los que compararás tu herramienta en el capítulo 4.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Cuántos estudios se incluyeron, en qué categorías se agrupan y dónde está la tabla completa (Anexo E)." },
+    { "elemento": "Trabajos por categoría", "descripcion": "Un subtítulo en negrita y cursiva por categoría; para cada trabajo, qué propone, qué logró (con cifras) y qué le falta frente a tu alcance." },
+    { "elemento": "Síntesis comparativa", "descripcion": "Una tabla con los trabajos más representativos: propuesta, resultado y limitación, anunciada en el texto antes de mostrarse." },
+    { "elemento": "Tendencias", "descripcion": "Lo que se repite en la literatura: técnicas dominantes, enfoques que funcionan mejor." },
+    { "elemento": "Brecha y diferenciación", "descripcion": "Lo que ningún trabajo resuelve y en qué aspectos concretos se diferencia tu herramienta." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Presenta las categorías de trabajos encontrados." },
+    { "paso": "Una categoría por subtítulo", "descripcion": "Compara los trabajos dentro de cada una: aporte y limitación." },
+    { "paso": "Anuncia y muestra la tabla", "descripcion": "«La Tabla IV sintetiza…» y la tabla comparativa." },
+    { "paso": "Tendencias", "descripcion": "Lo que se repite en la literatura." },
+    { "paso": "Brecha", "descripcion": "Lo que falta y cómo lo atiende tu herramienta, numerado si son varios aspectos." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) del estado del arte de ECOS. Los trabajos citados son ficticios. Viene después de la revisión sistemática y analiza los trabajos que ella seleccionó.",
+    "seccion": "2.2 Antecedentes · Trabajos relacionados y síntesis comparativa",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Entre los 28 estudios incluidos en la revisión sistemática se encuentran tres categorías de trabajos que corresponden a los ejes temáticos definidos: clasificadores entrenados sobre conjuntos públicos, clasificación en dispositivos móviles y canecas inteligentes con sensores. Para cada categoría se describen las contribuciones de los trabajos más representativos y sus limitaciones frente al alcance de ECOS; la tabla completa de los 28 estudios se encuentra en el Anexo E.", "explicacion": "Presenta las categorías y remite a la tabla completa del anexo." },
+      { "elemento": "Trabajos por categoría", "subtitulo": "Clasificadores entrenados sobre conjuntos públicos", "texto": "En [12] se entrenó una red convolucional sobre TrashNet y se alcanzó un F1 de 0,94, pero con fotografías de fondo blanco; en [13] se compararon cinco arquitecturas sobre el mismo conjunto sin evaluar su uso fuera del laboratorio.", "explicacion": "Aporte y limitación de cada trabajo, con cifras.", "parrafo": true },
+      { "elemento": "Trabajos por categoría", "subtitulo": "Clasificación en dispositivos móviles y canecas inteligentes", "texto": "En [14] se desplegó MobileNetV2 en un teléfono con un F1 de 0,83, sin validación con usuarios; en [16] una caneca con cámara y sensores clasifica el residuo y abre el compartimento correcto, pero requiere hardware en cada punto y se evaluó con 15 personas.", "explicacion": "Segunda categoría con su propio subtítulo.", "parrafo": true },
+      { "elemento": "Síntesis comparativa", "texto": "La Tabla IV sintetiza la propuesta, el resultado y la limitación de los trabajos más representativos frente al alcance de ECOS.", "explicacion": "La tabla se anuncia antes y sus criterios se reutilizan en la discusión.", "parrafo": true, "tabla": { "numero": "IV", "titulo": "Síntesis comparativa de los trabajos relacionados", "columnas": ["Trabajo", "Propuesta", "Resultado", "Limitación"], "filas": [["[12]", "CNN sobre TrashNet", "F1 = 0,94", "Fondo blanco; sin despliegue"], ["[14]", "MobileNetV2 en el teléfono", "F1 = 0,83", "Sin validación con usuarios"], ["[16]", "Caneca con cámara y sensores", "85 % de acierto", "Hardware en cada punto"]] } },
+      { "elemento": "Tendencias", "subtitulo": "Tendencias identificadas y brechas en la literatura", "texto": "El análisis permite identificar dos tendencias: las arquitecturas convolucionales con transferencia de aprendizaje dominan la clasificación de residuos, y los trabajos más recientes buscan modelos ligeros para llevarla al dispositivo del usuario.", "explicacion": "Lo que se repite en la literatura.", "parrafo": true },
+      { "elemento": "Brecha y diferenciación", "texto": "Sin embargo, ningún trabajo integra la clasificación en una herramienta accesible desde el navegador y validada con usuarios en un entorno real. De estas brechas, ECOS se diferencia en tres aspectos: (1) no requiere hardware en los puntos ecológicos, (2) se valida con usuarios en la sede y (3) registra las consultas para apoyar la gestión ambiental.", "explicacion": "La brecha y la diferenciación numerada, como en los trabajos del programa." }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Mezclar aquí el método de búsqueda.", "prueba": "Dejar cadenas, criterios y PRISMA en la revisión sistemática y aquí analizar los trabajos.", "porque": "El estado del arte analiza; la revisión sistemática describe cómo buscaste." },
+    { "enLugarDe": "Resumir los trabajos uno por uno sin compararlos.", "prueba": "Agruparlos por categoría y señalar aporte y limitación frente a tu alcance.", "porque": "El estado del arte es un análisis, no una lista de resúmenes." },
+    { "enLugarDe": "Una tabla comparativa sin anunciarla.", "prueba": "«La Tabla IV sintetiza…» y después la tabla.", "porque": "Toda tabla se anuncia antes de mostrarse." }
+  ],
+  "recomendaciones": [
+    "Usa en la tabla criterios que luego aplicarás a tu propia herramienta en la discusión.",
+    "Cita en IEEE ([12], [14]); los mismos números reaparecerán en la discusión.",
+    "Declara la brecha con hechos de la literatura, no con opiniones."
+  ],
+  "dependeDe": [
+    "El número de trabajos que se describen en el texto (frente a los del anexo) lo acuerdas con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 2: Antecedentes, después de la revisión sistemática." }
+  ],
+  "laboratorio": "antecedentes",
+  "relacionados": ["revision-sistematica", "marco-teorico", "discusion"]
+}

@@ -1,7 +1,7 @@
 // Validación de ruta, guías y laboratorios. Pura; errores con ruta del campo.
 import { exito, fallo, type Result } from '../../../lib/result.ts';
 import { esListaDe, esRegistro, esSlug, esTexto, esUno } from '../../../lib/validacion.ts';
-import { TIPOS_ACTIVIDAD, type Guia, type Laboratorio, type Ruta } from './modelo.ts';
+import { FORMATOS_EJEMPLO, TIPOS_ACTIVIDAD, type Guia, type Laboratorio, type Ruta } from './modelo.ts';
 
 type Errores = string[];
 const texto = (e: Errores, v: unknown, campo: string, max = 4000) => {
@@ -59,7 +59,35 @@ export function validarGuia(d: unknown, idArchivo: string): Result<Guia> {
   if (!esRegistro(d.ejemplo)) e.push('ejemplo: objeto');
   else {
     texto(e, d.ejemplo.contexto, 'ejemplo.contexto', 400);
-    lista(e, d.ejemplo.fragmentos, 'ejemplo.fragmentos', (x, c) => objeto(e, x, c, { elemento: 60, texto: 800, explicacion: 400 }));
+    if (d.ejemplo.formato !== undefined && !esUno(d.ejemplo.formato, FORMATOS_EJEMPLO)) e.push(`ejemplo.formato: uno de ${FORMATOS_EJEMPLO.join(', ')}`);
+    if (d.ejemplo.seccion !== undefined) texto(e, d.ejemplo.seccion, 'ejemplo.seccion', 120);
+    if (d.ejemplo.pregunta !== undefined) texto(e, d.ejemplo.pregunta, 'ejemplo.pregunta', 400);
+    lista(e, d.ejemplo.fragmentos, 'ejemplo.fragmentos', (x, c) => {
+      objeto(e, x, c, { elemento: 60, texto: 900, explicacion: 400 });
+      if (!esRegistro(x)) return;
+      if (x.subtitulo !== undefined) texto(e, x.subtitulo, `${c}.subtitulo`, 120);
+      if (x.puntos !== undefined) lista(e, x.puntos, `${c}.puntos`, (p, cp) => texto(e, p, cp, 300));
+      if (x.codigo !== undefined) texto(e, x.codigo, `${c}.codigo`, 900);
+      if (x.referencias !== undefined) lista(e, x.referencias, `${c}.referencias`, (r, cr) => texto(e, r, cr, 400));
+      if (x.cifra !== undefined) objeto(e, x.cifra, `${c}.cifra`, { valor: 30, texto: 160 });
+      if (x.figura !== undefined) {
+        objeto(e, x.figura, `${c}.figura`, { titulo: 200, numero: 10, descripcion: 300 });
+        if (esRegistro(x.figura) && x.figura.dibujo !== undefined) slug(e, x.figura.dibujo, `${c}.figura.dibujo`);
+      }
+      if (x.diapositiva !== undefined && !(Number.isInteger(x.diapositiva) && Number(x.diapositiva) >= 1 && Number(x.diapositiva) <= 99))
+        e.push(`${c}.diapositiva: número de diapositiva entre 1 y 99`);
+      if (x.tabla !== undefined) {
+        const t = x.tabla;
+        objeto(e, t, `${c}.tabla`, { titulo: 200, numero: 10 });
+        if (esRegistro(t)) {
+          lista(e, t.columnas, `${c}.tabla.columnas`, (k, ck) => texto(e, k, ck, 60), 2);
+          lista(e, t.filas, `${c}.tabla.filas`, (f, cf) => {
+            if (!Array.isArray(f) || !Array.isArray(t.columnas) || f.length !== t.columnas.length) e.push(`${cf}: una celda por columna`);
+            else f.forEach((v, j) => texto(e, v, `${cf}[${j}]`, 200));
+          });
+        }
+      }
+    });
   }
   lista(e, d.erroresFrecuentes, 'erroresFrecuentes', (x, c) => objeto(e, x, c, { enLugarDe: 300, prueba: 300, porque: 300 }));
   lista(e, d.recomendaciones, 'recomendaciones', (x, c) => texto(e, x, c, 300));

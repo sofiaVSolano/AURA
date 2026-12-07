@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "id": "abstract",
+  "titulo": "Abstract",
+  "queEs": "Es la traducción al inglés del resumen, con el mismo contenido, extensión y estructura en cinco partes: general context, specific context, methodology, results y conclusions. Va en sections/abstract.tex, que la plantilla compone con las reglas tipográficas del inglés, y termina con las keywords en \\keywords{...}.",
+  "paraQueSirve": "Hace visible tu trabajo en bases de datos y repositorios internacionales y es lo que leen evaluadores que no hablan español.",
+  "queDebeIncluir": [
+    {
+      "elemento": "General context",
+      "descripcion": "La traducción fiel del contexto general del resumen."
+    },
+    {
+      "elemento": "Specific context",
+      "descripcion": "El problema concreto y la herramienta propuesta."
+    },
+    {
+      "elemento": "Methodology",
+      "descripcion": "Metodología, datos y modelos, con la terminología técnica estándar en inglés."
+    },
+    {
+      "elemento": "Results",
+      "descripcion": "Las mismas cifras del resumen, con punto decimal (0.89, no 0,89)."
+    },
+    {
+      "elemento": "Conclusions",
+      "descripcion": "La misma conclusión del resumen."
+    },
+    {
+      "elemento": "Keywords",
+      "descripcion": "Las mismas palabras clave traducidas, en el mismo orden, con \\keywords{...}."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Termina primero el resumen",
+      "descripcion": "El abstract se traduce de la versión final del resumen, nunca antes."
+    },
+    {
+      "paso": "Traduce parte por parte",
+      "descripcion": "Respeta las cinco partes y el orden."
+    },
+    {
+      "paso": "Ajusta la terminología",
+      "descripcion": "Usa los términos con que se publica en tu área (por ejemplo, «transfer learning», «F1-score»)."
+    },
+    {
+      "paso": "Revisa formato numérico y keywords",
+      "descripcion": "Punto decimal y keywords equivalentes a las palabras clave."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado): el abstract del mismo trabajo. Los colores son las mismas cinco partes del resumen, más las keywords.",
+    "fragmentos": [
+      {
+        "elemento": "General context",
+        "texto": "Universities generate large volumes of solid waste every day and, although they have recycling points, much of the recyclable material ends up mixed with ordinary waste.",
+        "explicacion": "Traducción fiel del contexto general."
+      },
+      {
+        "elemento": "Specific context",
+        "texto": "At the university's Cali campus, 41% of recyclable material arrives contaminated because sorting depends on each person identifying the type of waste. This work developed a web application that classifies waste from a photo and guides users to the correct bin.",
+        "explicacion": "El problema y la herramienta; el porcentaje en inglés va sin espacio: 41%."
+      },
+      {
+        "elemento": "Methodology",
+        "texto": "The CRISP-ML(Q) phases were followed for the AI component and Scrum for software management. Three models (ResNet-50, MobileNetV3 and EfficientNet-B0) were trained and compared for up to 50 epochs on 4,200 labeled images in six classes.",
+        "explicacion": "Terminología técnica estándar y separador de miles con coma (4,200)."
+      },
+      {
+        "elemento": "Results",
+        "texto": "EfficientNet-B0 achieved the best performance, with an accuracy of 0.91 and a macro F1-score of 0.89 on the test set, and was integrated into the application, which responded in 0.8 s on average. In a validation with 20 users, 85% sorted their waste correctly, compared with 52% without the tool.",
+        "explicacion": "Las mismas cifras del resumen, con punto decimal."
+      },
+      {
+        "elemento": "Conclusions",
+        "texto": "A lightweight classifier integrated into a web application is feasible to support waste sorting on campus, although its performance drops with transparent containers and deformed waste.",
+        "explicacion": "La misma conclusión, sin agregar nada."
+      },
+      {
+        "elemento": "Keywords",
+        "texto": "Keywords: waste classification, computer vision, deep learning, CRISP-ML(Q), web application.",
+        "explicacion": "Equivalentes a las palabras clave, en el mismo orden.",
+        "parrafo": true
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Pegar el resultado de un traductor automático sin revisar.",
+      "prueba": "Usar el traductor como borrador y revisar la terminología técnica y la gramática.",
+      "porque": "Los errores de traducción en el abstract dan mala impresión desde la primera página."
+    },
+    {
+      "enLugarDe": "Un abstract que dice cosas distintas al resumen.",
+      "prueba": "Traducir la versión final del resumen, parte por parte.",
+      "porque": "Ambos describen el mismo trabajo y se leen uno detrás del otro."
+    },
+    {
+      "enLugarDe": "Dejar comas decimales: «0,89».",
+      "prueba": "Escribir «0.89» en inglés.",
+      "porque": "En inglés la coma separa miles; la cifra se leería mal."
+    }
+  ],
+  "recomendaciones": [
+    "Lee artículos de tu tema en inglés para tomar la terminología que se usa.",
+    "Pide a alguien con buen inglés técnico que lo revise.",
+    "Revisa que el abstract quede dentro del entorno otherlanguage{english} de la plantilla."
+  ],
+  "dependeDe": [
+    "Si se pide revisión de inglés por parte del programa o del centro de idiomas, consúltalo con tu asesor."
+  ],
+  "orientativo": [
+    {
+      "dato": "Extensión",
+      "valor": "La misma del resumen: entre 150 y 300 palabras."
+    },
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "sections/abstract.tex, después del Resumen."
+    }
+  ],
+  "laboratorio": "abstract",
+  "relacionados": [
+    "resumen",
+    "conclusiones"
+  ]
+}

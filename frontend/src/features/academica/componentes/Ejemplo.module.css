@@ -1,0 +1,1007 @@
+/* — Ejemplo completo: dos vistas bien distintas — */
+.ejemplo {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.contexto {
+  max-width: 62ch;
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+/* Pestañas grandes, cada una con su ícono y su promesa */
+.pestanas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-2);
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--color-superficie-2);
+}
+
+@media (min-width: 40rem) {
+  .pestanas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pestana {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--espacio-3);
+  align-items: center;
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background var(--dur-rapida) ease,
+    box-shadow var(--dur-media) var(--ease-salida);
+}
+
+.pestana > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.pestana strong {
+  font-size: var(--texto-base);
+}
+
+.pestana > span:last-child > span {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.pestana:hover {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.pestana[aria-selected='true'] {
+  background: var(--color-superficie);
+  box-shadow:
+    0 0 0 1px var(--color-borde),
+    0 10px 24px -16px rgb(40 30 80 / 0.45);
+}
+
+.pestanaIcono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--color-acento-suave);
+}
+
+.pestana[aria-selected='true'] .pestanaIcono {
+  background: var(--color-acento);
+}
+
+.pestanaIcono svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--color-acento-texto);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pestana[aria-selected='true'] .pestanaIcono svg {
+  stroke: #fff;
+}
+
+/* — Colores por parte (--h llega en línea) — */
+.chip,
+.marcado,
+.notaPie,
+.paso,
+.guia,
+.mapaBloque,
+.anexo,
+.diapositiva {
+  --h: 265;
+}
+
+.insignia,
+.insigniaGrande {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: hsl(var(--h) 62% 44%);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.insigniaGrande {
+  min-width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1rem;
+}
+
+/* ———————— Vista 1: así se ve en tu tesis ———————— */
+.vistaTesis {
+  display: grid;
+  gap: var(--espacio-4);
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  min-height: 34px;
+  padding: 3px 12px 3px 4px;
+  border: 1px solid hsl(var(--h) 55% 55% / 0.45);
+  border-radius: var(--radio-pildora);
+  background: hsl(var(--h) 85% 60% / 0.12);
+  color: var(--color-texto);
+  font: inherit;
+  font-size: var(--texto-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip .insignia {
+  min-width: 1.6rem;
+  height: 1.6rem;
+}
+
+.chip:hover,
+.chipActivo {
+  background: hsl(var(--h) 85% 60% / 0.28);
+  border-color: hsl(var(--h) 62% 44%);
+}
+
+.chip:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+/* La hoja de la tesis */
+.hoja {
+  position: relative;
+  padding: var(--espacio-5) clamp(1.25rem, 4vw, 3.5rem) var(--espacio-6);
+  border-radius: 4px;
+  background: #fff;
+  color: #1d1a24;
+  box-shadow:
+    0 1px 2px rgb(40 30 80 / 0.12),
+    0 24px 48px -28px rgb(40 30 80 / 0.5),
+    8px 8px 0 -2px #f1edf7,
+    8px 8px 0 -1px rgb(40 30 80 / 0.1);
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  margin-bottom: var(--espacio-5);
+  padding-bottom: 6px;
+  border-bottom: 2px solid #f08a24;
+  color: #8a8693;
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+  font-size: 0.8rem;
+}
+
+.seccion {
+  margin-bottom: var(--espacio-3);
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.parrafo {
+  margin: 0 0 var(--espacio-3);
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+  font-size: 1.08rem;
+  line-height: 1.85;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.marcado {
+  padding: 0.08em 0.1em;
+  border-radius: 3px;
+  background: hsl(var(--h) 90% 62% / 0.2);
+  box-shadow: inset 0 -2px 0 hsl(var(--h) 65% 48% / 0.75);
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background var(--dur-rapida) ease;
+}
+
+.marcado:hover {
+  background: hsl(var(--h) 90% 62% / 0.32);
+}
+
+.marcadoActivo {
+  background: hsl(var(--h) 90% 62% / 0.42);
+  box-shadow: inset 0 -3px 0 hsl(var(--h) 65% 40%);
+}
+
+.marcado:focus-visible {
+  outline: 2px solid hsl(var(--h) 65% 40%);
+  outline-offset: 2px;
+}
+
+.llamada {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15rem;
+  height: 1.15rem;
+  margin-inline-end: 0.2em;
+  border-radius: 50%;
+  background: hsl(var(--h) 62% 44%);
+  color: #fff;
+  font-family: var(--fuente-texto);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: 0.35em;
+}
+
+/* Nota al pie: explica la parte elegida */
+.notaPie {
+  display: flex;
+  gap: var(--espacio-3);
+  align-items: flex-start;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: 14px;
+  border-inline-start: 5px solid hsl(var(--h) 62% 44%);
+  background: hsl(var(--h) 85% 60% / 0.1);
+}
+
+.notaPie p {
+  animation: aparecer var(--dur-media) var(--ease-entrada) both;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* ———————— Vista 2: aprende parte por parte ———————— */
+.vistaGuiada {
+  display: grid;
+  gap: var(--espacio-4);
+  scroll-margin-top: 96px;
+}
+
+.progreso {
+  display: flex;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.progreso li {
+  flex: 1;
+}
+
+.paso {
+  display: block;
+  width: 100%;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: hsl(var(--h) 60% 50% / 0.18);
+  cursor: pointer;
+  transition: transform var(--dur-rapida) ease;
+}
+
+.pasoHecho {
+  background: hsl(var(--h) 62% 44% / 0.6);
+}
+
+.pasoActual {
+  background: hsl(var(--h) 62% 44%);
+  transform: scaleY(1.5);
+}
+
+.guia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+@media (min-width: 40rem) {
+  .guia {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Mini mapa: la hoja con un bloque por parte */
+.mapa {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .mapa {
+    display: grid;
+    gap: var(--espacio-2);
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.mapaTitulo {
+  font-size: var(--texto-xs, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.mapaHoja {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(40 30 80 / 0.12),
+    0 12px 24px -16px rgb(40 30 80 / 0.5);
+}
+
+.mapaBloque {
+  flex: 1 0 100%;
+  height: calc(var(--peso) * 3px + 4px);
+  border-radius: 3px;
+  background: hsl(var(--h) 60% 50% / 0.18);
+  transition: background var(--dur-media) ease;
+}
+
+.mapaParrafo {
+  margin-top: 6px;
+}
+
+.mapaActual {
+  background: hsl(var(--h) 62% 44%);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px hsl(var(--h) 62% 44% / 0.5);
+}
+
+/* La tarjeta de la parte */
+.tarjeta {
+  display: grid;
+  gap: var(--espacio-3);
+  padding: var(--espacio-5);
+  border-radius: 24px;
+  border-top: 6px solid hsl(var(--h) 62% 44%);
+  background: var(--color-superficie);
+  box-shadow:
+    0 0 0 1px var(--color-borde),
+    0 24px 48px -32px rgb(40 30 80 / 0.5);
+  animation: deslizar 380ms var(--ease-entrada) both;
+}
+
+@keyframes deslizar {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+.cuenta {
+  font-size: var(--texto-xs, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.parteTitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  font-family: var(--fuente-display);
+  font-size: var(--texto-2xl);
+  font-weight: 560;
+  line-height: 1.15;
+}
+
+.cita {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: 0;
+  padding: var(--espacio-4) var(--espacio-5);
+  border-radius: 16px;
+  background: hsl(var(--h) 85% 60% / 0.12);
+  font-family: var(--fuente-display);
+  font-size: var(--texto-lg);
+  line-height: 1.6;
+}
+
+.cita .tabla,
+.cita .figura,
+.cita .puntos,
+.cita .bloques {
+  font-family: var(--fuente-texto);
+  font-size: var(--texto-sm);
+}
+
+.citaSubtitulo {
+  font-style: italic;
+  font-weight: 700;
+}
+
+.claves {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+@media (min-width: 40rem) {
+  .claves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.claves > div {
+  display: grid;
+  gap: var(--espacio-1);
+  align-content: start;
+  font-size: var(--texto-sm);
+}
+
+.claveRotulo {
+  font-size: var(--texto-xs, 0.75rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--h) 62% 36%);
+}
+
+.navegar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-2);
+}
+
+.atras,
+.adelante {
+  min-height: var(--alto-control, 44px);
+  padding-inline: var(--espacio-4);
+  border-radius: var(--radio-pildora);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.atras {
+  border: 1px solid var(--color-borde-control);
+  background: transparent;
+  color: var(--color-texto);
+}
+
+.atras:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.adelante {
+  border: 0;
+  background: hsl(var(--h) 62% 44%);
+  color: #fff;
+}
+
+.adelante:hover {
+  background: hsl(var(--h) 62% 38%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta,
+  .notaPie p {
+    animation: none;
+  }
+}
+
+/* — Elementos del documento: subtítulos, listas, tablas y figuras — */
+.subtitulo {
+  margin: var(--espacio-4) 0 var(--espacio-2);
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+  font-size: 1.08rem;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.anexo {
+  margin: 0 0 var(--espacio-4);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: 6px;
+  box-shadow: inset 4px 0 0 hsl(var(--h) 62% 50% / 0.55);
+  background: hsl(var(--h) 90% 62% / 0.07);
+  cursor: pointer;
+  transition: background var(--dur-rapida) ease;
+}
+
+.anexoActivo {
+  background: hsl(var(--h) 90% 62% / 0.16);
+  box-shadow: inset 4px 0 0 hsl(var(--h) 62% 42%);
+}
+
+.puntos,
+.bloques {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding-inline-start: 1.3em;
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+/* Una entrada de bibs/sample.bib, tal como se escribe */
+.codigo {
+  margin: 0;
+  padding: var(--espacio-3);
+  overflow-x: auto;
+  border-radius: 6px;
+  background: #1f1d2e;
+  color: #ece9f7;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+/* La bibliografía de la plantilla: [n] a la izquierda y sangría francesa */
+.bibliografia {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.bibliografia li {
+  display: grid;
+  grid-template-columns: 2.6em minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.bibNumero {
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla,
+.figura {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  font-family: 'Times New Roman', Times, var(--fuente-display), serif;
+}
+
+/* Plantilla: el rótulo de la tabla va encima, en versalitas */
+.rotuloTabla {
+  display: grid;
+  justify-items: center;
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.rotuloTabla span {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.tablaMarco {
+  overflow-x: auto;
+}
+
+.tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 5px 9px;
+  border: 1px solid #555;
+  text-align: start;
+  vertical-align: top;
+}
+
+.tabla th {
+  font-weight: 700;
+}
+
+/* La figura se dibuja como un marco con lo que mostraría; el rótulo va debajo */
+.figuraMarco {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--espacio-3);
+  align-items: center;
+  min-height: 92px;
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px dashed #8a8693;
+  border-radius: 4px;
+  background: #fbfaff;
+  font-family: var(--fuente-texto);
+  font-size: 0.86rem;
+  color: #4a4656;
+}
+
+.figuraMarco svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: #8a8693;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rotuloFigura {
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.rotuloFigura span {
+  font-weight: 700;
+}
+
+/* La figura real del ejemplo: el dibujo a todo el ancho de la hoja */
+.figuraDibujo {
+  padding: var(--espacio-3);
+  border: 1px solid #d9d6e2;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.figuraDibujo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* — Diapositivas de la sustentación (estilo: sección numerada, título que afirma, bloques) — */
+.diapositivas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--espacio-4);
+}
+
+@media (min-width: 44rem) {
+  .diapositivas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.diapositiva {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: var(--espacio-2);
+  aspect-ratio: 16 / 9;
+  padding: var(--espacio-4) var(--espacio-4) var(--espacio-5);
+  border-radius: 10px;
+  background:
+    linear-gradient(90deg, hsl(var(--h) 62% 46%) 0 6px, transparent 6px),
+    #fff;
+  color: #1d1a24;
+  box-shadow:
+    0 0 0 1px rgb(40 30 80 / 0.12),
+    0 18px 36px -24px rgb(40 30 80 / 0.55);
+  cursor: pointer;
+  transition:
+    transform var(--dur-rapida) ease,
+    box-shadow var(--dur-media) var(--ease-salida);
+}
+
+.diapositiva:hover {
+  transform: translateY(-2px);
+}
+
+.diapositivaActiva {
+  box-shadow:
+    0 0 0 3px hsl(var(--h) 62% 46%),
+    0 18px 36px -24px rgb(40 30 80 / 0.55);
+}
+
+.diapositiva:focus-visible {
+  outline: 2px solid hsl(var(--h) 62% 40%);
+  outline-offset: 3px;
+}
+
+.diapositivaReal {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.diapoImagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.diapositivaReal {
+  cursor: zoom-in;
+}
+
+/* Pista «Ver en grande»: aparece al pasar el puntero o al enfocar; en pantallas táctiles, siempre */
+.ampliar {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgb(20 16 44 / 0.78);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-rapida) ease,
+    transform var(--dur-rapida) ease;
+}
+
+.ampliar svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diapositivaReal:hover .ampliar,
+.diapositivaReal:focus-visible .ampliar,
+.botonAmpliar:hover .ampliar,
+.botonAmpliar:focus-visible .ampliar {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .ampliar {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* En la vista guiada, la diapositiva es un botón que la abre en grande */
+.botonAmpliar {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: zoom-in;
+}
+
+.botonAmpliar:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 3px;
+}
+
+/* El número de la parte, sobre la esquina de la diapositiva real */
+.insigniaSobre {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  box-shadow: 0 2px 8px rgb(30 20 60 / 0.25);
+}
+
+.cita .diapoImagen {
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px rgb(40 30 80 / 0.12),
+    0 14px 30px -22px rgb(40 30 80 / 0.55);
+}
+
+/* Descarga de la sustentación completa, bajo las diapositivas */
+.descargaSustentacion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--espacio-3);
+  align-items: center;
+  justify-self: start;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: 14px;
+  background: var(--color-acento-suave);
+  color: var(--color-texto);
+  text-decoration: none;
+  transition: background var(--dur-rapida) ease;
+}
+
+.descargaSustentacion:hover {
+  background: color-mix(in srgb, var(--color-acento) 16%, var(--color-acento-suave));
+}
+
+.descargaSustentacion svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--color-acento-texto);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.descargaSustentacion > span {
+  display: grid;
+  gap: 2px;
+}
+
+.descargaSustentacion > span > span {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
+}
+
+.diapoCabeza {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.diapoSeccion {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsl(var(--h) 62% 36%);
+}
+
+.diapoTitulo {
+  font-family: var(--fuente-display);
+  font-size: clamp(1rem, 0.85rem + 0.6vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.diapoCuerpo {
+  display: grid;
+  align-content: start;
+  gap: var(--espacio-2);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.diapoCuerpo .bloques {
+  gap: 4px;
+  font-family: var(--fuente-texto);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.bloques {
+  list-style: none;
+  padding: 0;
+  counter-reset: bloque;
+}
+
+.bloques li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  counter-increment: bloque;
+}
+
+.bloques li::before {
+  content: counter(bloque);
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border-radius: 50%;
+  background: hsl(var(--h) 62% 46%);
+  color: #fff;
+  font-size: 0.85em;
+  font-weight: 800;
+}
+
+.cifra {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-2);
+  flex-wrap: wrap;
+}
+
+.cifra strong {
+  font-family: var(--fuente-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: hsl(var(--h) 62% 40%);
+}
+
+.cifra span {
+  font-size: 0.8rem;
+  color: #4a4656;
+}
+
+.diapoNumero {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-end: 12px;
+  font-size: 0.68rem;
+  color: #8a8693;
+}
+
+/* — Conversación con el jurado — */
+.conversacion {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.turnoJurado,
+.turnoTu {
+  display: grid;
+  gap: var(--espacio-1);
+  max-width: 44rem;
+  padding: var(--espacio-3) var(--espacio-4);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--color-borde);
+}
+
+.turnoJurado {
+  justify-self: start;
+  border-start-start-radius: 4px;
+  background: var(--color-superficie-2);
+  font-weight: 650;
+}
+
+.turnoTu {
+  justify-self: end;
+  border-start-end-radius: 4px;
+  background: var(--color-superficie);
+  line-height: 1.9;
+}
+
+.quien {
+  font-size: var(--texto-xs, 0.75rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.bloquesDos {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--espacio-3);
+}

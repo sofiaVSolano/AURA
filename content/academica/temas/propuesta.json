@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "propuesta",
+  "titulo": "Propuesta de solución",
+  "queEs": "Es la subsección del capítulo 1 que presenta, en términos generales, la herramienta que propones: qué hace, en qué se diferencia de lo existente, de qué módulos se compone y cuáles son los aspectos fundamentales del proyecto (por ejemplo, el componente de IA, la integración y la validación). El detalle técnico va en el capítulo 3.",
+  "paraQueSirve": "Le anticipa al jurado la solución antes de los objetivos. Si la propuesta es clara, el resto del documento se lee como el desarrollo de una idea concreta.",
+  "queDebeIncluir": [
+    { "elemento": "Qué se propone", "descripcion": "La herramienta en una o dos frases: qué es, qué hace y para quién." },
+    { "elemento": "Diferencia frente a lo existente", "descripcion": "En qué se distingue de las soluciones actuales (sin repetir todo el estado del arte)." },
+    { "elemento": "Módulos de la solución", "descripcion": "Los bloques principales: captura, procesamiento, modelo, interfaz, persistencia." },
+    { "elemento": "Aspectos fundamentales", "descripcion": "Una lista con los frentes del proyecto (desarrollo del componente de IA, integración, despliegue y validación), cada uno con una frase." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Qué se propone", "descripcion": "Un párrafo que presente la herramienta." },
+    { "paso": "En qué se diferencia", "descripcion": "Una o dos frases frente a lo que existe." },
+    { "paso": "Sus módulos", "descripcion": "Los bloques principales de la solución." },
+    { "paso": "Aspectos fundamentales", "descripcion": "Lista con negrita en el nombre de cada frente." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la Propuesta de Solución de ECOS, con la estructura de un trabajo real del programa.",
+    "seccion": "1.4 Propuesta de Solución",
+    "fragmentos": [
+      { "elemento": "Qué se propone", "texto": "Para atender la falta de apoyo en el momento de la separación se propone ECOS, una aplicación web que, a partir de una foto tomada con el celular, clasifica el residuo en una de seis categorías e indica en qué caneca depositarlo.", "explicacion": "Presenta la herramienta: qué es, qué hace y para quién." },
+      { "elemento": "Diferencia frente a lo existente", "texto": "A diferencia de las canecas inteligentes, que requieren sensores instalados en cada punto, ECOS funciona desde el navegador del teléfono de cada persona, sin instalación ni hardware adicional.", "explicacion": "Se diferencia de lo existente en una frase, sin repetir el estado del arte." },
+      { "elemento": "Módulos de la solución", "texto": "La propuesta incluye un módulo de captura de la imagen, un módulo de clasificación basado en un modelo de visión por computadora, un módulo de orientación que traduce la clase en una caneca y un módulo de registro que alimenta reportes para la oficina ambiental.", "explicacion": "Nombra los bloques; la arquitectura formal va en el capítulo 3.", "parrafo": true },
+      { "elemento": "Aspectos fundamentales", "texto": "El proyecto se centra en el diseño, desarrollo y validación de un prototipo de ECOS. Para ello tiene como aspectos fundamentales:", "explicacion": "Cierra con los frentes del proyecto en lista, como en los trabajos del programa.", "parrafo": true, "puntos": ["Desarrollo del componente de visión por computadora: se entrenará y comparará un conjunto de modelos para clasificar residuos en seis categorías.", "Integración en una aplicación web: el modelo seleccionado se servirá a través de una API consumida desde el navegador.", "Despliegue y validación en un entorno real: la herramienta se probará con usuarios en puntos ecológicos de la sede."] }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Describir la propuesta como una lista de tecnologías.", "prueba": "Decir primero qué hace la herramienta y para quién; las tecnologías van en recursos y arquitectura.", "porque": "El jurado necesita entender la solución antes que el stack." },
+    { "enLugarDe": "Prometer funciones que no se construyeron.", "prueba": "Describir lo que la herramienta hace al entregar y revisar la propuesta al final.", "porque": "La propuesta se contrasta con los resultados." },
+    { "enLugarDe": "Repetir el estado del arte para mostrar la diferencia.", "prueba": "Una frase de diferencia y remitir al capítulo 2.", "porque": "La comparación completa va en el estado del arte y la discusión." }
+  ],
+  "recomendaciones": [
+    "Revisa la propuesta al final del proyecto para que coincida con lo que se construyó.",
+    "Los aspectos fundamentales suelen anticipar los objetivos específicos: revisa que se correspondan.",
+    "Si quieres, acompáñala de un diagrama general, anunciado antes en el texto."
+  ],
+  "dependeDe": [
+    "Si tu asesor pide un diagrama general en la propuesta o lo deja para la arquitectura del capítulo 3."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 1: Propuesta de Solución (después de la Justificación)." }
+  ],
+  "laboratorio": "propuesta",
+  "relacionados": ["idea", "objetivos", "implementacion"]
+}

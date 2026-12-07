@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "id": "pregunta",
+  "titulo": "Pregunta de investigación",
+  "queEs": "Es la pregunta con la que cierra el Planteamiento del Problema en el capítulo 1 de la plantilla. En un trabajo de Ingeniería de Sistemas suele preguntar cómo una herramienta, un modelo o una arquitectura puede resolver o mejorar una situación concreta, de forma que la respuesta se pueda verificar con lo que construyes y pruebas.",
+  "paraQueSirve": "Le da dirección a todo el trabajo: el objetivo general la responde, los objetivos específicos la descomponen y las conclusiones la contestan explícitamente.",
+  "queDebeIncluir": [
+    {
+      "elemento": "La solución",
+      "descripcion": "Qué tipo de herramienta, modelo o sistema se plantea (sin atarla a una tecnología si no es necesario)."
+    },
+    {
+      "elemento": "El problema concreto",
+      "descripcion": "La situación que se quiere resolver o mejorar, la misma del planteamiento."
+    },
+    {
+      "elemento": "El contexto",
+      "descripcion": "Dónde o para quién: la organización, los usuarios, el espacio."
+    },
+    {
+      "elemento": "Algo verificable",
+      "descripcion": "Un aspecto que se pueda medir o comprobar con pruebas o métricas (precisión, tiempo, tasa de éxito, usabilidad)."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Parte del problema",
+      "descripcion": "Toma la frase central de tu planteamiento."
+    },
+    {
+      "paso": "Agrega la solución",
+      "descripcion": "Formula «¿Cómo…?» o «¿En qué medida…?» con el tipo de herramienta."
+    },
+    {
+      "paso": "Delimita",
+      "descripcion": "Agrega el contexto y los usuarios."
+    },
+    {
+      "paso": "Comprueba que se pueda responder",
+      "descripcion": "Pregúntate con qué prueba o métrica la contestarás en el capítulo 4."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado): la pregunta de investigación, con cada pieza en su color.",
+    "fragmentos": [
+      {
+        "elemento": "La solución",
+        "texto": "¿Cómo puede una aplicación web basada en clasificación de imágenes",
+        "explicacion": "Nombra el tipo de solución sin amarrarla a un modelo concreto."
+      },
+      {
+        "elemento": "El problema concreto",
+        "texto": "apoyar la separación correcta de residuos en la fuente",
+        "explicacion": "Retoma el problema del planteamiento."
+      },
+      {
+        "elemento": "El contexto",
+        "texto": "en los puntos ecológicos de la sede Cali de la universidad,",
+        "explicacion": "Delimita dónde ocurre."
+      },
+      {
+        "elemento": "Algo verificable",
+        "texto": "aumentando la proporción de residuos depositados en la caneca correcta?",
+        "explicacion": "Indica lo que se medirá en la validación con usuarios."
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "«¿Es posible desarrollar una aplicación para clasificar residuos?»",
+      "prueba": "«¿Cómo puede una aplicación… aumentar la proporción de residuos bien separados?»",
+      "porque": "Una pregunta de sí o no se responde con «sí» y no orienta el trabajo."
+    },
+    {
+      "enLugarDe": "Una pregunta tan amplia que no se responde con un trabajo de grado.",
+      "prueba": "Delimitar con el contexto, los usuarios y lo que se medirá.",
+      "porque": "La pregunta debe poder contestarse con lo que construyes y pruebas."
+    },
+    {
+      "enLugarDe": "Una pregunta que no coincide con el objetivo general.",
+      "prueba": "Escribir el objetivo general como la respuesta en infinitivo de la pregunta.",
+      "porque": "Pregunta y objetivo general son dos caras del mismo propósito."
+    }
+  ],
+  "recomendaciones": [
+    "Léela junto al objetivo general: deben decir lo mismo de dos formas.",
+    "En las conclusiones, responde la pregunta de forma explícita.",
+    "Evita poner la tecnología en la pregunta si todavía vas a comparar alternativas."
+  ],
+  "dependeDe": [
+    "Si tu asesor la pide como pregunta explícita al cierre del planteamiento o integrada en el texto."
+  ],
+  "orientativo": [
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "Capítulo 1, al final de Planteamiento del Problema."
+    }
+  ],
+  "laboratorio": "pregunta",
+  "relacionados": [
+    "problema",
+    "objetivos",
+    "conclusiones"
+  ]
+}

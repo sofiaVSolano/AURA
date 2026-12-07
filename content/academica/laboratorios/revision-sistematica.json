@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "revision-sistematica",
+  "titulo": "Laboratorio de revisión sistemática de literatura",
+  "descripcion": "Escribe tu revisión sistemática de literatura y recibe una evaluación formativa con IA: falencias, fortalezas y cómo mejorar.",
+  "tema": "revision-sistematica",
+  "actividades": [
+    {
+      "tipo": "redactar",
+      "id": "redacta",
+      "titulo": "Escribe tu revisión sistemática de literatura",
+      "consigna": "Escribe tu revisión sistemática de literatura con tus propias palabras (recomendado: 300 a 900 palabras). Tu AURA lo evaluará con IA: qué falta, qué falla y cómo mejorarlo. Tienes 2 evaluaciones, úsalas bien.",
+      "elemento": "revisión sistemática de literatura",
+      "palabrasMin": 300,
+      "palabrasMax": 900
+    }
+  ]
+}

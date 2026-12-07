@@ -20,6 +20,7 @@
     "test:e2e": "node tests/e2e/funcional.mjs",
     "test:auditoria": "npm run build && node tests/e2e/auditoria.mjs",
     "servir": "node servidor/servidor.mjs",
+    "compartir": "node scripts/compartir.mjs",
     "test:integracion": "npm run build && node tests/e2e/integracion.mjs"
   },
   "dependencies": {

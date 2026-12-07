@@ -94,3 +94,37 @@ export const listaLaboratorios = (): Laboratorio[] =>
     const pos = (l: Laboratorio) => (l.tema ? ordenTemas.indexOf(l.tema) : Infinity);
     return pos(a) - pos(b);
   });
+
+// — Avance obligatorio: cada sección se abre al terminar la anterior —
+/**
+ * Interruptor del avance obligatorio. Apagado por ahora para poder revisar todas las secciones.
+ * En true: cada sección se abre al terminar la anterior, la flecha a la siguiente espera a que
+ * se termine la sección y «Terminé esta sección» exige la práctica hecha.
+ */
+export const AVANCE_OBLIGATORIO = false;
+type EstadoMinimo = { temas: Record<string, string>; actividades: Record<string, unknown> } | null | undefined;
+
+/** Laboratorio que acompaña a un tema (la práctica de la sección). */
+export const laboratorioDeTema = (temaId: string) => [...laboratorios.values()].find((l) => l.tema === temaId);
+
+/** ¿Hizo todas las actividades de la práctica de este tema? */
+export function practicaHecha(estado: EstadoMinimo, temaId: string): boolean {
+  const lab = laboratorioDeTema(temaId);
+  return !lab || lab.actividades.every((a) => Boolean(estado?.actividades[`${lab.id}/${a.id}`]));
+}
+
+/** Terminada = práctica hecha y marcada como terminada. */
+export const temaTerminado = (estado: EstadoMinimo, temaId: string) => practicaHecha(estado, temaId) && estado?.temas[temaId] === 'explorado';
+
+/** El primer tema sin terminar, en el orden de la ruta (o undefined si terminó todo). */
+export const temaPendiente = (estado: EstadoMinimo): TemaResuelto | undefined => {
+  const id = ordenTemas.find((t) => !temaTerminado(estado, t));
+  return id ? indice.get(id) : undefined;
+};
+
+/** Un tema se puede abrir si todos los anteriores están terminados. */
+export function temaDesbloqueado(estado: EstadoMinimo, temaId: string): boolean {
+  const pos = ordenTemas.indexOf(temaId);
+  if (!AVANCE_OBLIGATORIO) return pos >= 0;
+  return pos >= 0 && ordenTemas.slice(0, pos).every((t) => temaTerminado(estado, t));
+}

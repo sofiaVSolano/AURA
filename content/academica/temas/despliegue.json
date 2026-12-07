@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "despliegue",
+  "titulo": "Construcción y plan de verificación",
+  "queEs": "Son las dos últimas subsecciones del capítulo 3: «Construcción, Integración y Despliegue» y «Plan de Verificación y Validación». La primera describe cómo se construyó el sistema (prácticas de codificación, control de versiones, integración continua y ambientes de despliegue). La segunda planifica cómo se comprobará: qué pruebas de software se harán (verificación) y cómo se probará con usuarios (validación), con sus criterios de aceptación. Los resultados de ese plan se reportan en el capítulo 4.",
+  "paraQueSirve": "Cierra el capítulo 3 dejando claro cómo llegó el sistema a producción y con qué criterios se va a juzgar en el capítulo 4, para que los resultados se lean contra un plan y no al azar.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué se describe en la sección: construcción y despliegue, y el plan para verificar y validar." },
+    { "elemento": "Prácticas de construcción", "descripcion": "Lenguajes, convenciones, control de versiones (ramas, revisiones) y gestión de dependencias." },
+    { "elemento": "Integración y despliegue", "descripcion": "Integración continua, contenedores, ambientes (desarrollo, producción) y dónde está desplegado, con su figura si aplica." },
+    { "elemento": "Plan de verificación", "descripcion": "Las pruebas de software previstas (unitarias, de integración, de sistema, seguridad) y sus criterios, en una tabla anunciada antes." },
+    { "elemento": "Plan de validación", "descripcion": "Cómo se probará con usuarios: escenarios, participantes, métricas (por ejemplo, SUS o tasa de éxito) y criterio de aceptación." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Qué contienen las dos subsecciones." },
+    { "paso": "Construcción e integración", "descripcion": "Prácticas, repositorio e integración continua." },
+    { "paso": "Despliegue", "descripcion": "Contenedores, ambientes y URL de producción." },
+    { "paso": "Plan de verificación", "descripcion": "Tabla de pruebas con su criterio, anunciada antes." },
+    { "paso": "Plan de validación", "descripcion": "Escenarios con usuarios y métricas." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de Construcción y del Plan de Verificación y Validación de ECOS. La tabla se anuncia antes de mostrarse.",
+    "seccion": "3.3 Construcción, Integración y Despliegue · 3.4 Plan de Verificación y Validación",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Esta sección describe cómo se construyó y desplegó ECOS y planifica cómo se verificará que el sistema se construyó correctamente y cómo se validará que responde a lo que necesitan sus usuarios.", "explicacion": "Anuncia las dos subsecciones." },
+      { "elemento": "Prácticas de construcción", "subtitulo": "Construcción e integración", "texto": "El código se escribió en Python 3.11 para el backend y TypeScript para el frontend, se versionó en GitHub con una rama por funcionalidad y revisión antes de cada integración, y las dependencias se fijaron en archivos de bloqueo.", "explicacion": "Lenguajes, control de versiones y dependencias.", "parrafo": true },
+      { "elemento": "Integración y despliegue", "texto": "Cada cambio ejecuta, mediante GitHub Actions, las pruebas automatizadas y la construcción de las imágenes Docker; el sistema se despliega con Docker Compose detrás de nginx en un servidor virtual, accesible por HTTPS.", "explicacion": "Integración continua, contenedores y producción." },
+      { "elemento": "Plan de verificación", "subtitulo": "Plan de Verificación y Validación", "texto": "La Tabla IX resume las pruebas previstas para verificar el sistema y el criterio con que se considerará cumplida cada una.", "explicacion": "Plan de pruebas en tabla, anunciada antes.", "parrafo": true, "tabla": { "numero": "IX", "titulo": "Plan de verificación de ECOS", "columnas": ["Tipo de prueba", "Qué verifica", "Criterio de aceptación"], "filas": [["Unitarias", "Funciones del backend y del frontend", "Cobertura ≥ 70 %"], ["Integración", "API con el modelo y la base de datos", "Todos los RF de prioridad alta"], ["Rendimiento", "Tiempo de clasificación", "p95 < 1,5 s"], ["Seguridad", "Controles del análisis STRIDE", "Sin vulnerabilidades altas"]] } },
+      { "elemento": "Plan de validación", "texto": "La validación se hará con 20 personas en dos puntos ecológicos: se medirá la proporción de residuos depositados en la caneca correcta con y sin la aplicación, y la usabilidad con la escala SUS, esperando al menos 70 puntos.", "explicacion": "Escenarios, participantes, métricas y criterio.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Reportar resultados de pruebas en el capítulo 3.", "prueba": "Planificar aquí y reportar los resultados en el capítulo 4.", "porque": "El capítulo 3 dice cómo se va a comprobar; el 4, qué se obtuvo." },
+    { "enLugarDe": "Un plan sin criterios de aceptación.", "prueba": "Un criterio medible por prueba.", "porque": "Sin criterio no hay forma de decir si se cumplió." },
+    { "enLugarDe": "Confundir verificación con validación.", "prueba": "Verificación: ¿se construyó bien? Validación: ¿sirve a los usuarios?", "porque": "Son dos preguntas distintas y el capítulo 4 las responde por separado." }
+  ],
+  "recomendaciones": [
+    "Relaciona cada prueba con los requisitos que verifica.",
+    "Incluye en el Anexo C la guía de instalación y despliegue.",
+    "Planea la validación con usuarios desde temprano: conseguir participantes toma tiempo."
+  ],
+  "dependeDe": [
+    "El número de participantes de la validación lo acuerdas con tu asesor según el alcance."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 3: Construcción, Integración y Despliegue; Plan de Verificación y Validación." }
+  ],
+  "laboratorio": "despliegue",
+  "relacionados": ["implementacion", "datos-y-resultados", "anexos"]
+}

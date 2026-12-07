@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "id": "diapositivas",
+  "titulo": "Diapositivas",
+  "queEs": "Son el apoyo visual de la sustentación. Cada diapositiva tiene arriba la sección numerada («05 · METODOLOGÍA»), un título que afirma la conclusión de esa diapositiva y un contenido que la muestra: bloques numerados, una cifra grande, una tabla comparativa reducida, un diagrama o una captura de la herramienta. Acompañan lo que dices; no lo repiten.",
+  "paraQueSirve": "Hacen visible lo que es difícil de explicar de palabra: cómo se conectan los componentes, cuánto mejor fue un modelo que otro, cómo se ve la herramienta.",
+  "queDebeIncluir": [
+    { "elemento": "Sección numerada", "descripcion": "Arriba de cada diapositiva, el número y nombre de la sección a la que pertenece." },
+    { "elemento": "Título que afirma", "descripcion": "La conclusión de la diapositiva («Solo 2 arquitecturas superan la admisión»), no un rótulo («Resultados»)." },
+    { "elemento": "Bloques numerados", "descripcion": "Dos a cuatro ideas cortas, numeradas, en lugar de párrafos." },
+    { "elemento": "Cifra o tabla", "descripcion": "Una cifra grande o una tabla comparativa reducida a lo clave, con el elegido resaltado." },
+    { "elemento": "La herramienta", "descripcion": "Capturas o video de la herramienta funcionando." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Primero el guion", "descripcion": "Escribe qué dirás y luego decide qué lo apoya." },
+    { "paso": "Una idea, un título", "descripcion": "El título es la frase que quieres que recuerden." },
+    { "paso": "Bloques y cifras", "descripcion": "Pocas palabras, números grandes, tablas reducidas." },
+    { "paso": "Respaldo al final", "descripcion": "Detalles técnicos que podrían preguntar, después del cierre." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado): una diapositiva de ECOS por cada recomendación. Cada color es una de las partes que debe tener.",
+    "formato": "diapositivas",
+    "fragmentos": [
+      { "elemento": "Sección numerada", "diapositiva": 11, "subtitulo": "05 · METODOLOGÍA", "texto": "Enfoque metodológico dual: Scrumban + CRISP-ML(Q)", "explicacion": "La sección numerada orienta al jurado en todo momento.", "puntos": ["Scrumban gestiona el proyecto.", "CRISP-ML(Q) conduce el ciclo del modelo."] },
+      { "elemento": "Título que afirma", "diapositiva": 13, "subtitulo": "05 · METODOLOGÍA", "texto": "EfficientNet-B0: el mejor F1 con respuesta en menos de 1 s", "explicacion": "El título es la conclusión, no un rótulo genérico.", "puntos": ["Criterio de éxito: F1 macro ≥ 0,85.", "ResNet-50 se sobreajusta desde la época 23."] },
+      { "elemento": "Bloques numerados", "diapositiva": 12, "subtitulo": "05 · METODOLOGÍA", "texto": "Arquitectura general de ECOS en tres capas", "explicacion": "Ideas numeradas y cortas en lugar de párrafos.", "puntos": ["Cliente web: React desde el navegador del celular.", "Servidor: FastAPI con el modelo en ONNX.", "Datos: PostgreSQL con el registro de consultas."] },
+      { "elemento": "Cifra o tabla", "diapositiva": 15, "subtitulo": "06 · RESULTADOS", "texto": "La separación correcta pasó del 52 % al 85 %", "explicacion": "Una cifra grande que se recuerda.", "cifra": { "valor": "85 %", "texto": "de residuos en la caneca correcta con ECOS" }, "puntos": ["Sin la aplicación: 52 %.", "20 usuarios en dos puntos ecológicos."] },
+      { "elemento": "La herramienta", "diapositiva": 20, "subtitulo": "09 · DEMO", "texto": "Así orienta ECOS a quien bota un residuo", "explicacion": "La herramienta visible, con plan B.", "puntos": ["Video de 40 segundos.", "Demo en vivo si la conexión lo permite."] }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Párrafos del documento pegados en la diapositiva.", "prueba": "Bloques numerados cortos y una cifra o imagen.", "porque": "Si el jurado lee, no te escucha." },
+    { "enLugarDe": "Títulos genéricos («Resultados», «Metodología»).", "prueba": "Títulos que afirman («Con ECOS la separación pasó al 85 %»).", "porque": "El título debe decir la idea que quieres que recuerden." },
+    { "enLugarDe": "Capturas de tablas del documento con letra diminuta.", "prueba": "Tablas reducidas a las columnas clave, con el elegido resaltado.", "porque": "Lo que no se lee no aporta." }
+  ],
+  "recomendaciones": [
+    "Numera las secciones y las diapositivas: el jurado puede pedir volver a una.",
+    "Usa los mismos nombres y cifras del documento.",
+    "Lleva la presentación en PDF y el video de la demo en local."
+  ],
+  "dependeDe": [
+    "Si el programa pide una plantilla institucional de diapositivas o el logo de la universidad, confírmalo con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Cantidad", "valor": "Orientativo: alrededor de una diapositiva por minuto, más las de respaldo." }
+  ],
+  "laboratorio": "diapositivas",
+  "relacionados": ["estructura", "manejo-del-tiempo", "preguntas"]
+}

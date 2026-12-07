@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "id": "despliegue",
+  "titulo": "Laboratorio de construcción y plan de verificación",
+  "descripcion": "Escribe tu construcción y plan de verificación y recibe una evaluación formativa con IA: falencias, fortalezas y cómo mejorar.",
+  "tema": "despliegue",
+  "actividades": [
+    {
+      "tipo": "redactar",
+      "id": "redacta",
+      "titulo": "Escribe tu construcción y plan de verificación",
+      "consigna": "Escribe tu construcción y plan de verificación con tus propias palabras (recomendado: 250 a 800 palabras). Tu AURA lo evaluará con IA: qué falta, qué falla y cómo mejorarlo. Tienes 2 evaluaciones, úsalas bien.",
+      "elemento": "construcción y plan de verificación",
+      "palabrasMin": 250,
+      "palabrasMax": 800
+    }
+  ]
+}

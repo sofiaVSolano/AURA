@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "estandares",
+  "titulo": "Estándares de ingeniería",
+  "queEs": "Es la última subsección del capítulo 2 (Estándares de Ingeniería Aplicables). Abre con un párrafo que presenta los estándares adoptados y cómo se usan, y desarrolla cada uno bajo un subtítulo en negrita y cursiva: qué es el estándar y cómo se aplica concretamente en tu proyecto (qué parte tomas, en qué sección se refleja y cómo se evalúa).",
+  "paraQueSirve": "Muestra que el proyecto sigue prácticas reconocidas de ingeniería de software y seguridad, y conecta el marco de referencia con el diseño del capítulo 3 y la evaluación del capítulo 4.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué estándares se adoptan, que no se busca certificación sino tomar lo pertinente, y en qué secciones se reflejan." },
+    { "elemento": "Qué es el estándar", "descripcion": "Bajo su subtítulo, qué define el estándar, con su cita." },
+    { "elemento": "Cómo se aplica en el proyecto", "descripcion": "Qué parte del estándar tomas, en qué sección del documento se refleja y cómo se evalúa su cumplimiento." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Presenta los estándares y su uso general." },
+    { "paso": "Un subtítulo por estándar", "descripcion": "Por ejemplo, ISO/IEC/IEEE 12207, ISO/IEC 25010, OWASP Top 10, ISO/IEC 27001." },
+    { "paso": "Qué es", "descripcion": "Una o dos frases con su cita." },
+    { "paso": "Cómo se aplica", "descripcion": "Las prácticas concretas y las secciones donde se ven." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de los estándares de ECOS, con la estructura de un trabajo real del programa.",
+    "seccion": "2.3 Estándares de Ingeniería Aplicables",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Esta sección presenta los estándares de ingeniería de software y de seguridad que se adoptan como guía para el desarrollo de ECOS, junto con la forma concreta en que cada uno se aplica. Dada la naturaleza de prototipo del proyecto, ningún estándar se adopta en su totalidad ni se busca una certificación formal; en su lugar, se retoman los elementos pertinentes al alcance del sistema.", "explicacion": "Presenta los estándares y aclara cómo se usan." },
+      { "elemento": "Qué es el estándar", "subtitulo": "ISO/IEC 25010 — Modelo de calidad del producto", "texto": "El modelo ISO/IEC 25010 [20] define ocho características de calidad del producto de software, entre ellas la adecuación funcional, la eficiencia de desempeño y la usabilidad.", "explicacion": "Qué define el estándar, con su cita.", "parrafo": true },
+      { "elemento": "Cómo se aplica en el proyecto", "texto": "En ECOS, la eficiencia de desempeño orienta el requisito de responder en menos de un segundo y la usabilidad se evalúa con la escala SUS en la validación con usuarios (Capítulo 4).", "explicacion": "Qué se toma del estándar y dónde se refleja y evalúa." },
+      { "elemento": "Qué es el estándar", "subtitulo": "OWASP Top 10 — Riesgos de seguridad en aplicaciones web", "texto": "El OWASP Top 10 [21] recoge los riesgos más críticos de las aplicaciones web, como la inyección, el control de acceso deficiente y el uso de componentes vulnerables.", "explicacion": "Segundo estándar con su propio subtítulo.", "parrafo": true },
+      { "elemento": "Cómo se aplica en el proyecto", "texto": "A partir de esta guía se adoptan la validación del tamaño y tipo de las imágenes recibidas, la limitación de solicitudes por usuario y la auditoría de dependencias; su cumplimiento se analiza con STRIDE en la Sección 3.2 y se evalúa en el Capítulo 4.", "explicacion": "Prácticas concretas, sección de diseño y sección de evaluación." }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Listar estándares sin decir cómo se aplican.", "prueba": "Para cada uno, qué parte tomas y dónde se ve en tu trabajo.", "porque": "Un estándar mencionado pero no aplicado no aporta." },
+    { "enLugarDe": "Afirmar que el sistema «cumple» un estándar completo.", "prueba": "Decir qué elementos se retoman y que no se busca certificación.", "porque": "Un prototipo académico rara vez cumple un estándar entero, y el jurado lo sabe." },
+    { "enLugarDe": "Estándares que no aparecen después en la evaluación.", "prueba": "Retomarlos en la Evaluación de la Seguridad y Estándares del capítulo 4.", "porque": "Lo que declaras aquí se verifica allá." }
+  ],
+  "recomendaciones": [
+    "Elige pocos estándares y aplícalos bien: procesos (12207), calidad (25010) y seguridad (OWASP) suelen bastar.",
+    "Si tu sistema usa un modelo de lenguaje, considera el OWASP Top 10 para LLM.",
+    "Referencia las secciones donde se aplica cada estándar con su número."
+  ],
+  "dependeDe": [
+    "Qué estándares son obligatorios para el programa lo confirmas con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 2: Estándares de Ingeniería Aplicables." }
+  ],
+  "laboratorio": "estandares",
+  "relacionados": ["implementacion", "despliegue", "datos-y-resultados"]
+}
