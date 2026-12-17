@@ -47,10 +47,18 @@ const NOMBRES_IDIOMA: Record<string, string> = { es: 'Español', en: 'English' }
 /** Fuentes del reproductor para un video publicado; null si no se puede reproducir. */
 export function fuentesDe(video: EntradaVideo): FuentesVideo | null {
   const a = video.archivos;
-  if (video.estado !== 'publicado' || !a.video) return null;
+  if (video.estado !== 'publicado' || (!a.video && !a.youtube)) return null;
   const url = (f: string | null) => (f ? urlArchivoVideo(video, f) : undefined);
+  if (a.youtube) {
+    return {
+      youtube: a.youtube,
+      poster: url(a.poster),
+      transcripcion: url(a.transcripcion),
+      subtitulos: [],
+    };
+  }
   return {
-    video: urlArchivoVideo(video, a.video),
+    video: urlArchivoVideo(video, a.video as string),
     videoAlterno: url(a.videoAlterno),
     videoMovil: url(a.videoMovil ?? null),
     poster: url(a.poster),

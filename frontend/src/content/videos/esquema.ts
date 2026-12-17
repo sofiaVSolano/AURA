@@ -15,6 +15,11 @@ export const DURACION_MAXIMA_SEGUNDOS = 360;
 export interface ArchivosVideo {
   /** Ruta del recurso: archivo final MP4 (H.264/AAC, compatible) dentro de la carpeta; null si no existe. */
   video: string | null;
+  /**
+   * Id del video en YouTube (11 caracteres), opcional. Si existe, la página reproduce desde
+   * YouTube (youtube-nocookie) y los archivos de video locales no se publican con el sitio.
+   */
+  youtube?: string | null;
   /** Formato optimizado opcional (WebM AV1/VP9), servido primero si existe. */
   videoAlterno: string | null;
   /**
@@ -62,7 +67,9 @@ export interface EntradaVideo extends MetadatosVideo {
 /** Archivos que deben existir en disco si el video está publicado. */
 export function archivosRequeridos(v: MetadatosVideo): string[] {
   const a = v.archivos;
-  return [a.video, a.videoAlterno, a.videoMovil ?? null, a.poster, a.transcripcion, ...Object.values(a.subtitulos)].filter(
+  // Con YouTube los videos se sirven desde allá: solo viajan con el sitio portada, subtítulos y transcripción.
+  const videos = a.youtube ? [] : [a.video, a.videoAlterno, a.videoMovil ?? null];
+  return [...videos, a.poster, a.transcripcion, ...Object.values(a.subtitulos)].filter(
     (x): x is string => x !== null,
   );
 }
