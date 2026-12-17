@@ -1,6 +1,6 @@
 // Contraseñas (scrypt) y sesiones (token aleatorio; en la base solo se guarda su hash).
 import { createHash, randomBytes, randomUUID, scrypt, timingSafeEqual, type ScryptOptions } from 'node:crypto';
-import type { DatabaseSync } from 'node:sqlite';
+import type { Bd } from './conexion.ts';
 
 const PARAMETROS = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 } satisfies ScryptOptions;
 const LARGO = 64;
@@ -47,11 +47,12 @@ export interface Sesion {
   tokenHash: string;
 }
 
-export function crearSesion(db: DatabaseSync, usuarioId: number, dias: number): { token: string; csrf: string } {
+export async function crearSesion(db: Bd, usuarioId: number, dias: number): Promise<{ token: string; csrf: string }> {
   const token = randomBytes(32).toString('base64url');
   const csrf = randomBytes(24).toString('base64url');
   const ahora = new Date();
-  db.prepare('INSERT INTO sesiones (token_hash, usuario_id, csrf, creada, expira) VALUES (?, ?, ?, ?, ?)').run(
+  await db.ejecutar(
+    'INSERT INTO sesiones (token_hash, usuario_id, csrf, creada, expira) VALUES (?, ?, ?, ?, ?)',
     hashToken(token),
     usuarioId,
     csrf,
@@ -61,23 +62,22 @@ export function crearSesion(db: DatabaseSync, usuarioId: number, dias: number): 
   return { token, csrf };
 }
 
-export function buscarSesion(db: DatabaseSync, token: string | undefined): Sesion | null {
+export async function buscarSesion(db: Bd, token: string | undefined): Promise<Sesion | null> {
   if (!token || token.length > 100) return null;
-  const fila = db
-    .prepare(
-      `SELECT s.token_hash, s.usuario_id, s.csrf, s.expira, u.correo FROM sesiones s
-       JOIN usuarios u ON u.id = s.usuario_id WHERE s.token_hash = ?`,
-    )
-    .get(hashToken(token)) as { token_hash: string; usuario_id: number; csrf: string; expira: string; correo: string } | undefined;
+  const fila = await db.uno<{ token_hash: string; usuario_id: number; csrf: string; expira: string; correo: string }>(
+    `SELECT s.token_hash, s.usuario_id, s.csrf, s.expira, u.correo FROM sesiones s
+     JOIN usuarios u ON u.id = s.usuario_id WHERE s.token_hash = ?`,
+    hashToken(token),
+  );
   if (!fila) return null;
   if (Date.parse(fila.expira) <= Date.now()) {
-    db.prepare('DELETE FROM sesiones WHERE token_hash = ?').run(fila.token_hash);
+    await db.ejecutar('DELETE FROM sesiones WHERE token_hash = ?', fila.token_hash);
     return null;
   }
   return { usuarioId: fila.usuario_id, correo: fila.correo, csrf: fila.csrf, tokenHash: fila.token_hash };
 }
 
-export const cerrarSesion = (db: DatabaseSync, tokenHash: string) => db.prepare('DELETE FROM sesiones WHERE token_hash = ?').run(tokenHash);
-export const limpiarSesionesVencidas = (db: DatabaseSync) => db.prepare('DELETE FROM sesiones WHERE expira <= ?').run(new Date().toISOString());
+export const cerrarSesion = (db: Bd, tokenHash: string) => db.ejecutar('DELETE FROM sesiones WHERE token_hash = ?', tokenHash);
+export const limpiarSesionesVencidas = (db: Bd) => db.ejecutar('DELETE FROM sesiones WHERE expira <= ?', new Date().toISOString());
 /** Identificador público aleatorio (para los registros que viajan al navegador). */
 export const nuevoId = () => randomUUID();

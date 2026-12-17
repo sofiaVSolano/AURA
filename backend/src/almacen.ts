@@ -1,7 +1,7 @@
 // Datos personales en tablas normalizadas (una fila por dato, con sus restricciones).
 // El API sigue intercambiando el «estado» de cada módulo como antes (mismo contrato
 // con el frontend): aquí se traduce estado ⇄ tablas. Los estados ya llegan validados.
-import type { DatabaseSync } from 'node:sqlite';
+import type { Bd } from './conexion.ts';
 import type { EstadoAura } from '../../frontend/src/features/mi-aura/dominio/modelo.ts';
 import type { EstadoEmocional } from '../../frontend/src/features/emocional/dominio/estadoEmocional.ts';
 import type { EstadoAcademico } from '../../frontend/src/features/academica/dominio/estadoAcademico.ts';
@@ -17,88 +17,79 @@ const TABLAS: Record<Modulo, string[]> = {
 };
 
 /** ¿La persona ya guardó este módulo alguna vez? (distingue «vacío» de «nunca guardado»). */
-export function existeModulo(db: DatabaseSync, usuarioId: number, modulo: Modulo): boolean {
-  return Boolean(db.prepare('SELECT 1 FROM modulos_guardados WHERE usuario_id = ? AND modulo = ?').get(usuarioId, modulo));
+export async function existeModulo(db: Bd, usuarioId: number, modulo: Modulo): Promise<boolean> {
+  return Boolean(await db.uno('SELECT 1 FROM modulos_guardados WHERE usuario_id = ? AND modulo = ?', usuarioId, modulo));
 }
 
-export function leerModulo(db: DatabaseSync, usuarioId: number, modulo: Modulo): EstadoAura | EstadoEmocional | EstadoAcademico | null {
+export async function leerModulo(db: Bd, usuarioId: number, modulo: Modulo): Promise<EstadoAura | EstadoEmocional | EstadoAcademico | null> {
   if (modulo === 'mi-aura') return leerAura(db, usuarioId);
-  if (!existeModulo(db, usuarioId, modulo)) return null;
+  if (!(await existeModulo(db, usuarioId, modulo))) return null;
   return modulo === 'emocional' ? leerEmocional(db, usuarioId) : leerAcademica(db, usuarioId);
 }
 
-/** Reemplaza el módulo completo de la persona (en una transacción: todo o nada). */
-export function escribirModulo(
-  db: DatabaseSync,
+/**
+ * Reemplaza el módulo completo de la persona (en una transacción: todo o nada).
+ * Si ya se está dentro de una transacción, `db` debe ser la conexión de esa transacción.
+ */
+export async function escribirModulo(
+  db: Bd,
   usuarioId: number,
   modulo: Modulo,
   estado: unknown,
   { dentroDeTransaccion = false, actualizado = new Date().toISOString() }: { dentroDeTransaccion?: boolean; actualizado?: string } = {},
-): void {
-  const hacer = dentroDeTransaccion ? (f: () => void) => f() : (f: () => void) => transaccion(db, f);
-  hacer(() => {
-    borrarTablas(db, usuarioId, modulo);
-    if (modulo === 'mi-aura') escribirAura(db, usuarioId, estado as EstadoAura);
-    else if (modulo === 'emocional') escribirEmocional(db, usuarioId, estado as EstadoEmocional);
-    else escribirAcademica(db, usuarioId, estado as EstadoAcademico);
-    db.prepare(
+): Promise<void> {
+  const hacer = async (t: Bd) => {
+    await borrarTablas(t, usuarioId, modulo);
+    if (modulo === 'mi-aura') await escribirAura(t, usuarioId, estado as EstadoAura);
+    else if (modulo === 'emocional') await escribirEmocional(t, usuarioId, estado as EstadoEmocional);
+    else await escribirAcademica(t, usuarioId, estado as EstadoAcademico);
+    await t.ejecutar(
       `INSERT INTO modulos_guardados (usuario_id, modulo, actualizado) VALUES (?, ?, ?)
        ON CONFLICT (usuario_id, modulo) DO UPDATE SET actualizado = excluded.actualizado`,
-    ).run(usuarioId, modulo, actualizado);
+      usuarioId,
+      modulo,
+      actualizado,
+    );
+  };
+  if (dentroDeTransaccion) await hacer(db);
+  else await db.transaccion(hacer);
+}
+
+export async function borrarModulo(db: Bd, usuarioId: number, modulo: Modulo): Promise<void> {
+  await db.transaccion(async (t) => {
+    await borrarTablas(t, usuarioId, modulo);
+    await t.ejecutar('DELETE FROM modulos_guardados WHERE usuario_id = ? AND modulo = ?', usuarioId, modulo);
+    if (modulo === 'mi-aura') await t.ejecutar('DELETE FROM experiencias WHERE usuario_id = ?', usuarioId);
   });
 }
 
-export function borrarModulo(db: DatabaseSync, usuarioId: number, modulo: Modulo): void {
-  transaccion(db, () => {
-    borrarTablas(db, usuarioId, modulo);
-    db.prepare('DELETE FROM modulos_guardados WHERE usuario_id = ? AND modulo = ?').run(usuarioId, modulo);
-    if (modulo === 'mi-aura') db.prepare('DELETE FROM experiencias WHERE usuario_id = ?').run(usuarioId);
-  });
-}
-
-function borrarTablas(db: DatabaseSync, usuarioId: number, modulo: Modulo) {
+async function borrarTablas(db: Bd, usuarioId: number, modulo: Modulo) {
   // Los nombres de tabla vienen de la constante TABLAS (nunca del usuario)
-  for (const t of TABLAS[modulo]) db.prepare(`DELETE FROM ${t} WHERE usuario_id = ?`).run(usuarioId);
-}
-
-export function transaccion(db: DatabaseSync, f: () => void) {
-  db.exec('BEGIN');
-  try {
-    f();
-    db.exec('COMMIT');
-  } catch (e) {
-    db.exec('ROLLBACK');
-    throw e;
-  }
+  for (const t of TABLAS[modulo]) await db.ejecutar(`DELETE FROM ${t} WHERE usuario_id = ?`, usuarioId);
 }
 
 // — Mi AURA —
-function leerAura(db: DatabaseSync, usuarioId: number): EstadoAura | null {
-  const p = db.prepare('SELECT * FROM aura_perfiles WHERE usuario_id = ?').get(usuarioId) as
-    | {
-        nombre: string;
-        color_principal: string;
-        color_complementario: string;
-        forma: string;
-        expresion: string;
-        onboarding_completado: number;
-        momento_proyecto: string | null;
-        fecha_inicio: string | null;
-        ultima_etapa_vista: string;
-      }
-    | undefined;
+async function leerAura(db: Bd, usuarioId: number): Promise<EstadoAura | null> {
+  const p = await db.uno<{
+    nombre: string;
+    color_principal: string;
+    color_complementario: string;
+    forma: string;
+    expresion: string;
+    onboarding_completado: number;
+    momento_proyecto: string | null;
+    fecha_inicio: string | null;
+    ultima_etapa_vista: string;
+  }>('SELECT * FROM aura_perfiles WHERE usuario_id = ?', usuarioId);
   const experiencias = (
-    db.prepare('SELECT uid, tipo, dimension, ref_id, fecha FROM experiencias WHERE usuario_id = ? ORDER BY fecha, id').all(usuarioId) as Array<{
-      uid: string;
-      tipo: string;
-      dimension: string;
-      ref_id: string;
-      fecha: string;
-    }>
+    await db.todos<{ uid: string; tipo: string; dimension: string; ref_id: string; fecha: string }>(
+      'SELECT uid, tipo, dimension, ref_id, fecha FROM experiencias WHERE usuario_id = ? ORDER BY fecha, id',
+      usuarioId,
+    )
   ).map((e) => ({ id: e.uid, tipo: e.tipo, dimension: e.dimension, refId: e.ref_id, fecha: e.fecha }));
   // Sin perfil pero con experiencias (p. ej. hizo un laboratorio antes de dar vida a su AURA)
   if (!p && experiencias.length === 0) return null;
-  const decoraciones = (db.prepare('SELECT decoracion FROM aura_decoraciones WHERE usuario_id = ? ORDER BY orden').all(usuarioId) as Array<{ decoracion: string }>).map(
+  const decoraciones = (await db.todos<{ decoracion: string }>('SELECT decoracion FROM aura_decoraciones WHERE usuario_id = ? ORDER BY orden', usuarioId)).map(
     (d) => d.decoracion,
   );
   return {
@@ -117,13 +108,12 @@ function leerAura(db: DatabaseSync, usuarioId: number): EstadoAura | null {
   };
 }
 
-function escribirAura(db: DatabaseSync, usuarioId: number, e: EstadoAura) {
+async function escribirAura(db: Bd, usuarioId: number, e: EstadoAura) {
   const p = e.preferencias;
-  db.prepare(
+  await db.ejecutar(
     `INSERT INTO aura_perfiles (usuario_id, nombre, color_principal, color_complementario, forma, expresion,
        onboarding_completado, momento_proyecto, fecha_inicio, ultima_etapa_vista)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).run(
     usuarioId,
     p.nombre,
     p.colorPrincipal,
@@ -135,69 +125,92 @@ function escribirAura(db: DatabaseSync, usuarioId: number, e: EstadoAura) {
     e.onboarding.fechaInicio,
     e.ultimaEtapaVista,
   );
-  const deco = db.prepare('INSERT OR IGNORE INTO aura_decoraciones (usuario_id, decoracion, orden) VALUES (?, ?, ?)');
-  p.decoraciones.forEach((d, i) => deco.run(usuarioId, d, i));
+  for (const [i, d] of p.decoraciones.entries()) {
+    await db.ejecutar('INSERT INTO aura_decoraciones (usuario_id, decoracion, orden) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', usuarioId, d, i);
+  }
 }
 
 // — AURA emocional —
-function leerEmocional(db: DatabaseSync, usuarioId: number): EstadoEmocional {
-  const guardados = (db.prepare('SELECT video_id FROM emocional_guardados WHERE usuario_id = ? ORDER BY orden').all(usuarioId) as Array<{ video_id: string }>).map(
+async function leerEmocional(db: Bd, usuarioId: number): Promise<EstadoEmocional> {
+  const guardados = (await db.todos<{ video_id: string }>('SELECT video_id FROM emocional_guardados WHERE usuario_id = ? ORDER BY orden', usuarioId)).map(
     (g) => g.video_id,
   );
   const vistos: EstadoEmocional['vistos'] = {};
-  for (const v of db.prepare('SELECT video_id, fraccion, completado FROM emocional_vistos WHERE usuario_id = ?').all(usuarioId) as Array<{
-    video_id: string;
-    fraccion: number;
-    completado: number;
-  }>) {
+  for (const v of await db.todos<{ video_id: string; fraccion: number; completado: number }>(
+    'SELECT video_id, fraccion, completado FROM emocional_vistos WHERE usuario_id = ?',
+    usuarioId,
+  )) {
     vistos[v.video_id] = { fraccion: v.fraccion, completado: Boolean(v.completado) };
   }
   const aprendizajes = (
-    db.prepare('SELECT uid, video_id, texto, fecha FROM emocional_aprendizajes WHERE usuario_id = ? ORDER BY fecha, id').all(usuarioId) as Array<{
-      uid: string;
-      video_id: string;
-      texto: string;
-      fecha: string;
-    }>
+    await db.todos<{ uid: string; video_id: string; texto: string; fecha: string }>(
+      'SELECT uid, video_id, texto, fecha FROM emocional_aprendizajes WHERE usuario_id = ? ORDER BY fecha, id',
+      usuarioId,
+    )
   ).map((a) => ({ id: a.uid, videoId: a.video_id, texto: a.texto, fecha: a.fecha }));
   return { version: 1, guardados, vistos, aprendizajes };
 }
 
-function escribirEmocional(db: DatabaseSync, usuarioId: number, e: EstadoEmocional) {
-  const g = db.prepare('INSERT OR IGNORE INTO emocional_guardados (usuario_id, video_id, orden) VALUES (?, ?, ?)');
-  e.guardados.forEach((v, i) => g.run(usuarioId, v, i));
-  const v = db.prepare('INSERT OR IGNORE INTO emocional_vistos (usuario_id, video_id, fraccion, completado) VALUES (?, ?, ?, ?)');
-  for (const [id, a] of Object.entries(e.vistos)) v.run(usuarioId, id, a.fraccion, a.completado ? 1 : 0);
-  const a = db.prepare('INSERT OR IGNORE INTO emocional_aprendizajes (uid, usuario_id, video_id, texto, fecha) VALUES (?, ?, ?, ?, ?)');
-  for (const x of e.aprendizajes) a.run(x.id, usuarioId, x.videoId, x.texto, x.fecha); // x.id → uid
+async function escribirEmocional(db: Bd, usuarioId: number, e: EstadoEmocional) {
+  for (const [i, v] of e.guardados.entries()) {
+    await db.ejecutar('INSERT INTO emocional_guardados (usuario_id, video_id, orden) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', usuarioId, v, i);
+  }
+  for (const [id, a] of Object.entries(e.vistos)) {
+    await db.ejecutar(
+      'INSERT INTO emocional_vistos (usuario_id, video_id, fraccion, completado) VALUES (?, ?, ?, ?) ON CONFLICT DO NOTHING',
+      usuarioId,
+      id,
+      a.fraccion,
+      a.completado ? 1 : 0,
+    );
+  }
+  for (const x of e.aprendizajes) {
+    // x.id → uid
+    await db.ejecutar(
+      'INSERT INTO emocional_aprendizajes (uid, usuario_id, video_id, texto, fecha) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING',
+      x.id,
+      usuarioId,
+      x.videoId,
+      x.texto,
+      x.fecha,
+    );
+  }
 }
 
 // — AURA académica —
-function leerAcademica(db: DatabaseSync, usuarioId: number): EstadoAcademico {
+async function leerAcademica(db: Bd, usuarioId: number): Promise<EstadoAcademico> {
   const temas: EstadoAcademico['temas'] = {};
-  for (const t of db.prepare('SELECT tema_id, estado FROM academica_temas WHERE usuario_id = ?').all(usuarioId) as Array<{ tema_id: string; estado: string }>) {
+  for (const t of await db.todos<{ tema_id: string; estado: string }>('SELECT tema_id, estado FROM academica_temas WHERE usuario_id = ?', usuarioId)) {
     temas[t.tema_id] = t.estado as EstadoAcademico['temas'][string];
   }
   const avances = (
-    db.prepare('SELECT uid, tema_id, texto, fecha FROM academica_avances WHERE usuario_id = ? ORDER BY fecha, id').all(usuarioId) as Array<{
-      uid: string;
-      tema_id: string;
-      texto: string;
-      fecha: string;
-    }>
+    await db.todos<{ uid: string; tema_id: string; texto: string; fecha: string }>(
+      'SELECT uid, tema_id, texto, fecha FROM academica_avances WHERE usuario_id = ? ORDER BY fecha, id',
+      usuarioId,
+    )
   ).map((a) => ({ id: a.uid, temaId: a.tema_id, texto: a.texto, fecha: a.fecha }));
   const actividades: EstadoAcademico['actividades'] = {};
-  for (const a of db.prepare('SELECT clave, fecha FROM academica_actividades WHERE usuario_id = ?').all(usuarioId) as Array<{ clave: string; fecha: string }>) {
+  for (const a of await db.todos<{ clave: string; fecha: string }>('SELECT clave, fecha FROM academica_actividades WHERE usuario_id = ?', usuarioId)) {
     actividades[a.clave] = a.fecha;
   }
   return { version: 1, temas, avances, actividades };
 }
 
-function escribirAcademica(db: DatabaseSync, usuarioId: number, e: EstadoAcademico) {
-  const t = db.prepare('INSERT OR IGNORE INTO academica_temas (usuario_id, tema_id, estado) VALUES (?, ?, ?)');
-  for (const [id, estado] of Object.entries(e.temas)) t.run(usuarioId, id, estado);
-  const a = db.prepare('INSERT OR IGNORE INTO academica_avances (uid, usuario_id, tema_id, texto, fecha) VALUES (?, ?, ?, ?, ?)');
-  for (const x of e.avances) a.run(x.id, usuarioId, x.temaId, x.texto, x.fecha);
-  const c = db.prepare('INSERT OR IGNORE INTO academica_actividades (usuario_id, clave, fecha) VALUES (?, ?, ?)');
-  for (const [clave, fecha] of Object.entries(e.actividades)) c.run(usuarioId, clave, fecha);
+async function escribirAcademica(db: Bd, usuarioId: number, e: EstadoAcademico) {
+  for (const [id, estado] of Object.entries(e.temas)) {
+    await db.ejecutar('INSERT INTO academica_temas (usuario_id, tema_id, estado) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', usuarioId, id, estado);
+  }
+  for (const x of e.avances) {
+    await db.ejecutar(
+      'INSERT INTO academica_avances (uid, usuario_id, tema_id, texto, fecha) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING',
+      x.id,
+      usuarioId,
+      x.temaId,
+      x.texto,
+      x.fecha,
+    );
+  }
+  for (const [clave, fecha] of Object.entries(e.actividades)) {
+    await db.ejecutar('INSERT INTO academica_actividades (usuario_id, clave, fecha) VALUES (?, ?, ?) ON CONFLICT DO NOTHING', usuarioId, clave, fecha);
+  }
 }

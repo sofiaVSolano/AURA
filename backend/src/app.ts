@@ -20,6 +20,8 @@ import {
 } from './auth.ts';
 import { borrarModulo, escribirModulo, leerModulo as leerModuloBd, MODULOS, type Modulo } from './almacen.ts';
 import { abrirBd } from './bd.ts';
+import { abrirBdPostgres } from './bdPostgres.ts';
+import { bdSqlite, type Bd } from './conexion.ts';
 import type { Config } from './config.ts';
 import { cargarContenido, referenciaValida } from './contenido.ts';
 import { cookie, ErrorHttp, leerCookies, leerJson, responder } from './http.ts';
@@ -48,7 +50,12 @@ interface Contexto {
 type Manejador = (c: Contexto) => Promise<void>;
 
 export function crearApp(config: Config) {
-  const db = abrirBd(config.rutaBd);
+  // PostgreSQL (Supabase) si hay DATABASE_URL; si no, SQLite local (desarrollo y pruebas)
+  const { bd: db, listo }: { bd: Bd; listo: Promise<void> } = config.urlBd
+    ? abrirBdPostgres(config.urlBd, { esquema: config.esquemaBd })
+    : { bd: bdSqlite(abrirBd(config.rutaBd)), listo: Promise.resolve() };
+  // Si la base no responde al arrancar, el API contesta 503 (no se cae el proceso)
+  listo.catch((e: unknown) => console.error('[api] no se pudo abrir la base de datos:', e instanceof Error ? e.message : e));
   const contenido = cargarContenido(config.rutaContenido);
   const nombreCookie = config.cookieSegura ? '__Host-aura_sesion' : 'aura_sesion';
   const limiteGeneral = crearLimitador(300, 60_000);
@@ -56,14 +63,14 @@ export function crearApp(config: Config) {
   const limiteRegistro = crearLimitador(config.limiteRegistro, 60 * 60_000);
   const limiteExperiencias = crearLimitador(120, 60 * 60_000);
   const limiteIa = crearLimitador(30, 60 * 60_000);
-  const usadas = (usuarioId: number, clave: string) =>
-    (db.prepare('SELECT COUNT(*) AS n FROM evaluaciones_ia WHERE usuario_id = ? AND clave = ?').get(usuarioId, clave) as { n: number }).n;
+  const usadas = async (usuarioId: number, clave: string) =>
+    (await db.uno<{ n: number }>('SELECT CAST(COUNT(*) AS INTEGER) AS n FROM evaluaciones_ia WHERE usuario_id = ? AND clave = ?', usuarioId, clave))?.n ?? 0;
   const anotarUso = (usuarioId: number, clave: string) =>
-    db.prepare('INSERT INTO evaluaciones_ia (usuario_id, clave, fecha) VALUES (?, ?, ?)').run(usuarioId, clave, new Date().toISOString());
+    db.ejecutar('INSERT INTO evaluaciones_ia (usuario_id, clave, fecha) VALUES (?, ?, ?)', usuarioId, clave, new Date().toISOString());
   /** Laboratorios: cuántas actividades completó la persona (validado con sus experiencias). */
-  const avanceLabs = (usuarioId: number) => {
+  const avanceLabs = async (usuarioId: number) => {
     const hechas = new Set(
-      (db.prepare("SELECT ref_id FROM experiencias WHERE usuario_id = ? AND tipo = 'ejercicio-completado'").all(usuarioId) as Array<{ ref_id: string }>).map((r) =>
+      (await db.todos<{ ref_id: string }>("SELECT ref_id FROM experiencias WHERE usuario_id = ? AND tipo = 'ejercicio-completado'", usuarioId)).map((r) =>
         r.ref_id.replace(/^lab:/, ''),
       ),
     );
@@ -76,14 +83,16 @@ export function crearApp(config: Config) {
     return config.claveIa;
   };
   const limpieza = setInterval(() => {
-    limpiarSesionesVencidas(db);
-    db.exec('PRAGMA optimize');
+    void (async () => {
+      await limpiarSesionesVencidas(db);
+      await db.mantener();
+    })().catch((e: unknown) => console.error('[api] limpieza:', e instanceof Error ? e.message : e));
   }, 60 * 60_000);
   limpieza.unref();
 
   const sesionDe = (req: IncomingMessage) => buscarSesion(db, leerCookies(req)[nombreCookie]);
-  const exigirSesion = (req: IncomingMessage, conCsrf = true): Sesion => {
-    const s = sesionDe(req);
+  const exigirSesion = async (req: IncomingMessage, conCsrf = true): Promise<Sesion> => {
+    const s = await sesionDe(req);
     if (!s) throw new ErrorHttp(401, 'sin_sesion', 'Inicia sesión para continuar.');
     if (conCsrf && req.headers['x-csrf-token'] !== s.csrf) throw new ErrorHttp(403, 'csrf', 'La sesión no es válida. Recarga la página.');
     return s;
@@ -92,19 +101,16 @@ export function crearApp(config: Config) {
     res.setHeader('Set-Cookie', cookie(nombreCookie, token, { maxAge: config.diasSesion * 86_400, segura: config.cookieSegura }));
   const borrarCookie = (res: ServerResponse) => res.setHeader('Set-Cookie', cookie(nombreCookie, '', { maxAge: 0, segura: config.cookieSegura }));
 
-  const experienciasDe = (usuarioId: number): Experiencia[] =>
+  const experienciasDe = async (usuarioId: number): Promise<Experiencia[]> =>
     (
-      db.prepare('SELECT uid, tipo, dimension, ref_id, fecha FROM experiencias WHERE usuario_id = ? ORDER BY fecha, id').all(usuarioId) as Array<{
-        uid: string;
-        tipo: TipoExperiencia;
-        dimension: 'emocional' | 'academica';
-        ref_id: string;
-        fecha: string;
-      }>
+      await db.todos<{ uid: string; tipo: TipoExperiencia; dimension: 'emocional' | 'academica'; ref_id: string; fecha: string }>(
+        'SELECT uid, tipo, dimension, ref_id, fecha FROM experiencias WHERE usuario_id = ? ORDER BY fecha, id',
+        usuarioId,
+      )
     ).map((e) => ({ id: e.uid, tipo: e.tipo, dimension: e.dimension, refId: e.ref_id, fecha: e.fecha }));
 
   /** Estado de un módulo leído de sus tablas (Mi AURA siempre con las experiencias del servidor). */
-  const leerModulo = (usuarioId: number, modulo: Modulo): unknown => leerModuloBd(db, usuarioId, modulo);
+  const leerModulo = (usuarioId: number, modulo: Modulo): Promise<unknown> => leerModuloBd(db, usuarioId, modulo);
 
   const rutas: Array<[string, RegExp, Manejador]> = [];
   const ruta = (metodo: string, patron: string, m: Manejador) =>
@@ -123,15 +129,23 @@ export function crearApp(config: Config) {
     if (d.consentimiento !== true || d.versionConsentimiento !== VERSION_CONSENTIMIENTO) {
       throw new ErrorHttp(422, 'sin_consentimiento', 'Para crear la cuenta necesitamos tu consentimiento.');
     }
-    if (db.prepare('SELECT 1 FROM usuarios WHERE correo = ?').get(correo)) {
+    if (await db.uno('SELECT 1 FROM usuarios WHERE correo = ?', correo)) {
       throw new ErrorHttp(409, 'correo_en_uso', 'Ya existe una cuenta con ese correo. Inicia sesión.');
     }
     const ahora = new Date().toISOString();
     // El id lo asigna la base (entero incremental)
-    const { id } = db
-      .prepare('INSERT INTO usuarios (correo, hash, creado, consentimiento_version, consentimiento_fecha) VALUES (?, ?, ?, ?, ?) RETURNING id')
-      .get(correo, await hashContrasena(d.contrasena as string), ahora, VERSION_CONSENTIMIENTO, ahora) as { id: number };
-    const s = crearSesion(db, id, config.diasSesion);
+    const hash = await hashContrasena(d.contrasena as string);
+    const fila = await db.uno<{ id: number }>(
+      'INSERT INTO usuarios (correo, hash, creado, consentimiento_version, consentimiento_fecha) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING RETURNING id',
+      correo,
+      hash,
+      ahora,
+      VERSION_CONSENTIMIENTO,
+      ahora,
+    );
+    // Dos registros simultáneos con el mismo correo: solo uno crea la cuenta
+    if (!fila) throw new ErrorHttp(409, 'correo_en_uso', 'Ya existe una cuenta con ese correo. Inicia sesión.');
+    const s = await crearSesion(db, fila.id, config.diasSesion);
     fijarCookie(res, s.token);
     responder(res, 201, { usuario: { correo }, csrf: s.csrf }, { 'Set-Cookie': res.getHeader('Set-Cookie') as string });
   });
@@ -141,21 +155,21 @@ export function crearApp(config: Config) {
     const correo = typeof d.correo === 'string' ? d.correo.trim().toLowerCase() : '';
     limiteIngreso.consumir(`${ip}|${correo}`);
     const fila = validarCorreo(correo)
-      ? (db.prepare('SELECT id, hash FROM usuarios WHERE correo = ?').get(correo) as { id: number; hash: string } | undefined)
+      ? await db.uno<{ id: number; hash: string }>('SELECT id, hash FROM usuarios WHERE correo = ?', correo)
       : undefined;
     const clave = typeof d.contrasena === 'string' ? d.contrasena.slice(0, 128) : '';
     // Siempre se verifica un hash (real o de relleno): mismo tiempo exista o no la cuenta.
     const valida = await verificarContrasena(clave, fila?.hash ?? (await hashRelleno()));
     if (!fila || !valida) throw new ErrorHttp(401, 'credenciales', 'El correo o la contraseña no coinciden.');
     limiteIngreso.reiniciar(`${ip}|${correo}`);
-    const s = crearSesion(db, fila.id, config.diasSesion);
+    const s = await crearSesion(db, fila.id, config.diasSesion);
     fijarCookie(res, s.token);
     responder(res, 200, { usuario: { correo }, csrf: s.csrf }, { 'Set-Cookie': res.getHeader('Set-Cookie') as string });
   });
 
   ruta('POST', '/api/auth/salida', async ({ req, res }) => {
-    const s = exigirSesion(req);
-    cerrarSesion(db, s.tokenHash);
+    const s = await exigirSesion(req);
+    await cerrarSesion(db, s.tokenHash);
     borrarCookie(res);
     responder(res, 204, undefined, { 'Set-Cookie': res.getHeader('Set-Cookie') as string });
   });
@@ -165,9 +179,11 @@ export function crearApp(config: Config) {
   const cuentaPruebaLista =
     prueba && validarCorreo(prueba.correo) && !validarContrasena(prueba.contrasena)
       ? (async () => {
-          if (db.prepare('SELECT 1 FROM usuarios WHERE correo = ?').get(prueba.correo)) return;
+          await listo;
+          if (await db.uno('SELECT 1 FROM usuarios WHERE correo = ?', prueba.correo)) return;
           const ahora = new Date().toISOString();
-          db.prepare('INSERT INTO usuarios (correo, hash, creado, consentimiento_version, consentimiento_fecha) VALUES (?, ?, ?, ?, ?)').run(
+          await db.ejecutar(
+            'INSERT INTO usuarios (correo, hash, creado, consentimiento_version, consentimiento_fecha) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING',
             prueba.correo,
             await hashContrasena(prueba.contrasena),
             ahora,
@@ -189,22 +205,22 @@ export function crearApp(config: Config) {
   // Sin sesión responde 200 con usuario null: visitar AURA sin cuenta es lo normal, no un error.
   // Con ?datos=1 y sesión, incluye también los datos de la cuenta: la app los recibe en la misma
   // respuesta que el HTML ya pidió por adelantado (un viaje de red menos antes de dibujar).
-  const datosDe = (usuarioId: number) => Object.fromEntries(MODULOS.map((m) => [m, leerModulo(usuarioId, m)]));
+  const datosDe = async (usuarioId: number) => Object.fromEntries(await Promise.all(MODULOS.map(async (m) => [m, await leerModulo(usuarioId, m)] as const)));
   ruta('GET', '/api/auth/yo', async ({ req, res }) => {
-    const s = sesionDe(req);
+    const s = await sesionDe(req);
     if (!s) return responder(res, 200, { usuario: null });
     const conDatos = new URLSearchParams((req.url ?? '').split('?')[1] ?? '').get('datos') === '1';
-    responder(res, 200, { usuario: { correo: s.correo }, csrf: s.csrf, ...(conDatos && { datos: datosDe(s.usuarioId) }) });
+    responder(res, 200, { usuario: { correo: s.correo }, csrf: s.csrf, ...(conDatos && { datos: await datosDe(s.usuarioId) }) });
   });
 
   // — Datos personales (sincronización) —
   ruta('GET', '/api/datos', async ({ req, res }) => {
-    const s = exigirSesion(req, false);
-    responder(res, 200, datosDe(s.usuarioId));
+    const s = await exigirSesion(req, false);
+    responder(res, 200, await datosDe(s.usuarioId));
   });
 
   ruta('PUT', '/api/datos/:modulo', async ({ req, res, params }) => {
-    const s = exigirSesion(req);
+    const s = await exigirSesion(req);
     const modulo = params.modulo as Modulo;
     if (!MODULOS.includes(modulo)) throw new ErrorHttp(404, 'no_encontrado', 'Módulo desconocido.');
     const d = (await leerJson(req)) as { estado?: unknown };
@@ -212,21 +228,21 @@ export function crearApp(config: Config) {
     if (!v.ok) throw new ErrorHttp(422, 'datos_invalidos', 'Los datos enviados no son válidos.');
     // Las experiencias de Mi AURA no se aceptan aquí: solo por /api/experiencias (validadas).
     const estado = modulo === 'mi-aura' ? { ...(v.valor as EstadoAura), experiencias: [] } : v.valor;
-    escribirModulo(db, s.usuarioId, modulo, estado);
+    await escribirModulo(db, s.usuarioId, modulo, estado);
     responder(res, 204);
   });
 
   ruta('DELETE', '/api/datos/:modulo', async ({ req, res, params }) => {
-    const s = exigirSesion(req);
+    const s = await exigirSesion(req);
     const modulo = params.modulo as Modulo;
     if (!MODULOS.includes(modulo)) throw new ErrorHttp(404, 'no_encontrado', 'Módulo desconocido.');
-    borrarModulo(db, s.usuarioId, modulo);
+    await borrarModulo(db, s.usuarioId, modulo);
     responder(res, 204);
   });
 
   // — Progreso: el servidor decide si una experiencia cuenta —
   ruta('POST', '/api/experiencias', async ({ req, res }) => {
-    const s = exigirSesion(req);
+    const s = await exigirSesion(req);
     limiteExperiencias.consumir(`u${s.usuarioId}`);
     const d = (await leerJson(req, 2048)) as Record<string, unknown>;
     const tipo = d.tipo as TipoExperiencia;
@@ -236,33 +252,39 @@ export function crearApp(config: Config) {
     if (!dimension) throw new ErrorHttp(422, 'experiencia_invalida', 'La experiencia no corresponde a un contenido disponible.');
     const nueva: Experiencia = { id: nuevoId(), tipo, dimension, refId, fecha: new Date().toISOString() };
     if (!esExperienciaValida(nueva)) throw new ErrorHttp(422, 'experiencia_invalida', 'La experiencia no es válida.');
-    const r = db
-      .prepare('INSERT OR IGNORE INTO experiencias (uid, usuario_id, tipo, dimension, ref_id, fecha) VALUES (?, ?, ?, ?, ?, ?)')
-      .run(nueva.id, s.usuarioId, tipo, dimension, refId, nueva.fecha);
-    const experiencias = experienciasDe(s.usuarioId);
+    const cambios = await db.ejecutar(
+      'INSERT INTO experiencias (uid, usuario_id, tipo, dimension, ref_id, fecha) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT DO NOTHING',
+      nueva.id,
+      s.usuarioId,
+      tipo,
+      dimension,
+      refId,
+      nueva.fecha,
+    );
+    const experiencias = await experienciasDe(s.usuarioId);
     const ev = calcularEvolucion(experiencias);
-    responder(res, r.changes === 0 ? 200 : 201, { registrada: r.changes > 0, experiencias, etapa: ev.etapa.id });
+    responder(res, cambios === 0 ? 200 : 201, { registrada: cambios > 0, experiencias, etapa: ev.etapa.id });
   });
 
   // — Evaluaciones con IA (requieren cuenta; el texto y los archivos no se guardan) —
   ruta('GET', '/api/ia/estado', async ({ res }) => responder(res, 200, { disponible: Boolean(config.claveIa), intentos: INTENTOS_IA }));
 
   ruta('GET', '/api/ia/uso', async ({ req, res }) => {
-    const s = exigirSesion(req, false);
-    const filas = db.prepare('SELECT clave, COUNT(*) AS n FROM evaluaciones_ia WHERE usuario_id = ? GROUP BY clave').all(s.usuarioId) as Array<{ clave: string; n: number }>;
+    const s = await exigirSesion(req, false);
+    const filas = await db.todos<{ clave: string; n: number }>('SELECT clave, CAST(COUNT(*) AS INTEGER) AS n FROM evaluaciones_ia WHERE usuario_id = ? GROUP BY clave', s.usuarioId);
     const usos = Object.fromEntries(filas.map((f) => [f.clave, f.n]));
-    responder(res, 200, { intentos: INTENTOS_IA, usos, tesis: { ...avanceLabs(s.usuarioId), usados: usos.tesis ?? 0 } });
+    responder(res, 200, { intentos: INTENTOS_IA, usos, tesis: { ...(await avanceLabs(s.usuarioId)), usados: usos.tesis ?? 0 } });
   });
 
   ruta('POST', '/api/ia/redaccion', async ({ req, res }) => {
-    const s = exigirSesion(req);
+    const s = await exigirSesion(req);
     const clave = exigirIa();
     limiteIa.consumir(`u${s.usuarioId}`);
     const d = (await leerJson(req, 64 * 1024)) as Record<string, unknown>;
     const id = `${typeof d.lab === 'string' ? d.lab : ''}/${typeof d.actividad === 'string' ? d.actividad : ''}`;
     const r = contenido.redacciones.get(id);
     if (!r) throw new ErrorHttp(404, 'actividad_desconocida', 'Esa actividad de redacción no existe.');
-    const usos = usadas(s.usuarioId, `redaccion:${id}`);
+    const usos = await usadas(s.usuarioId, `redaccion:${id}`);
     if (usos >= INTENTOS_IA) throw new ErrorHttp(429, 'sin_intentos', `Ya usaste tus ${INTENTOS_IA} evaluaciones de esta actividad.`);
     const tema = r.tema ? contenido.titulosTema.get(r.tema) : undefined;
     const evaluacion = await evaluarRedaccion(
@@ -272,49 +294,49 @@ export function crearApp(config: Config) {
       typeof d.texto === 'string' ? d.texto : '',
     );
     // El intento solo se descuenta cuando la evaluación salió bien
-    anotarUso(s.usuarioId, `redaccion:${id}`);
+    await anotarUso(s.usuarioId, `redaccion:${id}`);
     responder(res, 200, { evaluacion, usados: usos + 1, intentos: INTENTOS_IA });
   });
 
   ruta('POST', '/api/ia/tesis', async ({ req, res }) => {
-    const s = exigirSesion(req);
+    const s = await exigirSesion(req);
     const clave = exigirIa();
     limiteIa.consumir(`u${s.usuarioId}`);
-    const avance = avanceLabs(s.usuarioId);
+    const avance = await avanceLabs(s.usuarioId);
     if (!avance.desbloqueada) {
       throw new ErrorHttp(403, 'tesis_bloqueada', `Completa los laboratorios para desbloquear la revisión de tu tesis (${avance.completadas} de ${avance.total}).`);
     }
-    const usos = usadas(s.usuarioId, 'tesis');
+    const usos = await usadas(s.usuarioId, 'tesis');
     if (usos >= INTENTOS_IA) throw new ErrorHttp(429, 'sin_intentos', `Ya usaste tus ${INTENTOS_IA} revisiones de tesis.`);
     const d = (await leerJson(req, 12 * 1024 * 1024)) as Record<string, unknown>;
     if (typeof d.datos !== 'string' || typeof d.nombre !== 'string') throw new ErrorHttp(422, 'archivo_invalido', 'No recibí el archivo.');
     const evaluacion = await evaluarTesis(clave, { nombre: d.nombre, tipo: typeof d.tipo === 'string' ? d.tipo : '', datos: d.datos });
-    anotarUso(s.usuarioId, 'tesis');
+    await anotarUso(s.usuarioId, 'tesis');
     responder(res, 200, { evaluacion, usados: usos + 1, intentos: INTENTOS_IA });
   });
 
   // — Derechos sobre los datos —
   ruta('GET', '/api/cuenta/exportar', async ({ req, res }) => {
-    const s = exigirSesion(req, false);
-    const u = db.prepare('SELECT correo, creado, consentimiento_version, consentimiento_fecha FROM usuarios WHERE id = ?').get(s.usuarioId);
-    const datos = Object.fromEntries(MODULOS.map((m) => [m, leerModulo(s.usuarioId, m)]));
+    const s = await exigirSesion(req, false);
+    const u = await db.uno('SELECT correo, creado, consentimiento_version, consentimiento_fecha FROM usuarios WHERE id = ?', s.usuarioId);
+    const datos = await datosDe(s.usuarioId);
     responder(res, 200, { exportado: new Date().toISOString(), cuenta: u, datos }, {
       'Content-Disposition': 'attachment; filename="mis-datos-aura.json"',
     });
   });
 
   ruta('DELETE', '/api/cuenta', async ({ req, res, ip }) => {
-    const s = exigirSesion(req);
+    const s = await exigirSesion(req);
     // La cuenta de prueba es compartida: nadie puede eliminarla desde la app
     if (prueba && s.correo === prueba.correo) throw new ErrorHttp(403, 'cuenta_prueba', 'La cuenta de prueba es compartida y no se puede eliminar.');
     limiteIngreso.consumir(`${ip}|borrar|${s.usuarioId}`);
     const d = (await leerJson(req, 1024)) as Record<string, unknown>;
-    const fila = db.prepare('SELECT hash FROM usuarios WHERE id = ?').get(s.usuarioId) as { hash: string };
+    const fila = (await db.uno<{ hash: string }>('SELECT hash FROM usuarios WHERE id = ?', s.usuarioId))!;
     if (typeof d.contrasena !== 'string' || !(await verificarContrasena(d.contrasena.slice(0, 128), fila.hash))) {
       throw new ErrorHttp(401, 'credenciales', 'La contraseña no coincide.');
     }
     // ON DELETE CASCADE elimina sesiones, datos y experiencias.
-    db.prepare('DELETE FROM usuarios WHERE id = ?').run(s.usuarioId);
+    await db.ejecutar('DELETE FROM usuarios WHERE id = ?', s.usuarioId);
     borrarCookie(res);
     responder(res, 204, undefined, { 'Set-Cookie': res.getHeader('Set-Cookie') as string });
   });
@@ -324,6 +346,11 @@ export function crearApp(config: Config) {
     try {
       if (aplicarCors(req, res, config.origenesPermitidos)) return;
       limiteGeneral.consumir(ip);
+      try {
+        await listo;
+      } catch {
+        throw new ErrorHttp(503, 'bd_no_disponible', 'El servicio no está disponible ahora. Inténtalo en unos minutos.');
+      }
       const ruta = (req.url ?? '/').split('?')[0] ?? '/';
       const candidatas = rutas.filter(([, re]) => re.test(ruta));
       if (candidatas.length === 0) throw new ErrorHttp(404, 'no_encontrado', 'Recurso no encontrado.');
@@ -346,11 +373,12 @@ export function crearApp(config: Config) {
   return {
     manejar,
     db,
-    cerrar: () => {
+    /** Se resuelve cuando la base está abierta y migrada. */
+    listo,
+    cerrar: async () => {
       clearInterval(limpieza);
-      // Actualiza las estadísticas del planificador de consultas antes de cerrar (recomendado por SQLite)
-      db.exec('PRAGMA optimize');
-      db.close();
+      await listo.catch(() => undefined);
+      await db.cerrar();
     },
   };
 }

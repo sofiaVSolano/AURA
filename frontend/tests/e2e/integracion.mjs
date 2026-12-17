@@ -48,8 +48,8 @@ for (const paso of ['Continuar', 'Continuar', 'Omitir']) {
 await a.clicTexto('Dar vida a Nube');
 await dormir(1500);
 // Avance académico
-await a.ir('/academica/diseno/objetivos', 1600);
-await a.ev(escribir('textarea', 'Reformulé mis objetivos con verbos verificables.'));
+await a.ir('/academica/capitulo-1/objetivos', 1600);
+await a.ev(escribir('details textarea', 'Reformulé mis objetivos con verbos verificables.'));
 await a.clicTexto('Guardar avance');
 await dormir(1500);
 const servidor = await a.ev(`fetch('/api/datos').then(r => r.json())`);
@@ -78,7 +78,7 @@ await b.clicTexto('Entrar', 'form button');
 await dormir(3000);
 verificar('Otro dispositivo: misma AURA (nombre)', await b.ev(`document.querySelector('#nombre-aura')?.textContent === 'Nube'`));
 await b.foto('integracion-otro-dispositivo');
-await b.ir('/academica/diseno/objetivos', 1800);
+await b.ir('/academica/capitulo-1/objetivos', 1800);
 verificar('Otro dispositivo: el avance aparece en su tema', await b.ev(`document.body.textContent.includes('verbos verificables')`));
 await b.ir('/cuenta', 1500);
 await b.clicTexto('Cerrar sesión', 'button');

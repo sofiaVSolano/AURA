@@ -19,7 +19,8 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.9.0"
+    "@anthropic-ai/sdk": "1.9.0",
+    "postgres": "3.4.9"
   },
   "overrides": {
     "@babel/runtime": "7.29.14",

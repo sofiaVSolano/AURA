@@ -12,6 +12,13 @@ export interface Config {
   puerto: number;
   host: string;
   rutaBd: string;
+  /**
+   * Conexión a PostgreSQL (Supabase): si existe, la base es PostgreSQL y RUTA_BD se ignora.
+   * Sin ella, SQLite local en RUTA_BD (desarrollo y pruebas).
+   */
+  urlBd: string | undefined;
+  /** Esquema de PostgreSQL (por defecto public). Solo para pruebas aisladas. */
+  esquemaBd: string | undefined;
   origenesPermitidos: string[];
   cookieSegura: boolean;
   confiarProxy: boolean;
@@ -34,6 +41,8 @@ export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     puerto: entero(env.PUERTO, 4054),
     host: env.HOST ?? '127.0.0.1',
+    urlBd: env.DATABASE_URL?.trim() || undefined,
+    esquemaBd: env.ESQUEMA_BD?.trim() || undefined,
     rutaBd: env.RUTA_BD === ':memory:' ? ':memory:' : resolve(raiz, env.RUTA_BD ?? './datos/aura.db'),
     origenesPermitidos: (env.ORIGENES_PERMITIDOS ?? 'http://localhost:4046,http://localhost:5173')
       .split(',')
