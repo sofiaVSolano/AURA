@@ -7,7 +7,7 @@
   "rewrites": [
     {
       "source": "/api/:ruta*",
-      "destination": "https://aura-api.onrender.com/api/:ruta*"
+      "destination": "https://aura-api-qsna.onrender.com/api/:ruta*"
     },
     {
       "source": "/((?!api/|assets/|media/).*)",
