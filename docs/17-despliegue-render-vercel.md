@@ -28,7 +28,7 @@ Render cuál es la dirección de Vercel.
 4. **Apply**. Al terminar, el servicio queda en `https://aura-api.onrender.com` (o un nombre
    parecido si ese ya existe). Comprobar que `https://<servicio>.onrender.com/api/salud`
    responde `{"ok":true}`.
-5. Si la dirección **no** es `https://aura-api.onrender.com`, cambiarla en
+5. Si la dirección cambia (la actual es `https://aura-api-qsna.onrender.com`), cambiarla en
    `frontend/vercel.json` (regla `/api/:ruta*`) y subir el cambio.
 
 ## 2. Página en Vercel
