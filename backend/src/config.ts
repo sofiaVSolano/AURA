@@ -39,7 +39,8 @@ export interface Config {
 
 export function leerConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
-    puerto: entero(env.PUERTO, 4054),
+    // PORT: el que asignan plataformas como Render
+    puerto: entero(env.PUERTO ?? env.PORT, 4054),
     host: env.HOST ?? '127.0.0.1',
     urlBd: env.DATABASE_URL?.trim() || undefined,
     esquemaBd: env.ESQUEMA_BD?.trim() || undefined,

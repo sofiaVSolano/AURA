@@ -1,0 +1,32 @@
+# Render Blueprint: API de AURA (backend/). El frontend se publica en Vercel
+# (frontend/vercel.json), que reenvía /api a este servicio. Guía: docs/17-despliegue-render-vercel.md
+services:
+  - type: web
+    name: aura-api
+    runtime: node
+    # Misma región que la base de datos de Supabase (East US · North Virginia)
+    region: virginia
+    plan: free
+    # El backend usa código de frontend/ y content/: se compila desde la raíz del repositorio
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && node src/servidor.ts
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Render dirige el tráfico al puerto PORT; hay que escuchar en todas las interfaces
+      - key: HOST
+        value: 0.0.0.0
+      - key: COOKIE_SEGURA
+        value: "true"
+      - key: CONFIAR_PROXY
+        value: "true"
+      # Valores privados: se escriben en el panel de Render, nunca en el repositorio
+      - key: DATABASE_URL
+        sync: false
+      - key: ORIGENES_PERMITIDOS
+        sync: false
+      - key: CLAUDE_API_KEY
+        sync: false
