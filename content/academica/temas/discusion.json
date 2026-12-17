@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "id": "discusion",
+  "titulo": "Discusión",
+  "queEs": "Es la sección donde comparas tu herramienta y sus resultados con los trabajos del estado del arte. Abre con un párrafo que anuncia la comparación, la presenta en una tabla (anunciada antes) con los mismos criterios del estado del arte y tu herramienta como última fila, y explica cada diferencia. La plantilla no la trae: agrégala en el capítulo 4, después de los resultados y antes de las conclusiones.",
+  "paraQueSirve": "Demuestra el aporte real de tu trabajo: si tu herramienta atiende la brecha que señalaste y cómo se compara con las soluciones existentes.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué se compara, con qué trabajos y con qué criterios." },
+    { "elemento": "Tabla comparativa con el estado del arte", "descripcion": "Los trabajos del estado del arte y tu herramienta como última fila, con los mismos criterios, anunciada antes." },
+    { "elemento": "Comparación de métricas", "descripcion": "Cómo se comparan tus métricas con las reportadas, aclarando si las condiciones son comparables." },
+    { "elemento": "Explicación de las diferencias", "descripcion": "Por qué tus resultados son mejores o peores: datos, arquitectura, condiciones." },
+    { "elemento": "Respuesta a la brecha", "descripcion": "Si tu herramienta atiende la brecha del capítulo 2 y en qué medida." },
+    { "elemento": "Limitaciones", "descripcion": "Lo que condiciona la comparación o lo que tu solución no resuelve." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Anuncia la comparación." },
+    { "paso": "La tabla", "descripcion": "Anunciada antes, con tu herramienta como última fila." },
+    { "paso": "Compara y explica", "descripcion": "Un párrafo por diferencia importante." },
+    { "paso": "La brecha", "descripcion": "Qué aporta tu herramienta frente a lo existente." },
+    { "paso": "Limitaciones", "descripcion": "De ahí salen las recomendaciones y el trabajo futuro." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la discusión de ECOS. Los trabajos citados son ficticios; son los mismos del estado del arte.",
+    "seccion": "4.5 Discusión",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Esta sección contrasta los resultados de ECOS con los trabajos más cercanos identificados en el estado del arte (Sección 2.2), empleando los mismos criterios de la Tabla IV.", "explicacion": "Anuncia qué se compara y con qué criterios." },
+      { "elemento": "Tabla comparativa con el estado del arte", "texto": "La Tabla XI compara ECOS con dichos trabajos según su modelo, su F1 reportado, si se validaron con usuarios y si se desplegaron para uso real.", "explicacion": "Los mismos trabajos y criterios, con la herramienta propia como última fila.", "parrafo": true, "tabla": { "numero": "XI", "titulo": "Comparación de ECOS con los trabajos del estado del arte", "columnas": ["Trabajo", "Modelo", "F1", "Validado con usuarios", "Desplegado"], "filas": [["[12]", "CNN sobre TrashNet", "0,94", "No", "No"], ["[14]", "MobileNetV2", "0,83", "No", "Sí"], ["[16]", "Caneca con sensores", "0,85", "Sí (15)", "No"], ["ECOS", "EfficientNet-B0", "0,89", "Sí (20)", "Sí"]] } },
+      { "elemento": "Comparación de métricas", "texto": "El F1 de 0,89 es inferior al 0,94 reportado en [12], pero supera al de [14] y [16], evaluados en condiciones más cercanas a las reales.", "explicacion": "Compara cifras con honestidad.", "parrafo": true },
+      { "elemento": "Explicación de las diferencias", "texto": "La diferencia con [12] se explica porque ese trabajo usó solo fotografías con fondo blanco, mientras ECOS incluyó imágenes tomadas en los puntos ecológicos, con fondos y luz variables.", "explicacion": "Explica por qué cambian los resultados." },
+      { "elemento": "Respuesta a la brecha", "texto": "Con ello se atiende la brecha señalada en el capítulo 2: ECOS es el único de los trabajos comparados que integra la clasificación en una herramienta desplegada y validada con usuarios en un campus.", "explicacion": "Cierra el ciclo con la brecha del estado del arte.", "parrafo": true },
+      { "elemento": "Limitaciones", "texto": "La comparación se limita a trabajos con métricas publicadas y la validación tuvo 20 participantes; además, la clase «vidrio» sigue siendo la más débil, como también reporta [14].", "explicacion": "Reconoce lo que condiciona la comparación.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Repetir los resultados con otras palabras.", "prueba": "Poner cada resultado al lado de lo que reportan otros y explicar la diferencia.", "porque": "La discusión interpreta y compara." },
+    { "enLugarDe": "Comparar con trabajos que no aparecieron en el estado del arte.", "prueba": "Usar los mismos trabajos y criterios del capítulo 2.", "porque": "La discusión cierra el ciclo que abrió el estado del arte." },
+    { "enLugarDe": "Omitir la discusión porque la plantilla no la trae.", "prueba": "Agregar la subsección «Discusión» antes de las conclusiones.", "porque": "Es un requisito del programa." }
+  ],
+  "recomendaciones": [
+    "Diseña la tabla del estado del arte pensando en agregar tu herramienta como última fila.",
+    "Incluye al menos una comparación en la que no ganes: muestra criterio.",
+    "Las limitaciones alimentan las recomendaciones y el trabajo futuro."
+  ],
+  "dependeDe": [
+    "Si va como subsección propia del capítulo 4 o integrada en el análisis de resultados lo confirmas con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 4, después de los resultados y antes de Conclusiones (agrégala con \\subsection{Discusión})." }
+  ],
+  "laboratorio": "discusion",
+  "relacionados": ["antecedentes", "datos-y-resultados", "conclusiones"]
+}

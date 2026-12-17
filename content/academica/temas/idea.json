@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "id": "idea",
+  "titulo": "Contexto",
+  "queEs": "Es la primera subsección del capítulo 1 (1.1 Contexto). Tiene dos partes: el contexto general, que sitúa el tema en el escenario amplio en que se inscribe (una tendencia o un reto del sector, con su cita), y el contexto específico, que baja a cómo se presenta esa situación en tu caso y la dimensiona con cifras citadas. No lleva párrafo de apertura y todavía no enuncia el problema ni la solución.",
+  "paraQueSirve": "Ubica al jurado antes del problema. Si el contexto queda claro, el planteamiento del problema se lee como una consecuencia natural y no como algo que aparece de la nada.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Contexto general",
+      "descripcion": "El escenario amplio en que se inscribe el tema (por ejemplo, sostenibilidad, transformación digital, ciudades inteligentes) y el reto que de ahí se desprende, con sus citas."
+    },
+    {
+      "elemento": "Contexto específico",
+      "descripcion": "Cómo se presenta esa situación en tu caso concreto (la organización, el espacio, la práctica actual), dimensionada con cifras citadas o declaradas como dato interno."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Contexto general",
+      "descripcion": "Un párrafo con el escenario amplio y el reto que se desprende de él, con sus citas."
+    },
+    {
+      "paso": "Contexto específico",
+      "descripcion": "Un párrafo que baje a tu caso: cómo se maneja hoy la situación y cifras que la dimensionen."
+    },
+    {
+      "paso": "Deja listo el problema",
+      "descripcion": "Termina donde empieza el planteamiento del problema, sin enunciarlo todavía."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la subsección 1.1 Contexto de ECOS, con la estructura de un trabajo real del programa: un párrafo de contexto general y uno de contexto específico.",
+    "seccion": "1.1 Contexto",
+    "fragmentos": [
+      {
+        "elemento": "Contexto general",
+        "texto": "Las universidades, como pequeñas ciudades, concentran a diario miles de personas y generan volúmenes crecientes de residuos sólidos, lo que las ha llevado a incorporar estrategias de campus sostenible que integran tecnología, gestión ambiental y participación de la comunidad [1].",
+        "explicacion": "Abre con el escenario amplio en que se inscribe el tema, con su cita."
+      },
+      {
+        "elemento": "Contexto general",
+        "texto": "Dentro de este escenario, la separación en la fuente se ha posicionado como uno de los principales retos, ya que de ella depende que el material aprovechable llegue limpio a los procesos de reciclaje [2].",
+        "explicacion": "Sigue en lo general: el reto que se desprende de ese escenario, todavía sin hablar del caso."
+      },
+      {
+        "elemento": "Contexto específico",
+        "texto": "Así mismo, la separación suele depender de que cada persona interprete los rótulos de las canecas en el momento de botar un residuo, y las instituciones solo conocen el resultado mediante caracterizaciones manuales periódicas, que llegan cuando el material ya está mezclado.",
+        "explicacion": "Baja al caso: cómo se maneja hoy la situación, sin juzgarla todavía.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Contexto específico",
+        "texto": "En la sede Cali de la universidad, con cerca de 9.000 personas y 14 puntos ecológicos, la caracterización del último semestre encontró que el 41 % del material aprovechable llegó contaminado con residuos ordinarios [3].",
+        "explicacion": "Dimensiona el caso con cifras citadas; el problema se enuncia en la siguiente subsección."
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Abrir con la historia de la computación o de la IA.",
+      "prueba": "Abrir con el contexto general directamente relacionado con tu problema.",
+      "porque": "El contexto ubica tu proyecto; no es un recorrido histórico."
+    },
+    {
+      "enLugarDe": "Saltar directo a tu caso sin contexto general.",
+      "prueba": "Primero el escenario amplio y su reto; después tu caso concreto.",
+      "porque": "Sin contexto general el lector no sabe por qué tu caso importa más allá de tu institución."
+    },
+    {
+      "enLugarDe": "Enunciar ya el problema o presentar la solución en el contexto.",
+      "prueba": "Dejar el problema para 1.2 y la solución para Propuesta de Solución.",
+      "porque": "Cada subsección del capítulo 1 tiene su función; mezclarlas desordena el capítulo."
+    },
+    {
+      "enLugarDe": "Cifras sin fuente («la mayoría de las personas no recicla»).",
+      "prueba": "Cifras citadas en IEEE o declaradas como dato interno.",
+      "porque": "Una cifra sin fuente no se puede verificar."
+    }
+  ],
+  "recomendaciones": [
+    "Piensa el contexto como un embudo: del contexto general a tu caso específico.",
+    "Usa dos o tres párrafos; el detalle técnico va en el marco teórico.",
+    "Termina el contexto donde empieza el problema: el lector debe intuirlo."
+  ],
+  "dependeDe": [
+    "La extensión del contexto la acuerdas con tu asesor; en los trabajos del programa suele ocupar entre medio y una página."
+  ],
+  "orientativo": [
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "Capítulo 1: 1.1 Contexto (sin párrafo de apertura)."
+    }
+  ],
+  "laboratorio": "idea",
+  "relacionados": [
+    "problema",
+    "justificacion",
+    "propuesta"
+  ]
+}

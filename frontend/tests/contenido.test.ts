@@ -57,6 +57,19 @@ test('acepta un video publicado completo y lo filtra por perfil', () => {
   assert.equal(archivosRequeridos(r.valor).length, 5);
 });
 
+test('con YouTube se puede publicar sin MP4 y los videos locales no viajan con el sitio', () => {
+  const conYouTube = { ...completo, archivos: { ...completo.archivos, video: null, videoAlterno: null, youtube: 'MMdtfP4Lrl4' } };
+  const r = validarMetadatosVideo(conYouTube, carpeta);
+  assert.ok(r.ok, JSON.stringify(r));
+  assert.deepEqual(archivosRequeridos(r.valor).sort(), ['poster.webp', 'subtitulos.es.vtt', 'transcripcion.es.md']);
+  // Con MP4 y YouTube a la vez, el MP4 tampoco se publica
+  const ambos = validarMetadatosVideo({ ...completo, archivos: { ...completo.archivos, youtube: 'MMdtfP4Lrl4' } }, carpeta);
+  assert.ok(ambos.ok && !archivosRequeridos(ambos.valor).includes('video.mp4'));
+  for (const malo of ['corto', 'https://youtu.be/MMdtfP4Lrl4', 'MMdtfP4Lrl<x']) {
+    assert.equal(validarMetadatosVideo({ ...conYouTube, archivos: { ...conYouTube.archivos, youtube: malo } }, carpeta).ok, false, malo);
+  }
+});
+
 test('duración controlada: objetivo 30–360 s y máximo absoluto 360 s', () => {
   assert.equal(validarMetadatosVideo({ ...completo, duracionSegundos: 361 }, carpeta).ok, false);
   assert.equal(validarMetadatosVideo({ ...completo, duracionSegundos: 283 }, carpeta).ok, true);

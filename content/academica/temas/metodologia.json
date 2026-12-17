@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "id": "metodologia",
+  "titulo": "Enfoque metodológico",
+  "queEs": "Es la sección 3.1 del capítulo 3 (Enfoque Metodológico). Abre declarando el enfoque: con qué marco se gestionó el proyecto y con cuál se condujo el ciclo de vida (si hay IA, CRISP-ML(Q), CRISP-DM o TDSP; si no, el ciclo de vida de software), y anuncia que antes de desarrollarlos se presenta la arquitectura de la herramienta. La subsección 3.1.1 Arquitectura de la Herramienta muestra qué se construyó: visión general (figura), módulos (tabla) y decisiones estructurales. La gestión (3.1.2) y el ciclo de vida (3.1.3) tienen sus propias guías.",
+  "paraQueSirve": "Le da al lector el mapa del sistema antes de contarle cómo se gestionó y cómo se entrenaron los modelos; sin esto, las referencias a módulos y componentes de las secciones siguientes quedarían fuera de contexto.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Párrafo de apertura",
+      "descripcion": "El enfoque adoptado (marco de gestión y marco de ciclo de vida, tradicionales o ágiles), por qué responde a la naturaleza del proyecto y que primero se presenta la arquitectura de la herramienta."
+    },
+    {
+      "elemento": "Apertura de la arquitectura",
+      "descripcion": "Qué presenta la subsección 3.1.1 (qué se construyó, frente al cómo de las siguientes) y dónde está la arquitectura formal (Sección 3.2)."
+    },
+    {
+      "elemento": "Visión general del sistema",
+      "descripcion": "Cómo se estructura la herramienta (por ejemplo, tres capas) en una figura anunciada antes, con la frontera del sistema."
+    },
+    {
+      "elemento": "Módulos del sistema",
+      "descripcion": "La responsabilidad y la tecnología de cada módulo, en una tabla anunciada antes."
+    },
+    {
+      "elemento": "Decisiones estructurales",
+      "descripcion": "Las decisiones que explican la forma de la arquitectura, cada una en un párrafo con su nombre en negrita."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Apertura de 3.1",
+      "descripcion": "Los dos marcos y por qué, y el anuncio de la arquitectura."
+    },
+    {
+      "paso": "3.1.1 Arquitectura de la herramienta",
+      "descripcion": "Párrafo que diga que es una vista general y remita a la arquitectura formal."
+    },
+    {
+      "paso": "Visión general",
+      "descripcion": "Texto que anuncia la figura y la figura."
+    },
+    {
+      "paso": "Módulos",
+      "descripcion": "Texto que anuncia la tabla y la tabla de módulos."
+    },
+    {
+      "paso": "Decisiones estructurales",
+      "descripcion": "Una frase de entrada y un párrafo por decisión, con su nombre en negrita."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la sección 3.1 de ECOS hasta la arquitectura de la herramienta, con la estructura de un trabajo real del programa.",
+    "seccion": "3.1 Enfoque Metodológico",
+    "fragmentos": [
+      {
+        "elemento": "Párrafo de apertura",
+        "texto": "El presente proyecto adopta un enfoque metodológico dual que integra Scrumban para la gestión del proceso de desarrollo y CRISP-ML(Q) para la conducción del ciclo de vida del componente de inteligencia artificial. Esta combinación responde a la naturaleza híbrida de ECOS, que integra ingeniería de software y aprendizaje profundo. Antes de desarrollar cada marco, la Sección 3.1.1 presenta la arquitectura de la herramienta, de modo que el lector disponga del mapa del sistema al que ambos se aplican.",
+        "explicacion": "Declara los dos marcos y anuncia la arquitectura, como en los trabajos del programa."
+      },
+      {
+        "elemento": "Apertura de la arquitectura",
+        "subtitulo": "3.1.1 Arquitectura de la Herramienta Desarrollada (ECOS)",
+        "texto": "Las subsecciones siguientes describen cómo se condujo el trabajo; esta, en cambio, presenta qué se construyó. Se trata de una vista general: la arquitectura formal, con sus vistas y sus decisiones de diseño, se documenta en la Sección 3.2.",
+        "explicacion": "Distingue el qué del cómo y remite a la arquitectura formal.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Visión general del sistema",
+        "subtitulo": "Visión general del sistema",
+        "texto": "ECOS se estructura como una aplicación web de tres capas: cliente, servidor de aplicación y datos, con la particularidad de que el servidor aloja el modelo de clasificación. La Figura 3 presenta la arquitectura resultante, delimitando qué componentes se desarrollaron dentro del alcance del trabajo.",
+        "explicacion": "La estructura en una frase y la figura anunciada antes.",
+        "parrafo": true,
+        "figura": {
+          "numero": "3",
+          "titulo": "Arquitectura de software de ECOS.",
+          "descripcion": "Cliente web → servidor de aplicación (API + modelo ONNX) → base de datos, dentro de la frontera del sistema.",
+          "dibujo": "ecos-arquitectura"
+        }
+      },
+      {
+        "elemento": "Módulos del sistema",
+        "subtitulo": "Módulos del sistema",
+        "texto": "La Tabla IV detalla la responsabilidad de cada módulo representado en la Figura 3, junto con la tecnología sobre la que está construido.",
+        "explicacion": "La tabla se anuncia antes y se conecta con la figura.",
+        "parrafo": true,
+        "tabla": {
+          "numero": "IV",
+          "titulo": "Módulos de ECOS, su responsabilidad y la tecnología que los soporta",
+          "columnas": [
+            "Módulo",
+            "Responsabilidad",
+            "Tecnología"
+          ],
+          "filas": [
+            [
+              "api/routers",
+              "Expone los endpoints de clasificación, historial y reportes",
+              "FastAPI"
+            ],
+            [
+              "clasificador",
+              "Carga el modelo y clasifica la imagen recibida",
+              "ONNX Runtime"
+            ],
+            [
+              "orientacion",
+              "Traduce la clase en la caneca correspondiente",
+              "Python"
+            ],
+            [
+              "frontend",
+              "Captura la foto y muestra el resultado",
+              "React, Vite"
+            ]
+          ]
+        }
+      },
+      {
+        "elemento": "Decisiones estructurales",
+        "subtitulo": "Decisiones estructurales relevantes",
+        "texto": "Dos decisiones condicionan la forma de la arquitectura:",
+        "explicacion": "Frase de entrada y un párrafo por decisión con su nombre en negrita.",
+        "parrafo": true,
+        "puntos": [
+          "Modelo en CPU en lugar de GPU: el modelo se exporta a ONNX y se ejecuta en CPU, lo que permite desplegar en un servidor económico a costa de usar una arquitectura ligera.",
+          "Registro de consultas en el servidor: cada clasificación se guarda sin datos personales para generar reportes por punto ecológico."
+        ]
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Contar la gestión y el ciclo de vida sin haber mostrado qué se construyó.",
+      "prueba": "Presentar primero la arquitectura general de la herramienta (3.1.1).",
+      "porque": "Las secciones siguientes hablan de módulos y componentes que el lector todavía no conoce."
+    },
+    {
+      "enLugarDe": "Repetir aquí la arquitectura formal con todas sus vistas.",
+      "prueba": "Una vista general aquí y la arquitectura formal en la Sección 3.2.",
+      "porque": "Son dos niveles de detalle con propósitos distintos."
+    },
+    {
+      "enLugarDe": "Creer que solo valen los marcos ágiles.",
+      "prueba": "Considerar también los tradicionales (cascada, modelo en V, espiral, RUP, PMBOK) y justificar la elección en la gestión del proyecto.",
+      "porque": "Un proyecto con requisitos estables puede gestionarse mejor con un marco tradicional."
+    }
+  ],
+  "recomendaciones": [
+    "La justificación detallada de cada marco va en Gestión del Proyecto y en Ciclo de Vida.",
+    "Anuncia la figura y la tabla de la arquitectura antes de mostrarlas.",
+    "Si el proyecto no tiene IA, el ciclo de vida puede ser el de software (requisitos, diseño, construcción, pruebas, despliegue)."
+  ],
+  "dependeDe": [
+    "Algunos asesores prefieren un solo marco de gestión; la combinación la acuerdas con el tuyo."
+  ],
+  "orientativo": [
+    {
+      "dato": "Marcos de gestión",
+      "valor": "Tradicionales: cascada, modelo en V, espiral, RUP, PMBOK. Ágiles: Scrum, Kanban, Scrumban, XP."
+    },
+    {
+      "dato": "Ciclo de vida con IA",
+      "valor": "CRISP-DM, CRISP-ML(Q), TDSP o KDD."
+    }
+  ],
+  "laboratorio": "metodologia",
+  "relacionados": [
+    "planificacion",
+    "experimentacion",
+    "implementacion"
+  ]
+}

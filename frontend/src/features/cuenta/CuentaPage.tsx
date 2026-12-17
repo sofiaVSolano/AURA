@@ -62,7 +62,7 @@ function Acceso({ reaccionar }: { reaccionar: Reaccionar }) {
   useEffect(() => {
     let vivo = true;
     api.cuentaPrueba().then(
-      (c) => vivo && c.disponible && setPrueba({ correo: c.correo, contrasena: c.contrasena }),
+      (c) => vivo && c?.disponible && setPrueba({ correo: c.correo, contrasena: c.contrasena }),
       () => undefined,
     );
     return () => {

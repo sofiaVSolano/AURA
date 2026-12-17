@@ -140,7 +140,7 @@ export function Redactar({ actividad: a, labId, onRevisada }: Props) {
       {/* Intentos */}
       <div className={estilos.intentos}>
         {disponible === false ? (
-          <p className={estilos.aviso}>La evaluación con IA no está disponible ahora. Puedes seguir escribiendo: tu borrador se guarda aquí.</p>
+          <p className={estilos.aviso}>La evaluación con IA no está disponible ahora. Escribe tu versión completa y guárdala para continuar.</p>
         ) : (
           <>
             <span className={estilos.fichas} aria-hidden="true">
@@ -157,6 +157,17 @@ export function Redactar({ actividad: a, labId, onRevisada }: Props) {
           </>
         )}
       </div>
+      {/* Sin IA (o sin intentos), la práctica igual se puede terminar: nadie queda bloqueado en la ruta */}
+      {(disponible === false || quedan === 0) && (
+        <div className={estilos.intentos}>
+          <span className={estilos.intentosTexto}>
+            {palabras >= a.palabrasMin ? 'Tu versión tiene la extensión mínima.' : `Escribe al menos ${a.palabrasMin} palabras para terminar esta práctica.`}
+          </span>
+          <button type="button" className={estilos.evaluar} disabled={palabras < a.palabrasMin} onClick={onRevisada}>
+            Guardar mi versión y terminar
+          </button>
+        </div>
+      )}
       {error && (
         <p className={estilos.error} role="alert">
           {error}

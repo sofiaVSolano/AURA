@@ -2,44 +2,49 @@
   "version": 1,
   "id": "preguntas",
   "titulo": "Preguntas del jurado",
-  "queEs": "Es el momento de la sustentación en que el jurado conversa contigo sobre tu trabajo: pide precisiones, explora tus decisiones y propone otras miradas.",
-  "paraQueSirve": "Permite mostrar que comprendes tu proyecto más allá del documento: por qué decidiste lo que decidiste, qué alcances y límites tiene y cómo podría continuar.",
+  "queEs": "Es el momento de la sustentación en que el jurado conversa contigo sobre tu trabajo. En Ingeniería de Sistemas las preguntas suelen ir a tus decisiones técnicas (por qué ese modelo, esa arquitectura, esa base de datos), a la validez de tus métricas, a la seguridad y a lo que la herramienta no hace.",
+  "paraQueSirve": "Es donde el jurado comprueba que el trabajo es tuyo y que entiendes cada decisión. Una buena respuesta va al punto y se apoya en evidencia de tu documento.",
   "queDebeIncluir": [
-    { "elemento": "Escucha completa", "descripcion": "Entender la pregunta antes de responder; pedir que la repitan está bien." },
-    { "elemento": "Respuesta directa", "descripcion": "Empezar respondiendo lo que se preguntó, en una frase." },
-    { "elemento": "Evidencia", "descripcion": "Apoyar la respuesta en tus datos, tu método o tus fuentes." },
-    { "elemento": "Reconocimiento de límites", "descripcion": "Admitir lo que el trabajo no abarca y cómo podría abordarse." },
-    { "elemento": "Cierre breve", "descripcion": "Volver a la idea central sin extenderse." }
+    { "elemento": "Escucha completa", "descripcion": "Deja terminar la pregunta y, si hace falta, confírmala." },
+    { "elemento": "Respuesta directa", "descripcion": "La idea principal en la primera frase." },
+    { "elemento": "Evidencia", "descripcion": "Una cifra, una tabla, un ADR o una prueba de tu trabajo que la respalde." },
+    { "elemento": "Reconocimiento de límites", "descripcion": "Si la pregunta toca una limitación real, reconócela y di cómo la abordarías." },
+    { "elemento": "Cierre breve", "descripcion": "Termina y devuelve la palabra." }
   ],
   "comoSeOrganiza": [
-    { "paso": "Escucha y toma nota", "descripcion": "Anota palabras clave de la pregunta; ganas unos segundos para pensar." },
-    { "paso": "Responde primero", "descripcion": "Una frase que conteste de forma directa." },
-    { "paso": "Sostén con evidencia", "descripcion": "Un dato, un resultado o una decisión metodológica." },
-    { "paso": "Cierra o reconoce", "descripcion": "Termina con la idea central o con el límite y la posible continuación." }
+    { "paso": "Anticipa", "descripcion": "Lista preguntas probables: modelo, datos, métricas, arquitectura, seguridad, alcance." },
+    { "paso": "Prepara la evidencia", "descripcion": "Para cada una, la cifra o la diapositiva de respaldo." },
+    { "paso": "Practica en voz alta", "descripcion": "Respuestas de 45 segundos a 2 minutos." },
+    { "paso": "Durante la sustentación", "descripcion": "Escucha, responde, respalda y cierra." }
   ],
   "ejemplo": {
-    "contexto": "Ejemplo ilustrativo (inventado). Pregunta: «¿Por qué solo dos colegios? ¿No limita eso sus conclusiones?» Selecciona cada fragmento.",
+    "contexto": "Ejemplo completo (inventado) de una respuesta al jurado en la sustentación de ECOS. Cada color es una parte de la respuesta.",
+    "formato": "conversacion",
+    "pregunta": "¿Por qué no usaron un modelo más grande, si tendría mejor precisión?",
     "fragmentos": [
-      { "elemento": "Respuesta directa", "texto": "Sí, limita su alcance, y por eso las conclusiones se plantean solo para contextos similares.", "explicacion": "Reconoce la observación sin ponerse a la defensiva." },
-      { "elemento": "Evidencia", "texto": "Elegimos esos dos colegios porque tenían condiciones de conectividad comparables, lo que permitió aislar el efecto de la guía.", "explicacion": "Explica la decisión metodológica que hay detrás." },
-      { "elemento": "Límite y continuación", "texto": "Un siguiente paso sería replicarlo en colegios con otras condiciones de acceso.", "explicacion": "Convierte el límite en una línea de trabajo futuro." }
+      { "elemento": "Escucha completa", "texto": "¿Se refiere a por qué no usamos una arquitectura con más parámetros, como ResNet-50?", "explicacion": "Confirma la pregunta antes de responder." },
+      { "elemento": "Respuesta directa", "texto": "Porque la herramienta debía responder en menos de un segundo en un servidor sin GPU.", "explicacion": "La idea principal primero, conectada con un requisito." },
+      { "elemento": "Evidencia", "texto": "En la Tabla VI, EfficientNet-B0 logró un F1 de 0,89 con 38 ms por imagen, mientras ResNet-50 tuvo 0,86, tardó 61 ms y se sobreajustó desde la época 23.", "explicacion": "Se apoya en una tabla concreta del documento." },
+      { "elemento": "Reconocimiento de límites", "texto": "Un modelo más grande podría mejorar la clase vidrio, que es la más débil; lo dejamos como trabajo futuro con más imágenes de esa clase.", "explicacion": "Reconoce el límite y propone cómo abordarlo." },
+      { "elemento": "Cierre breve", "texto": "Por eso priorizamos el equilibrio entre F1 y tiempo de respuesta.", "explicacion": "Cierra en una frase y devuelve la palabra." }
     ]
   },
   "erroresFrecuentes": [
-    { "enLugarDe": "Responder antes de que termine la pregunta.", "prueba": "Escuchar completo y tomar una nota breve.", "porque": "Evita responder algo distinto de lo que se preguntó." },
-    { "enLugarDe": "Defenderse de toda observación.", "prueba": "Reconocer lo válido y explicar tus razones.", "porque": "El jurado valora el criterio, no la ausencia de límites." },
-    { "enLugarDe": "Improvisar una respuesta que no conoces.", "prueba": "Decir que no lo sabes y cómo lo abordarías.", "porque": "Es una respuesta honesta y muestra pensamiento investigador." }
+    { "enLugarDe": "Responder antes de que termine la pregunta.", "prueba": "Escuchar completa y tomar un segundo para ordenar la respuesta.", "porque": "Muchas preguntas cambian de sentido al final." },
+    { "enLugarDe": "Defenderte negando una limitación evidente.", "prueba": "Reconocerla y explicar cómo la mitigarías.", "porque": "El jurado valora el criterio." },
+    { "enLugarDe": "Inventar una respuesta cuando no la sabes.", "prueba": "Decir qué sabes, qué no y cómo lo averiguarías.", "porque": "Una respuesta inventada se detecta." }
   ],
   "recomendaciones": [
-    "Prepara las preguntas más probables sobre método, resultados, límites y aportes.",
-    "Ensaya respuestas de alrededor de un minuto, en voz alta.",
-    "Ten a mano diapositivas de respaldo con datos que quizá te pidan."
+    "Repasa tus ADRs, la tabla comparativa de modelos y los resultados de seguridad.",
+    "Ten diapositivas de respaldo con las curvas de pérdida y la arquitectura.",
+    "Practica con el simulador de esta guía."
   ],
   "dependeDe": [
-    "La duración de la sesión de preguntas y su dinámica (al final o durante la presentación) dependen de cada institución.",
-    "Algunas sustentaciones son públicas y otras solo con el jurado; algunas incluyen preguntas del público."
+    "La duración de la ronda de preguntas y si son al final o durante la presentación los define el programa."
   ],
-  "orientativo": [{ "dato": "Respuesta típica", "valor": "Entre 45 segundos y 2 minutos, según la pregunta." }],
+  "orientativo": [
+    { "dato": "Respuesta típica", "valor": "Entre 45 segundos y 2 minutos, según la pregunta." }
+  ],
   "laboratorio": "sustentacion",
-  "relacionados": ["argumentacion", "manejo-del-tiempo", "estructura", "conclusiones"]
+  "relacionados": ["argumentacion", "manejo-del-tiempo", "estructura"]
 }

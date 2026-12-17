@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "id": "justificacion",
+  "titulo": "Justificación",
+  "queEs": "Es la subsección 1.3 del capítulo 1. Abre con un párrafo que anuncia qué se va a argumentar (la relevancia del desarrollo y su impacto) y luego explica por qué vale la pena resolver el problema con una solución de software: su pertinencia, qué aporta la tecnología, quiénes se benefician, el impacto esperado y el aporte al campo.",
+  "paraQueSirve": "Convence al jurado de que el proyecto merece hacerse y de que una solución de ingeniería es una buena respuesta al problema. También anticipa los impactos que evaluarás en el capítulo 4.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Párrafo de apertura",
+      "descripcion": "Qué se va a argumentar en la sección: la relevancia del desarrollo y el impacto que puede tener."
+    },
+    {
+      "elemento": "Pertinencia",
+      "descripcion": "Por qué el problema es relevante hoy para la organización o el sector, con datos."
+    },
+    {
+      "elemento": "Por qué una solución de software",
+      "descripcion": "Qué aporta la tecnología (automatizar, escalar, predecir) frente a otras alternativas."
+    },
+    {
+      "elemento": "Beneficiarios",
+      "descripcion": "Quiénes se benefician directa e indirectamente."
+    },
+    {
+      "elemento": "Impacto esperado",
+      "descripcion": "Técnico, social, económico, ambiental: lo que cambiaría si la herramienta funciona."
+    },
+    {
+      "elemento": "Aporte al programa",
+      "descripcion": "Qué conocimientos de Ingeniería de Sistemas se aplican o qué deja el proyecto (código, datos, modelo reutilizable)."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Apertura",
+      "descripcion": "Anuncia qué argumenta la sección."
+    },
+    {
+      "paso": "Relevancia del problema",
+      "descripcion": "Un párrafo con datos que muestren su importancia."
+    },
+    {
+      "paso": "Por qué esta solución",
+      "descripcion": "Explica por qué una herramienta de software es adecuada."
+    },
+    {
+      "paso": "Para quién y qué cambia",
+      "descripcion": "Beneficiarios e impactos esperados."
+    },
+    {
+      "paso": "Aporte académico",
+      "descripcion": "Cierra con lo que el trabajo aporta al campo o al programa."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la Justificación de ECOS, con la estructura de un trabajo real del programa.",
+    "fragmentos": [
+      {
+        "elemento": "Párrafo de apertura",
+        "texto": "Para entender la importancia de desarrollar esta herramienta es necesario analizar el contexto en que se presenta su problemática; por eso, a continuación se describe la relevancia del desarrollo y el impacto que puede tener en el aprovechamiento de los residuos de la sede.",
+        "explicacion": "Anuncia qué se va a argumentar, como en los trabajos del programa."
+      },
+      {
+        "elemento": "Pertinencia",
+        "texto": "Según la última caracterización de la oficina ambiental, el 41 % del material aprovechable de la sede termina contaminado, lo que aleja a la universidad de su meta institucional de aprovechar el 60 % de sus residuos.",
+        "explicacion": "Muestra la relevancia con un dato del propio contexto.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Por qué una solución de software",
+        "texto": "Una herramienta que responde en segundos desde el celular puede acompañar cada decisión de separación, algo que las campañas puntuales no logran, y además deja datos de uso que hoy no existen.",
+        "explicacion": "Explica qué aporta la tecnología frente a otras alternativas.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Beneficiarios",
+        "texto": "Se benefician las personas de la sede, que reciben orientación inmediata; la oficina ambiental, que contará con datos por punto ecológico; y los recicladores de oficio, que reciben material menos contaminado.",
+        "explicacion": "Beneficiarios directos e indirectos."
+      },
+      {
+        "elemento": "Impacto esperado",
+        "texto": "Se espera aumentar la proporción de residuos bien separados y reducir el volumen enviado al relleno sanitario; ambos impactos se evalúan en el capítulo 4.",
+        "explicacion": "Impactos concretos que luego se miden.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Aporte al programa",
+        "texto": "El proyecto aplica aprendizaje profundo, ingeniería de software y despliegue en la nube, y deja un modelo y un conjunto de imágenes locales reutilizables en otros trabajos del semillero.",
+        "explicacion": "Aporte concreto más allá del caso."
+      }
+    ],
+    "seccion": "1.3 Justificación"
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "«Este proyecto es muy importante porque la tecnología avanza.»",
+      "prueba": "Justificar con datos del problema y del contexto.",
+      "porque": "Una justificación genérica sirve para cualquier proyecto y no convence de ninguno."
+    },
+    {
+      "enLugarDe": "Repetir el planteamiento del problema.",
+      "prueba": "Centrarse en por qué vale la pena resolverlo y en qué cambiaría.",
+      "porque": "El problema describe la situación; la justificación argumenta la intervención."
+    },
+    {
+      "enLugarDe": "Prometer impactos que no se van a medir.",
+      "prueba": "Hablar de impactos esperados y retomarlos con evidencia en el capítulo 4.",
+      "porque": "El análisis de impactos del capítulo 4 cierra lo que aquí abres."
+    }
+  ],
+  "recomendaciones": [
+    "Usa cifras con fuente citada en IEEE.",
+    "Escribe los impactos pensando en la subsección «Análisis de Impactos de la Solución» del capítulo 4.",
+    "Si el proyecto se relaciona con los Objetivos de Desarrollo Sostenible, menciónalo con precisión, no como adorno."
+  ],
+  "dependeDe": [
+    "La extensión y si se pide relacionarla con líneas de investigación del programa lo indica tu asesor."
+  ],
+  "orientativo": [
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "Capítulo 1: Justificación (1.3)."
+    }
+  ],
+  "laboratorio": "justificacion",
+  "relacionados": [
+    "problema",
+    "idea",
+    "datos-y-resultados"
+  ]
+}

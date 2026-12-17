@@ -1,6 +1,8 @@
 # 16 · Datos que recolecta AURA y base de datos
 
-Este documento responde dos preguntas: **qué datos recoge AURA y dónde viven**, y **cómo está organizada la base de datos SQLite** del servidor (`backend/datos/aura.db`).
+Este documento responde dos preguntas: **qué datos recoge AURA y dónde viven**, y **cómo está organizada la base de datos** del servidor.
+
+**Dos motores, un mismo modelo.** En producción la base es **PostgreSQL en Supabase** (variable `DATABASE_URL`; esquema en `backend/src/bdPostgres.ts`). En desarrollo y en las pruebas es **SQLite** (`backend/datos/aura.db` o en memoria; esquema en `backend/src/bd.ts`). Las tablas, columnas y restricciones son las mismas en ambos; el código usa una sola capa de acceso (`backend/src/conexion.ts`) con SQL común. En Supabase todas las tablas tienen RLS activo sin políticas y los roles `anon`/`authenticated` no tienen permisos: solo el backend entra a la base, nunca la API REST de Supabase. Las pruebas de la API pueden correr contra PostgreSQL con `AURA_PRUEBA_PG=<url> node --test tests/api.test.ts` (usan un esquema temporal que se borra al final).
 
 Principios que se mantienen:
 

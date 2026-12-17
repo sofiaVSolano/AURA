@@ -5,7 +5,7 @@ import { cx } from '../../lib/cx.ts';
 import { perfilActivo } from '../../content/perfiles/perfil.ts';
 import { useMiAura } from '../mi-aura/estado/MiAuraContexto.tsx';
 import { PREFERENCIAS_INICIALES, indiceExpresion, indiceForma, matizDe } from '../mi-aura/dominio/modelo.ts';
-import { listaLaboratorios, ruta, rutaLaboratorio, rutaTema, temaPorId } from './datos/catalogoAcademico.ts';
+import { AVANCE_OBLIGATORIO, listaLaboratorios, ruta, rutaTema, temaDesbloqueado, temaPendiente, temaPorId, temaTerminado } from './datos/catalogoAcademico.ts';
 import { useAcademica } from './estado/AcademicaContexto.tsx';
 import estilos from './AcademicaPage.module.css';
 
@@ -18,6 +18,8 @@ const PASO = 80;
 /** Tramo de salida: la portada ocupa el comienzo del camino. */
 const SALIDA = 62;
 const N = ruta.etapas.length;
+/** Plantilla LaTeX oficial del programa (frontend/public/descargas/). */
+const PLANTILLA = 'plantilla-trabajo-de-grado-sistemas-usb-2026-2.zip';
 const parada = (i: number) => INICIO + SALIDA + (i + 0.5) * PASO;
 const META = parada(N);
 const ANCHO = META + 100 - INICIO;
@@ -179,7 +181,7 @@ function Camino({ portada }: { portada: ReactNode }) {
           </h2>
           <ol className={estilos.paradas} aria-label={ruta.nombre}>
             {ruta.etapas.map((etapa, i) => {
-              const exploradas = etapa.temas.filter((t) => estadoAcad?.temas[t.id] === 'explorado').length;
+              const exploradas = etapa.temas.filter((t) => temaTerminado(estadoAcad, t.id)).length;
               return (
                 <li
                   key={etapa.id}
@@ -201,7 +203,7 @@ function Camino({ portada }: { portada: ReactNode }) {
                       <div>
                         <h3 className={estilos.tarjetaTitulo}>{etapa.titulo}</h3>
                         <p className={estilos.tarjetaProgreso}>
-                          {exploradas === 0 ? 'Por explorar' : `${exploradas} de ${etapa.temas.length} explorados`}
+                          {exploradas === 0 ? 'Por empezar' : `${exploradas} de ${etapa.temas.length} terminadas`}
                         </p>
                       </div>
                     </header>
@@ -210,6 +212,20 @@ function Camino({ portada }: { portada: ReactNode }) {
                       {etapa.temas.map((t, j) => {
                         const r = temaPorId(t.id);
                         const marca = estadoAcad?.temas[t.id];
+                        // Avance obligatorio: los temas siguientes al pendiente se ven, pero cerrados
+                        if (!temaDesbloqueado(estadoAcad, t.id)) {
+                          return (
+                            <li key={t.id} style={{ '--j': j } as CSSProperties}>
+                              <span className={cx(estilos.tema, estilos.temaCerrado)} title="Se abre al terminar la sección anterior">
+                                <span className={estilos.temaNumero} aria-hidden="true">
+                                  🔒
+                                </span>
+                                <span className={estilos.temaTitulo}>{t.titulo}</span>
+                                <span className="visualmente-oculto"> (cerrado: se abre al terminar la sección anterior)</span>
+                              </span>
+                            </li>
+                          );
+                        }
                         return (
                           <li key={t.id} style={{ '--j': j } as CSSProperties}>
                             <Link
@@ -219,12 +235,12 @@ function Camino({ portada }: { portada: ReactNode }) {
                               title={t.resumen}
                             >
                               <span className={estilos.temaNumero} aria-hidden="true">
-                                {marca === 'explorado' ? <Icono nombre="check" tamano={14} /> : `${i + 1}.${j + 1}`}
+                                {temaTerminado(estadoAcad, t.id) ? <Icono nombre="check" tamano={14} /> : `${i + 1}.${j + 1}`}
                               </span>
                               <span className={estilos.temaTitulo}>{t.titulo}</span>
                               {marca === 'en-curso' && <span className={estilos.punto} aria-hidden="true" />}
                               <span className="visualmente-oculto">
-                                {marca === 'explorado' ? ' (explorado)' : marca === 'en-curso' ? ' (lo estás trabajando)' : ''}
+                                {temaTerminado(estadoAcad, t.id) ? ' (terminado)' : marca === 'en-curso' ? ' (lo estás trabajando)' : ''}
                                 {!r?.tieneGuia ? ' (guía en preparación)' : ''}
                               </span>
                               <Icono nombre="flecha" tamano={16} className={estilos.temaFlecha} />
@@ -290,18 +306,22 @@ function Camino({ portada }: { portada: ReactNode }) {
   );
 }
 
-/** AURA académica: la portada, el camino hasta la meta y los laboratorios. */
+/** AURA académica: la portada, el camino hasta la meta y el inicio de la ruta, guía por guía. */
 export function AcademicaPage() {
   const { carga } = useAcademica();
   const estado = carga.estado === 'listo' ? carga.datos : null;
   const trabajo = perfilActivo.proyecto.nombreTrabajo ?? 'proyecto de grado';
   const avances = estado ? [...estado.avances].reverse().slice(0, 3) : [];
   const totalTemas = ruta.etapas.reduce((n, e) => n + e.temas.length, 0);
-  const explorados = ruta.etapas.reduce((n, e) => n + e.temas.filter((t) => estado?.temas[t.id] === 'explorado').length, 0);
+  const explorados = ruta.etapas.reduce((n, e) => n + e.temas.filter((t) => temaTerminado(estado, t.id)).length, 0);
   const conteo = useConteo(explorados);
   const labs = listaLaboratorios();
   const actividadesTotal = labs.reduce((n, l) => n + l.actividades.length, 0);
   const actividadesHechas = labs.reduce((n, l) => n + l.actividades.filter((a) => estado?.actividades[`${l.id}/${a.id}`]).length, 0);
+  // Dónde seguir: la primera sección sin terminar (la ruta se recorre en orden)
+  const enOrden = ruta.etapas.flatMap((etapa, e) => etapa.temas.map((tema, k) => ({ etapa, tema, numero: `${e + 1}.${k + 1}` })));
+  const pendiente = temaPendiente(estado);
+  const siguiente = pendiente ? enOrden.find((x) => x.tema.id === pendiente.tema.id) : undefined;
 
   const portada = (
     <>
@@ -310,10 +330,12 @@ export function AcademicaPage() {
         <span className={estilos.linea}>Tu {trabajo},</span>
         <span className={cx(estilos.linea, estilos.acento)}>paso a paso hasta la meta.</span>
       </h1>
-      <p className={estilos.bajada}>Cinco paradas con sus guías, en el orden que necesites. Súbete: tu AURA conduce.</p>
+      <p className={estilos.bajada}>
+        {ruta.etapas.length} paradas en el orden de la plantilla.{AVANCE_OBLIGATORIO && ' Cada sección se abre al terminar la anterior.'} Súbete: tu AURA conduce.
+      </p>
       <dl className={estilos.cifras}>
         <div>
-          <dt>temas explorados</dt>
+          <dt>secciones terminadas</dt>
           <dd>
             {String(conteo).padStart(2, '0')}
             <span>/{totalTemas}</span>
@@ -324,8 +346,8 @@ export function AcademicaPage() {
           <dd>{String(ruta.etapas.length).padStart(2, '0')}</dd>
         </div>
         <div>
-          <dt>laboratorios</dt>
-          <dd>{String(labs.length).padStart(2, '0')}</dd>
+          <dt>guías</dt>
+          <dd>{String(totalTemas).padStart(2, '0')}</dd>
         </div>
       </dl>
       <p className={estilos.arrancar} aria-hidden="true">
@@ -344,78 +366,69 @@ export function AcademicaPage() {
     <div className={estilos.pagina}>
       <Camino portada={portada} />
 
-      <section id="laboratorios-seccion" className={estilos.seccion} aria-labelledby="laboratorios">
+      <section className={estilos.seccion} aria-labelledby="plantilla">
         <div className={estilos.seccionCabeza}>
-          <p className={estilos.kicker}>Practica · un laboratorio por tema</p>
-          <h2 id="laboratorios" className={estilos.seccionTitulo}>
-            Laboratorios
+          <p className={estilos.kicker}>Ingeniería de Sistemas · USB Cali</p>
+          <h2 id="plantilla" className={estilos.seccionTitulo}>
+            La plantilla oficial
           </h2>
           <p className={estilos.subtexto}>
-            Practica con ejemplos y escribe cada pieza de tu tesis: tu AURA la evalúa con IA. Los comentarios te dicen cómo mejorar, no
-            te ponen nota.
+            Escribe tu trabajo de grado sobre la plantilla LaTeX del programa (GHS &amp; PADIA, 2026-2): portada, capítulos, referencias
+            IEEE y anexos ya vienen listos. Cada guía de esta ruta te dice en qué capítulo va cada parte.
+          </p>
+        </div>
+        <a className={estilos.plantilla} href={`${import.meta.env.BASE_URL}descargas/${PLANTILLA}`} download>
+          <span className={estilos.plantillaIcono} aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" />
+            </svg>
+          </span>
+          <span className={estilos.tesisTexto}>
+            <strong>Descargar la plantilla (.zip, 100 KB)</strong>
+            <span>Compila en Overleaf (Menú → Compiler → XeLaTeX) o en local con latexmk. Empieza por parametros.tex.</span>
+          </span>
+        </a>
+      </section>
+
+      <section id="ruta-seccion" className={estilos.seccion} aria-labelledby="empezar">
+        <div className={estilos.seccionCabeza}>
+          <p className={estilos.kicker}>La ruta · guía por guía</p>
+          <h2 id="empezar" className={estilos.seccionTitulo}>
+            {explorados === 0 ? 'Empieza tu ruta' : 'Sigue tu ruta'}
+          </h2>
+          <p className={estilos.subtexto}>
+            Cada guía explica una parte de tu {trabajo} con una imagen y un ejemplo. Al terminarla, ahí mismo escribes tu versión y tu
+            AURA la evalúa; luego una flecha te lleva a la siguiente.
           </p>
         </div>
 
-        {/* La recompensa: revisar la tesis completa */}
-        <Link to="/academica/tesis" viewTransition className={estilos.tesis} data-desbloqueada={actividadesHechas >= actividadesTotal || undefined}>
-          <span className={estilos.tesisCandado} aria-hidden="true">
-            {actividadesHechas >= actividadesTotal ? '★' : '🔒'}
-          </span>
-          <span className={estilos.tesisTexto}>
-            <strong>{actividadesHechas >= actividadesTotal ? 'Revisión de tu tesis desbloqueada' : 'Desbloquea la revisión de tu tesis'}</strong>
-            <span>
-              {actividadesHechas >= actividadesTotal
-                ? 'Sube tu documento y tu AURA lo leerá de principio a fin.'
-                : `Completa los laboratorios: ${actividadesHechas} de ${actividadesTotal} actividades.`}
+        {siguiente && (
+          <Link to={rutaTema(siguiente)} viewTransition className={estilos.tesis} data-desbloqueada>
+            <span className={estilos.tesisCandado} aria-hidden="true">
+              {siguiente.numero}
             </span>
-          </span>
-          <span className={estilos.tesisBarra} style={{ '--avance': actividadesHechas / Math.max(1, actividadesTotal) } as CSSProperties} aria-hidden="true" />
-          <Icono nombre="flecha" tamano={20} />
-        </Link>
+            <span className={estilos.tesisTexto}>
+              <strong>
+                {explorados === 0 ? 'Empieza por' : 'Continúa con'}: {siguiente.tema.titulo}
+              </strong>
+              <span>{siguiente.tema.resumen}</span>
+            </span>
+            <span className={estilos.tesisBarra} style={{ '--avance': explorados / Math.max(1, totalTemas) } as CSSProperties} aria-hidden="true" />
+            <Icono nombre="flecha" tamano={20} />
+          </Link>
+        )}
 
-        <div className={estilos.etapasLab}>
-          {ruta.etapas.map((etapa, e) => (
-            <div key={etapa.id} className={estilos.etapaLab}>
-              <h3 className={estilos.etapaLabTitulo}>
-                <span aria-hidden="true">{String(e + 1).padStart(2, '0')}</span>
-                {etapa.titulo}
-              </h3>
-              <ul className={estilos.labs}>
-                {etapa.temas.map((t, k) => {
-                  const l = labs.find((x) => x.tema === t.id);
-                  if (!l) return null;
-                  const hechas = l.actividades.filter((a) => estado?.actividades[`${l.id}/${a.id}`]).length;
-                  const completo = hechas === l.actividades.length;
-                  return (
-                    <li key={l.id} className={estilos.lab} style={{ '--i': k } as CSSProperties}>
-                      <Link
-                        to={rutaLaboratorio(l.id)}
-                        viewTransition
-                        className={estilos.labEnlace}
-                        data-completo={completo || undefined}
-                        onPointerMove={inclinar}
-                        onPointerLeave={enderezar}
-                      >
-                        <span className={estilos.labNumero} aria-hidden="true">
-                          {e + 1}.{k + 1}
-                        </span>
-                        <span className={estilos.labTitulo}>{t.titulo}</span>
-                        <span className={estilos.labPuntos} aria-hidden="true">
-                          {l.actividades.map((a) => (
-                            <span key={a.id} data-hecha={estado?.actividades[`${l.id}/${a.id}`] ? 'si' : undefined} data-ia={a.tipo === 'redactar' || undefined} />
-                          ))}
-                        </span>
-                        <span className="visualmente-oculto">
-                          {hechas} de {l.actividades.length} actividades hechas
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </div>
+        {/* La recompensa: revisar la tesis completa */}
+        <Link to="/academica/tesis" viewTransition className={estilos.revision} data-desbloqueada={actividadesHechas >= actividadesTotal || undefined}>
+          <span aria-hidden="true">{actividadesHechas >= actividadesTotal ? '★' : '🔒'}</span>
+          <span>
+            <strong>{actividadesHechas >= actividadesTotal ? 'Revisión de tu tesis desbloqueada' : 'La meta: la revisión de tu tesis completa'}</strong>{' '}
+            {actividadesHechas >= actividadesTotal
+              ? 'Sube tu documento y tu AURA lo leerá de principio a fin.'
+              : `Se desbloquea al hacer las prácticas de las guías: ${actividadesHechas} de ${actividadesTotal} actividades.`}
+          </span>
+          <Icono nombre="flecha" tamano={18} />
+        </Link>
       </section>
 
       {avances.length > 0 && (

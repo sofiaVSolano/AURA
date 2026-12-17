@@ -1,0 +1,176 @@
+/* Visor de diapositivas: casi a pantalla completa, sobre un fondo oscuro */
+.visor {
+  width: min(96vw, 1400px);
+  max-width: none;
+  max-height: 96dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: visible;
+  opacity: 1;
+  transition:
+    opacity var(--dur-media) var(--ease-salida),
+    overlay var(--dur-media) allow-discrete,
+    display var(--dur-media) allow-discrete;
+}
+
+.visor:not([open]) {
+  opacity: 0;
+  transition-duration: var(--dur-rapida);
+}
+
+@starting-style {
+  .visor[open] {
+    opacity: 0;
+  }
+}
+
+.visor::backdrop {
+  background: rgb(10 8 26 / 0.86);
+  backdrop-filter: blur(4px);
+}
+
+.contenido {
+  display: grid;
+  gap: var(--espacio-3);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.cuenta {
+  margin-inline-end: auto;
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.descargar {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font-size: var(--texto-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.descargar:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.escenario {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--espacio-3);
+}
+
+.imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(96dvh - 9rem);
+  object-fit: contain;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.6);
+  animation: aparecer var(--dur-media) var(--ease-salida);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0.4;
+  }
+}
+
+.boton {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--objetivo-tactil);
+  height: var(--objetivo-tactil);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--dur-rapida) ease;
+}
+
+.boton:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.boton:focus-visible,
+.descargar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.boton svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nota {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espacio-3);
+  max-width: 70ch;
+  margin-inline: auto;
+  font-size: var(--texto-md);
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.insignia {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: hsl(var(--h) 62% 50%);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* En el teléfono, las flechas van debajo de la diapositiva */
+@media (max-width: 40rem) {
+  .escenario {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .imagen {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .escenario .boton:first-child {
+    justify-self: start;
+  }
+
+  .escenario .boton:last-child {
+    justify-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imagen {
+    animation: none;
+  }
+}

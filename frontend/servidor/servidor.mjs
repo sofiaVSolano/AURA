@@ -22,6 +22,15 @@ const DIST = resolve(RAIZ, process.env.DIST ?? 'dist');
 const API = new URL(process.env.API_URL ?? 'http://127.0.0.1:4054');
 const BASE = `/${(process.env.BASE_PATH ?? '/').replace(/^\/|\/$/g, '')}/`.replace('//', '/');
 const HTTPS_PUBLICO = process.env.HTTPS_PUBLICO === 'true';
+// Detrás de un túnel o proxy de confianza (p. ej. Cloudflare Tunnel: cf-connecting-ip), la IP real
+// del visitante llega en esa cabecera. SOLO es seguro si este puerto no es accesible desde fuera
+// (HOST=127.0.0.1): si no, cualquiera podría falsificarla.
+const CABECERA_IP = (process.env.CABECERA_IP_CLIENTE ?? '').trim().toLowerCase();
+if (CABECERA_IP && HOST !== '127.0.0.1') {
+  console.error('[web] CABECERA_IP_CLIENTE requiere HOST=127.0.0.1 (si no, la IP se puede falsificar).');
+  process.exit(1);
+}
+const ipVisitante = (req) => (CABECERA_IP && String(req.headers[CABECERA_IP] ?? '').trim()) || req.socket.remoteAddress || '';
 
 const cab = JSON.parse(readFileSync(join(RAIZ, 'servidor/cabeceras.json'), 'utf8'));
 const SEGURIDAD = {
@@ -45,6 +54,8 @@ const TIPOS = {
   '.vtt': 'text/vtt; charset=utf-8',
   '.md': 'text/plain; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.zip': 'application/zip',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
 const COMPRIMIBLES = new Set(['.html', '.js', '.css', '.json', '.svg', '.vtt', '.md', '.txt']);
 
@@ -55,7 +66,7 @@ function responderError(res, estado, mensaje) {
 
 /** Reenvío al backend. X-Forwarded-For se reescribe con la IP real (no se confía en la del cliente). */
 function reenviar(req, res, ruta) {
-  const cabeceras = { ...req.headers, host: API.host, 'x-forwarded-for': req.socket.remoteAddress ?? '', 'x-forwarded-proto': HTTPS_PUBLICO ? 'https' : 'http' };
+  const cabeceras = { ...req.headers, host: API.host, 'x-forwarded-for': ipVisitante(req), 'x-forwarded-proto': HTTPS_PUBLICO ? 'https' : 'http' };
   // Las evaluaciones con IA pueden tardar (una tesis completa, hasta ~90 s); el resto responde rápido
   const espera = ruta.includes('/api/ia/') ? 150_000 : 15_000;
   const p = request({ hostname: API.hostname, port: API.port, path: ruta, method: req.method, headers: cabeceras, timeout: espera }, (r) => {

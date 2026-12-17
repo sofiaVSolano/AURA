@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "id": "estructura",
+  "titulo": "Estructura de la presentación",
+  "queEs": "Es el hilo de tu sustentación: la historia de tu trabajo contada en pasos numerados. En los trabajos del programa suele seguir este orden: contexto, estado del arte, pregunta, objetivos, metodología, resultados, conclusiones y recomendaciones, cerrando con la demostración de la herramienta. Cada paso es una sección numerada que se repite arriba de sus diapositivas («05 · METODOLOGÍA»).",
+  "paraQueSirve": "Una estructura clara hace que el jurado siga el argumento sin esfuerzo y llegue a la demostración convencido de que la herramienta responde al problema.",
+  "queDebeIncluir": [
+    { "elemento": "Portada y agenda", "descripcion": "Título, autora, director y una diapositiva de agenda con la historia en pasos numerados." },
+    { "elemento": "Contexto y problema", "descripcion": "El problema con una cifra fuerte y su efecto." },
+    { "elemento": "Estado del arte", "descripcion": "La revisión sistemática en números y la brecha: qué les falta a los otros trabajos." },
+    { "elemento": "Pregunta y objetivos", "descripcion": "La pregunta destacada y los objetivos OE1 a OE4." },
+    { "elemento": "Metodología", "descripcion": "El enfoque, la arquitectura y la comparación de modelos con la elección." },
+    { "elemento": "Resultados", "descripcion": "La herramienta integrada, sus pruebas y la validación con usuarios." },
+    { "elemento": "Conclusiones y recomendaciones", "descripcion": "La respuesta a la pregunta, cada OE cumplido y lo que sigue." },
+    { "elemento": "Demo y cierre", "descripcion": "El video o la demostración en vivo y una diapositiva final de agradecimiento." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Agenda primero", "descripcion": "Presenta la historia en pasos para que el jurado sepa a dónde vas." },
+    { "paso": "Una sección numerada por paso", "descripcion": "Repite «0N · SECCIÓN» arriba de cada diapositiva de ese paso." },
+    { "paso": "Del problema al método", "descripcion": "Contexto, estado del arte, pregunta y objetivos, metodología." },
+    { "paso": "De los resultados al cierre", "descripcion": "Resultados, conclusiones por objetivo y recomendaciones." },
+    { "paso": "La demo", "descripcion": "Ensayada, con un video de respaldo." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado): las diapositivas clave de la sustentación de ECOS, en el orden de la historia. Cada color es un paso de la estructura.",
+    "formato": "diapositivas",
+    "fragmentos": [
+      { "elemento": "Portada y agenda", "diapositiva": 4, "subtitulo": "AGENDA", "texto": "La historia de ECOS en ocho pasos", "explicacion": "La agenda anuncia el recorrido completo antes de empezar.", "puntos": ["Contexto", "Estado del arte", "Pregunta", "Objetivos", "Metodología", "Resultados", "Conclusiones", "Recomendaciones"] },
+      { "elemento": "Contexto y problema", "diapositiva": 5, "subtitulo": "01 · CONTEXTO", "texto": "El material aprovechable llega contaminado a la caneca", "explicacion": "Un título que afirma y una cifra que hace sentir el problema.", "cifra": { "valor": "41 %", "texto": "del material aprovechable llega contaminado (caracterización 2026-1)" }, "puntos": ["La decisión se toma en segundos frente a la caneca.", "Los rótulos no resuelven las dudas sobre residuos compuestos."] },
+      { "elemento": "Estado del arte", "diapositiva": 8, "subtitulo": "02 · ESTADO DEL ARTE", "texto": "La brecha: nadie lleva el clasificador al punto ecológico", "explicacion": "La revisión en números y la brecha en el título.", "cifra": { "valor": "28", "texto": "estudios incluidos con PRISMA 2020 (de 214 identificados)" }, "puntos": ["Modelos precisos, pero con fotos de laboratorio.", "Canecas inteligentes que exigen hardware en cada punto.", "Ninguno validado con usuarios en un campus."] },
+      { "elemento": "Pregunta y objetivos", "diapositiva": 9, "subtitulo": "03 · PREGUNTA Y OBJETIVOS", "texto": "¿Cómo puede una aplicación web aumentar la separación correcta?", "explicacion": "La pregunta destacada y los cuatro objetivos en orden.", "puntos": ["OE1 · Caracterizar el estado del arte.", "OE2 · Diseñar la arquitectura.", "OE3 · Implementar la aplicación.", "OE4 · Validar con usuarios."] },
+      { "elemento": "Metodología", "diapositiva": 13, "subtitulo": "05 · METODOLOGÍA", "texto": "EfficientNet-B0: el mejor F1 con respuesta en menos de 1 s", "explicacion": "El título dice la decisión; los bloques la sostienen.", "puntos": ["Scrumban para la gestión y CRISP-ML(Q) para el modelo.", "Tres arquitecturas comparadas en las mismas condiciones.", "Elegido por F1 0,89 y 38 ms por imagen en CPU."] },
+      { "elemento": "Resultados", "diapositiva": 15, "subtitulo": "06 · RESULTADOS", "texto": "Con ECOS, la separación correcta pasó del 52 % al 85 %", "explicacion": "El resultado principal en el título y la cifra grande.", "cifra": { "valor": "85 %", "texto": "de residuos en la caneca correcta con la aplicación (20 usuarios)" }, "puntos": ["76 pruebas automatizadas, cobertura del 78 %.", "Usabilidad de 81 puntos SUS."] },
+      { "elemento": "Conclusiones y recomendaciones", "diapositiva": 18, "subtitulo": "07 · CONCLUSIONES", "texto": "Los cuatro objetivos se cumplieron", "explicacion": "Cada OE con su evidencia, como en el documento.", "puntos": ["OE1 · 28 estudios: brecha de integración identificada.", "OE2 · Arquitectura de tres contenedores.", "OE3 · Aplicación desplegada con EfficientNet-B0.", "OE4 · Validación con 20 usuarios."] },
+      { "elemento": "Demo y cierre", "diapositiva": 20, "subtitulo": "09 · DEMO", "texto": "Así orienta ECOS a quien bota un residuo", "explicacion": "La demo tiene su propio momento, con video de respaldo, antes del agradecimiento.", "puntos": ["Video de 40 segundos clasificando una botella.", "Diapositiva final: ¡Gracias!"] }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Seguir el índice del documento capítulo por capítulo.", "prueba": "Contar una historia en pasos: del problema a las recomendaciones.", "porque": "La presentación no es el documento leído en voz alta." },
+    { "enLugarDe": "Dejar la demostración para el final si sobra tiempo.", "prueba": "Darle un momento fijo y ensayado, con video de respaldo.", "porque": "En Sistemas la herramienta funcionando es la mejor evidencia." },
+    { "enLugarDe": "Dedicar la mitad del tiempo al marco teórico.", "prueba": "Reducir la teoría a lo indispensable y llegar pronto a la metodología.", "porque": "El jurado quiere ver tu trabajo." }
+  ],
+  "recomendaciones": [
+    "Repite la sección numerada arriba de cada diapositiva: el jurado siempre sabe dónde está.",
+    "Cierra retomando la pregunta y respondiéndola.",
+    "Ensaya completa al menos tres veces con cronómetro."
+  ],
+  "dependeDe": [
+    "La duración, si la presentación es pública y el orden de las intervenciones los define el programa: confírmalo con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Pasos habituales", "valor": "Contexto, estado del arte, pregunta, objetivos, metodología, resultados, conclusiones y recomendaciones, más la demo." }
+  ],
+  "laboratorio": "estructura",
+  "relacionados": ["diapositivas", "manejo-del-tiempo", "argumentacion"]
+}

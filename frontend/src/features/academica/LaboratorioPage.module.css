@@ -374,3 +374,20 @@
     opacity: 0;
   }
 }
+
+/* El laboratorio dentro de la guía, al terminar de leerla */
+.incrustada {
+  display: grid;
+  justify-items: stretch;
+  gap: var(--espacio-5);
+}
+
+.incrustada .pasos {
+  width: 100%;
+  margin: 0;
+}
+
+.incrustada .zona,
+.incrustada .siguiente {
+  width: 100%;
+}

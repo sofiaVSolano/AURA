@@ -1,0 +1,461 @@
+/* Imágenes explicativas de las guías: profundidad suave, íconos y puntos numerados.
+   --h (matiz) llega en línea; la sección académica usa el tema claro. */
+.figura {
+  display: grid;
+  gap: var(--espacio-3);
+  margin: var(--espacio-2) 0 0;
+}
+
+.marco {
+  overflow-x: auto;
+  padding: var(--espacio-4);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(86 51 153 / 0.09) 1px, transparent 0) 0 0 / 18px 18px,
+    linear-gradient(160deg, #fdfcff, #f5f1fd);
+  box-shadow:
+    0 0 0 1px var(--color-borde),
+    0 24px 48px -36px rgb(40 30 80 / 0.45);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  min-width: 36rem;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+/* — Explicación de los puntos numerados — */
+.notas {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .notas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espacio-2) var(--espacio-5);
+  }
+}
+
+.notas li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--espacio-2);
+  align-items: start;
+  font-size: var(--texto-sm);
+  line-height: 1.5;
+}
+
+.notaNumero {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-acento);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* — Superficies — */
+.sombra {
+  filter: drop-shadow(0 6px 10px rgb(40 30 80 / 0.13)) drop-shadow(0 1px 2px rgb(40 30 80 / 0.1));
+}
+
+.caja {
+  fill: #fff;
+  stroke: rgb(40 30 80 / 0.12);
+  stroke-width: 1;
+}
+
+.tono {
+  fill: hsl(var(--h) 85% 92%);
+  stroke: hsl(var(--h) 55% 62%);
+  stroke-width: 1.2;
+}
+
+.tonoFuerte {
+  fill: hsl(var(--h) 58% 47%);
+}
+
+.hoja {
+  fill: #fff;
+  stroke: rgb(40 30 80 / 0.1);
+}
+
+.dobles {
+  fill: #ece7f6;
+  stroke: rgb(40 30 80 / 0.12);
+}
+
+.renglon {
+  fill: rgb(40 30 80 / 0.13);
+}
+
+.renglonTono {
+  fill: hsl(var(--h) 50% 50% / 0.55);
+}
+
+.telefono {
+  fill: #2a2140;
+}
+
+.pantallaTel {
+  fill: #fff;
+}
+
+.ranura {
+  fill: #4a3f63;
+}
+
+.foto {
+  fill: #e9f2f8;
+}
+
+.botella {
+  fill: hsl(195 70% 72%);
+  stroke: hsl(195 60% 45%);
+  stroke-width: 1.5;
+}
+
+.codigo {
+  fill: #221a35;
+}
+
+.puntoRojo {
+  fill: #ef6b6b;
+}
+
+.puntoAmarillo {
+  fill: #f3c04f;
+}
+
+.puntoVerde {
+  fill: #5cc98a;
+}
+
+.columna {
+  fill: rgb(86 51 153 / 0.06);
+}
+
+.cerca {
+  fill: hsl(var(--h) 80% 96%);
+  stroke: hsl(var(--h) 55% 50%);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.limite {
+  fill: rgb(86 51 153 / 0.04);
+  stroke: rgb(86 51 153 / 0.45);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 6;
+}
+
+.brecha {
+  fill: none;
+  stroke: var(--color-acento);
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+}
+
+.anillo {
+  fill: #efeaf8;
+  stroke: rgb(40 30 80 / 0.25);
+  stroke-width: 1.5;
+}
+
+/* — Texto — */
+.t {
+  fill: var(--color-texto);
+}
+
+.ts {
+  fill: var(--color-texto-suave);
+}
+
+.tb {
+  fill: #fff;
+}
+
+.ta {
+  fill: var(--color-acento-texto);
+}
+
+.monoClaro,
+.monoAcento {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  fill: #e6def7;
+}
+
+.monoAcento {
+  fill: #c7a8ff;
+  font-weight: 700;
+}
+
+/* — Íconos — */
+.ico path,
+.icoClaro path,
+.icoTono path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ico path {
+  stroke: var(--color-texto);
+}
+
+.icoClaro path {
+  stroke: #fff;
+}
+
+.icoTono path {
+  stroke: hsl(var(--h) 60% 38%);
+}
+
+/* — Líneas, flechas y gráficas — */
+.flecha {
+  fill: none;
+  stroke: #5b5470;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.flechaTenue {
+  fill: none;
+  stroke: rgb(91 84 112 / 0.55);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+}
+
+.punta {
+  fill: #5b5470;
+}
+
+.linea {
+  fill: none;
+  stroke: rgb(40 30 80 / 0.25);
+  stroke-width: 1.6;
+}
+
+.lineaPunteada {
+  fill: none;
+  stroke: rgb(86 51 153 / 0.5);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 4;
+}
+
+.raiz {
+  fill: none;
+  stroke: hsl(var(--h) 45% 40%);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.mastil {
+  stroke: #5b5470;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pista {
+  fill: none;
+  stroke: rgb(86 51 153 / 0.08);
+  stroke-width: 30;
+}
+
+.puente {
+  fill: none;
+  stroke: hsl(var(--h) 55% 55%);
+  stroke-width: 1.6;
+  stroke-dasharray: 3 4;
+}
+
+.eje {
+  fill: none;
+  stroke: var(--color-texto);
+  stroke-width: 1.4;
+}
+
+.rejilla {
+  fill: none;
+  stroke: rgb(40 30 80 / 0.08);
+  stroke-width: 1;
+}
+
+.zona {
+  fill: hsl(var(--h) 85% 62% / 0.2);
+}
+
+.curvaA,
+.curvaB,
+.curvaMiniA,
+.curvaMiniB {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.curvaA {
+  stroke: var(--color-acento);
+  stroke-width: 3.2;
+}
+
+.curvaB {
+  stroke: #2a2140;
+  stroke-width: 3.2;
+  stroke-dasharray: 8 6;
+}
+
+.curvaMiniA {
+  stroke: var(--color-acento);
+  stroke-width: 2.2;
+}
+
+.curvaMiniB {
+  stroke: #2a2140;
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
+}
+
+.puntoMin {
+  fill: #fff;
+  stroke: var(--color-acento);
+  stroke-width: 3;
+}
+
+.tachado {
+  stroke: hsl(12 70% 52%);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.medidorFondo,
+.medidor {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.medidorFondo {
+  stroke: rgb(40 30 80 / 0.1);
+}
+
+.medidor {
+  stroke: hsl(var(--h) 58% 47%);
+}
+
+.barraClara {
+  fill: rgb(255 255 255 / 0.3);
+}
+
+.barraBlanca {
+  fill: #fff;
+}
+
+.camino {
+  fill: none;
+  stroke: rgb(86 51 153 / 0.12);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.caminoGuia {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+}
+
+.anilloTono,
+.anilloFuerte,
+.anilloMargen {
+  fill: none;
+  stroke-width: 34;
+}
+
+.anilloTono {
+  stroke: hsl(var(--h) 70% 72%);
+}
+
+.anilloFuerte {
+  stroke: hsl(var(--h) 75% 50%);
+}
+
+.anilloMargen {
+  stroke: rgb(40 30 80 / 0.1);
+  stroke-dasharray: 4 4;
+}
+
+.anilloMargenCaja {
+  fill: rgb(40 30 80 / 0.1);
+}
+
+.control {
+  stroke: #2a2140;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* — Punto numerado — */
+.pin circle {
+  fill: var(--color-acento);
+  stroke: #fff;
+  stroke-width: 3;
+  filter: drop-shadow(0 2px 3px rgb(40 30 80 / 0.3));
+}
+
+.pin text {
+  fill: #fff;
+}
+
+/* — Árbol de problemas — */
+.suelo {
+  fill: hsl(32 48% 93%);
+}
+
+.pasto {
+  fill: none;
+  stroke: hsl(130 40% 52%);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.copa {
+  fill: hsl(138 46% 74%);
+}
+
+.copaSombra {
+  fill: hsl(140 38% 58%);
+}
+
+.copaLuz {
+  fill: hsl(120 60% 86% / 0.55);
+}
+
+.rama {
+  fill: none;
+  stroke: hsl(28 42% 36%);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.tronco {
+  fill: hsl(28 45% 40%);
+}
+
+.vetas {
+  fill: none;
+  stroke: hsl(28 40% 28% / 0.55);
+  stroke-width: 2;
+  stroke-linecap: round;
+}

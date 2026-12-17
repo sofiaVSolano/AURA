@@ -2,13 +2,15 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } f
 import { Link } from 'react-router';
 import { cx } from '../../../lib/cx.ts';
 import { formatoTiempo } from '../../../lib/tiempo.ts';
-import { EstadoVista } from '../EstadoVista/EstadoVista.tsx';
 import { Icono } from '../Icono/Icono.tsx';
 import estilos from './ReproductorVideo.module.css';
+import { Transcripcion } from './Transcripcion.tsx';
 
 export interface FuentesVideo {
-  /** MP4 (H.264/AAC): compatible con todos los navegadores. */
-  video: string;
+  /** MP4 (H.264/AAC): compatible con todos los navegadores. Falta si el video está en YouTube. */
+  video?: string | undefined;
+  /** Id del video en YouTube: si existe, se reproduce con ReproductorYouTube. */
+  youtube?: string | undefined;
   /** WebM (AV1/VP9) opcional: se ofrece primero por ser más ligero. */
   videoAlterno?: string | undefined;
   /** MP4 720p opcional para teléfonos: mismo contenido con ~1/3 de los datos. */
@@ -42,7 +44,6 @@ function preferirLigero(): boolean {
     matchMedia('(max-width: 47.99rem)').matches || conexion?.saveData === true || ['slow-2g', '2g', '3g'].includes(conexion?.effectiveType ?? '')
   );
 }
-type Transcripcion = { tipo: 'inactiva' } | { tipo: 'cargando' } | { tipo: 'lista'; texto: string } | { tipo: 'error' };
 
 /** Velocidades de reproducción disponibles (1 = normal). */
 export const VELOCIDADES = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] as const;
@@ -77,7 +78,6 @@ export function ReproductorVideo({ titulo, fuentes, duracion: duracionConocida, 
   const [completa, setCompleta] = useState(false);
   const [terminado, setTerminado] = useState(false);
   const [ocultar, setOcultar] = useState(false);
-  const [transcripcion, setTranscripcion] = useState<Transcripcion>({ tipo: 'inactiva' });
   const [textoSubtitulo, setTextoSubtitulo] = useState('');
 
   const reportar = useCallback(
@@ -206,18 +206,6 @@ export function ReproductorVideo({ titulo, fuentes, duracion: duracionConocida, 
     v.defaultPlaybackRate = velocidad;
     v.playbackRate = velocidad;
   }, [velocidad]);
-
-  const cargarTranscripcion = async () => {
-    if (!fuentes.transcripcion || transcripcion.tipo === 'lista' || transcripcion.tipo === 'cargando') return;
-    setTranscripcion({ tipo: 'cargando' });
-    try {
-      const r = await fetch(fuentes.transcripcion);
-      if (!r.ok) throw new Error(String(r.status));
-      setTranscripcion({ tipo: 'lista', texto: await r.text() });
-    } catch {
-      setTranscripcion({ tipo: 'error' });
-    }
-  };
 
   const total = duracion || duracionConocida || 0;
   const textoTiempo = `${formatoTiempo(tiempo)} de ${formatoTiempo(total)}`;
@@ -401,16 +389,7 @@ export function ReproductorVideo({ titulo, fuentes, duracion: duracionConocida, 
         </figcaption>
       </figure>
 
-      {fuentes.transcripcion && (
-        <details className={estilos.transcripcion} onToggle={(e) => e.currentTarget.open && void cargarTranscripcion()}>
-          <summary>Leer la transcripción</summary>
-          {transcripcion.tipo === 'cargando' && <EstadoVista tipo="cargando" compacto titulo="Cargando transcripción…" />}
-          {transcripcion.tipo === 'error' && (
-            <EstadoVista tipo="error" compacto titulo="No pudimos cargar la transcripción" descripcion="Revisa tu conexión y vuelve a abrir esta sección." />
-          )}
-          {transcripcion.tipo === 'lista' && <div className={estilos.texto}>{transcripcion.texto}</div>}
-        </details>
-      )}
+      {fuentes.transcripcion && <Transcripcion src={fuentes.transcripcion} />}
     </div>
   );
 }

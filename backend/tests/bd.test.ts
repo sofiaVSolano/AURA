@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { abrirBd, VERSION_ESQUEMA } from '../src/bd.ts';
 import { borrarModulo, escribirModulo, leerModulo } from '../src/almacen.ts';
+import { bdSqlite } from '../src/conexion.ts';
 
 const AURA = {
   version: 1,
@@ -40,7 +41,7 @@ const contar = (db: DatabaseSync, tabla: string, usuarioId: number) =>
   (db.prepare(`SELECT COUNT(*) AS n FROM ${tabla} WHERE usuario_id = ?`).get(usuarioId) as { n: number }).n;
 const idDe = (db: DatabaseSync, correo: string) => (db.prepare('SELECT id FROM usuarios WHERE correo = ?').get(correo) as { id: number }).id;
 
-test('migraciones: de un JSON por módulo (v2) a tablas STRICT con llaves incrementales, sin perder nada', () => {
+test('migraciones: de un JSON por módulo (v2) a tablas STRICT con llaves incrementales, sin perder nada', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'aura-bd-'));
   const ruta = join(dir, 'vieja.db');
   try {
@@ -71,12 +72,13 @@ test('migraciones: de un JSON por módulo (v2) a tablas STRICT con llaves increm
     assert.equal(typeof ana, 'number');
     assert.ok(ana < beto, 'ids incrementales por orden de creación');
 
-    const { experiencias, ...aura } = leerModulo(db, ana, 'mi-aura') as typeof AURA & { experiencias: unknown };
+    const bd = bdSqlite(db);
+    const { experiencias, ...aura } = (await leerModulo(bd, ana, 'mi-aura')) as typeof AURA & { experiencias: unknown };
     assert.deepEqual({ ...aura, experiencias: [] }, AURA);
     assert.equal((experiencias as Array<{ id: string }>)[0]?.id, 'exp-0001', 'el id público de la experiencia se conserva');
-    assert.deepEqual(leerModulo(db, ana, 'emocional'), EMOCIONAL);
-    assert.deepEqual(leerModulo(db, ana, 'academica'), ACADEMICA);
-    assert.equal(leerModulo(db, beto, 'emocional'), null, 'un JSON corrupto no entra a las tablas');
+    assert.deepEqual(await leerModulo(bd, ana, 'emocional'), EMOCIONAL);
+    assert.deepEqual(await leerModulo(bd, ana, 'academica'), ACADEMICA);
+    assert.equal(await leerModulo(bd, beto, 'emocional'), null, 'un JSON corrupto no entra a las tablas');
     db.close();
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -94,18 +96,19 @@ test('esquema: toda tabla tiene llave INTEGER PRIMARY KEY AUTOINCREMENT y es STR
   db.close();
 });
 
-test('módulo vacío ≠ nunca guardado; borrar un módulo y borrar la cuenta limpian todas sus filas', () => {
+test('módulo vacío ≠ nunca guardado; borrar un módulo y borrar la cuenta limpian todas sus filas', async () => {
   const db = abrirBd(':memory:');
+  const bd = bdSqlite(db);
   const u = usuario(db, 'ana@aura.test');
-  assert.equal(leerModulo(db, u, 'academica'), null);
-  escribirModulo(db, u, 'academica', { version: 1, temas: {}, avances: [], actividades: {} });
-  assert.deepEqual(leerModulo(db, u, 'academica'), { version: 1, temas: {}, avances: [], actividades: {} });
+  assert.equal(await leerModulo(bd, u, 'academica'), null);
+  await escribirModulo(bd, u, 'academica', { version: 1, temas: {}, avances: [], actividades: {} });
+  assert.deepEqual(await leerModulo(bd, u, 'academica'), { version: 1, temas: {}, avances: [], actividades: {} });
 
-  escribirModulo(db, u, 'emocional', EMOCIONAL);
-  escribirModulo(db, u, 'academica', ACADEMICA);
-  assert.deepEqual(leerModulo(db, u, 'academica'), ACADEMICA);
-  borrarModulo(db, u, 'emocional');
-  assert.equal(leerModulo(db, u, 'emocional'), null);
+  await escribirModulo(bd, u, 'emocional', EMOCIONAL);
+  await escribirModulo(bd, u, 'academica', ACADEMICA);
+  assert.deepEqual(await leerModulo(bd, u, 'academica'), ACADEMICA);
+  await borrarModulo(bd, u, 'emocional');
+  assert.equal(await leerModulo(bd, u, 'emocional'), null);
   assert.equal(contar(db, 'emocional_aprendizajes', u), 0);
 
   db.prepare('DELETE FROM usuarios WHERE id = ?').run(u);

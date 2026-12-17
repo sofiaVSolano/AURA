@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "id": "anexos",
+  "titulo": "Anexos",
+  "queEs": "Son el material de soporte que no cabe en el cuerpo del documento. La plantilla trae cinco, numerados con letras en anexos/anexos.tex: A. Documento completo SRS (historias de usuario y backlog); B. Modelos de datos extensos, diccionario de datos y mockups; C. Manual de usuario y guía de instalación y despliegue; D. Enlaces a repositorios y tableros de gestión; E. Tabla de extracción de la revisión sistemática de literatura (si aplica).",
+  "paraQueSirve": "Permiten verificar y reproducir el trabajo: el jurado puede revisar requisitos, datos, código e instalación sin que el cuerpo del documento se alargue.",
+  "queDebeIncluir": [
+    {
+      "elemento": "A. SRS completo",
+      "descripcion": "Todas las historias de usuario o requisitos con id, prioridad, estimación y criterios de aceptación, con la misma numeración del capítulo 3 y del tablero."
+    },
+    {
+      "elemento": "B. Datos y mockups",
+      "descripcion": "Modelo de datos completo, diccionario de datos (tabla, campo, tipo, restricciones, descripción) y mockups o prototipos."
+    },
+    {
+      "elemento": "C. Manual e instalación",
+      "descripcion": "Cómo se usa la herramienta y cómo se instala y despliega (requisitos, variables de entorno, comandos)."
+    },
+    {
+      "elemento": "D. Repositorios y tableros",
+      "descripcion": "Enlaces al código (GitHub, GitLab, Azure DevOps) y al tablero de gestión, explicando qué contiene cada repositorio y cuál es la entrega."
+    },
+    {
+      "elemento": "E. Tabla de extracción de la RSL",
+      "descripcion": "Los estudios incluidos en la revisión sistemática, uno por fila (autor, año, eje, técnica, conjunto de datos, métrica y limitación), para que el contenido de la revisión se pueda auditar."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Referéncialos desde el texto",
+      "descripcion": "Cada anexo se menciona en el capítulo correspondiente («ver Anexo A»)."
+    },
+    {
+      "paso": "Mantén la numeración",
+      "descripcion": "Los ids de requisitos, tablas y entidades deben ser los mismos que en el cuerpo."
+    },
+    {
+      "paso": "Quita los que no apliquen",
+      "descripcion": "Si no hiciste revisión sistemática, retira el Anexo E o confírmalo con tu asesor."
+    },
+    {
+      "paso": "Verifica los enlaces",
+      "descripcion": "Que los repositorios sean accesibles para el jurado."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de lo que contiene cada anexo de ECOS.",
+    "fragmentos": [
+      {
+        "elemento": "A. SRS completo",
+        "texto": "Anexo A. US-07 (RF-03): Como estudiante, quiero tomar una foto de un residuo para saber en qué caneca depositarlo. Prioridad: alta. Estimación: 5 puntos. Criterio: la aplicación muestra la clase y la caneca en menos de 1 s.",
+        "explicacion": "Historia con id, requisito asociado, prioridad, estimación y criterio."
+      },
+      {
+        "elemento": "B. Datos y mockups",
+        "texto": "Anexo B. Tabla B.2, consultas: id (UUID, PK), clase (TEXT, CHECK en seis valores), confianza (REAL, 0 a 1), fecha (TIMESTAMP), punto_ecologico_id (FK). Figuras B.4 a B.6: mockups de las tres pantallas.",
+        "explicacion": "Diccionario que coincide con el esquema real, y los prototipos.",
+        "parrafo": true
+      },
+      {
+        "elemento": "C. Manual e instalación",
+        "texto": "Anexo C. Requisitos: Docker 24+. Instalación: copiar .env.example a .env, definir DATABASE_URL y ejecutar docker compose up -d. Uso: abrir la aplicación, tomar la foto y seguir la indicación de caneca.",
+        "explicacion": "Pasos reproducibles para instalar y usar.",
+        "parrafo": true
+      },
+      {
+        "elemento": "D. Repositorios y tableros",
+        "texto": "Anexo D. clasificador-web contiene la aplicación entregada (frontend y API); modelo-residuos, los cuadernos de entrenamiento y evaluación de los tres modelos; el tablero de GitHub Projects muestra los ocho sprints.",
+        "explicacion": "Qué hay en cada repositorio y cuál es la entrega.",
+        "parrafo": true
+      },
+      {
+        "elemento": "E. Tabla de extracción de la RSL",
+        "texto": "Anexo E. La Tabla E.1 relaciona uno a uno los 28 estudios incluidos en la revisión sistemática.",
+        "explicacion": "El protocolo se describe en el capítulo 2; aquí va el contenido completo de la revisión, anunciado antes de la tabla.",
+        "parrafo": true,
+        "tabla": {
+          "numero": "E.1",
+          "titulo": "Extracción de los estudios incluidos en la revisión sistemática (fragmento)",
+          "columnas": [
+            "Ref.",
+            "Año",
+            "Eje",
+            "Técnica",
+            "Métrica",
+            "Limitación"
+          ],
+          "filas": [
+            [
+              "[12]",
+              "2021",
+              "Clasificación",
+              "CNN sobre TrashNet",
+              "F1 = 0,94",
+              "Fondo blanco"
+            ],
+            [
+              "[14]",
+              "2023",
+              "Modelos ligeros",
+              "MobileNetV2",
+              "F1 = 0,83",
+              "Sin usuarios"
+            ],
+            [
+              "[16]",
+              "2024",
+              "Apoyo a la separación",
+              "Caneca con sensores",
+              "85 % de acierto",
+              "Hardware por punto"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Usar los anexos para meter todo lo que sobró.",
+      "prueba": "Incluir solo lo que apoya o permite verificar el cuerpo.",
+      "porque": "Los anexos también se leen; el relleno resta."
+    },
+    {
+      "enLugarDe": "Historias de usuario sin relación con el tablero real.",
+      "prueba": "Usar los mismos ids en el tablero, el SRS y el capítulo 3.",
+      "porque": "La trazabilidad es lo que se evalúa en el Anexo A."
+    },
+    {
+      "enLugarDe": "Enlaces a repositorios privados o rotos.",
+      "prueba": "Dar acceso al jurado o publicar el repositorio.",
+      "porque": "Un enlace que no abre equivale a no tener anexo."
+    }
+  ],
+  "recomendaciones": [
+    "Genera el diccionario de datos a partir del esquema real para que no se desactualice.",
+    "Prueba la guía de instalación en un equipo limpio antes de entregar.",
+    "Incluye un README en cada repositorio que remita al documento."
+  ],
+  "dependeDe": [
+    "Si se pide entregar el código también en medio físico o en el repositorio institucional lo indica el programa."
+  ],
+  "orientativo": [
+    {
+      "dato": "Archivo",
+      "valor": "anexos/anexos.tex: el comando \\anexos numera con letras (Anexo A, B…)."
+    }
+  ],
+  "laboratorio": "anexos",
+  "relacionados": [
+    "implementacion",
+    "planificacion",
+    "revision-sistematica"
+  ]
+}

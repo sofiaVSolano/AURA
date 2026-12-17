@@ -1,30 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { Link, useParams } from 'react-router';
-import { EstadoVista, Etiqueta, Icono, useTituloDocumento, VideoPendiente } from '../../design-system/index.ts';
-import { ReproductorDiferido as ReproductorVideo } from '../../design-system/components/ReproductorVideo/ReproductorDiferido.tsx';
-import { fuentesDe } from '../../content/videos/catalogo.ts';
+import { EstadoVista, Etiqueta, Icono, useTituloDocumento } from '../../design-system/index.ts';
 import { NoEncontrado } from '../../app/Errores.tsx';
-import { useEmocional } from '../emocional/estado/EmocionalContexto.tsx';
 import { AvancesTema } from './componentes/AvancesTema.tsx';
+import { Ilustracion } from './componentes/Ilustracion.tsx';
+import { Practica } from './componentes/Practica.tsx';
 import { MarcaTema } from './componentes/MarcaTema.tsx';
-import { EjemploDesglosado } from './componentes/EjemploDesglosado.tsx';
+import { EjemploDesglosado, tonoDe } from './componentes/EjemploDesglosado.tsx';
 import { ErroresFrecuentes } from './componentes/ErroresFrecuentes.tsx';
-import { cargarGuia, laboratorioPorId, listaLaboratorios, rutaLaboratorio, rutaTema, temaPorId } from './datos/catalogoAcademico.ts';
+import { AVANCE_OBLIGATORIO, cargarGuia, laboratorioPorId, listaLaboratorios, practicaHecha, ruta, rutaLaboratorio, rutaTema, temaDesbloqueado, temaPendiente, temaPorId, temaTerminado } from './datos/catalogoAcademico.ts';
 import type { Guia } from './dominio/modelo.ts';
 import { useAcademica } from './estado/AcademicaContexto.tsx';
 import estilos from './componentes/Guia.module.css';
 
 const SECCIONES = [
   ['que-es', 'Qué es'],
-  ['para-que', 'Para qué sirve'],
   ['incluye', 'Qué debe incluir'],
   ['organiza', 'Cómo se organiza'],
-  ['ejemplo', 'Ejemplo explicado'],
+  ['ejemplo', 'Ejemplo completo'],
   ['errores', 'Errores frecuentes'],
-  ['recomendaciones', 'Recomendaciones'],
-  ['depende', 'Depende de tu institución'],
-  ['practica', 'Actividad práctica'],
+  ['tener-en-cuenta', 'Ten en cuenta'],
+  ['practica', 'Practica'],
 ] as const;
+
+/** Los temas en el orden de la ruta: para pasar al anterior y al siguiente. */
+const ORDEN = ruta.etapas.flatMap((etapa) => etapa.temas.map((tema) => ({ etapa, tema })));
 
 const IDS_SECCIONES: readonly string[] = SECCIONES.map(([id]) => id);
 const SIN_SECCIONES: readonly string[] = [];
@@ -70,18 +70,59 @@ export function TemaPage() {
   const { etapa: etapaId, tema: temaId } = useParams();
   const r = temaPorId(temaId);
   const { carga, marcarTema } = useAcademica();
-  const { registrarAvance } = useEmocional();
   useTituloDocumento(r ? `${r.tema.titulo} · AURA académica` : 'Página no encontrada');
   const cargaGuia = useGuia(r?.tema.id, r?.tieneGuia ?? false);
   const g = cargaGuia.estado === 'lista' ? cargaGuia.guia : undefined;
   const activa = useSeccionActiva(g ? IDS_SECCIONES : SIN_SECCIONES);
   if (!r || r.etapa.id !== etapaId) return <NoEncontrado />;
 
-  const { etapa, tema, video } = r;
+  const { etapa, tema } = r;
   const marca = carga.estado === 'listo' ? (carga.datos.temas[tema.id] ?? null) : null;
   // El laboratorio del tema: el que indica la guía o, si no hay guía, el del tema
   const lab = laboratorioPorId(g?.laboratorio ?? undefined) ?? listaLaboratorios().find((l) => l.tema === tema.id);
-  const fuentes = video && r.videoDisponible ? fuentesDe(video) : null;
+  const partes = g ? g.queDebeIncluir.map((x) => x.elemento) : [];
+  const pos = ORDEN.findIndex((x) => x.tema.id === tema.id);
+  const anterior = ORDEN[pos - 1];
+  const siguiente = ORDEN[pos + 1];
+  const estado = carga.estado === 'listo' ? carga.datos : null;
+  const abierto = temaDesbloqueado(estado, tema.id);
+  const puedeTerminar = !AVANCE_OBLIGATORIO || practicaHecha(estado, tema.id);
+  const terminado = temaTerminado(estado, tema.id);
+  const pendiente = temaPendiente(estado);
+
+  // Avance obligatorio: si la sección anterior no está terminada, esta sigue cerrada
+  if (carga.estado === 'listo' && !abierto) {
+    return (
+      <div className={estilos.pagina}>
+        <header className={estilos.cabecera}>
+          <Etiqueta tono="academico">{etapa.titulo}</Etiqueta>
+          <h1 className={estilos.titulo}>{tema.titulo}</h1>
+          <p className={estilos.lead}>{tema.resumen}</p>
+        </header>
+        <div className={estilos.bloqueada}>
+          <span className={estilos.candado} aria-hidden="true">
+            🔒
+          </span>
+          <h2>Esta sección todavía está cerrada</h2>
+          <p>
+            La ruta se recorre en orden: cada sección se abre cuando haces la práctica de la anterior y la marcas como terminada.
+            {pendiente && <> Ahora te toca «{pendiente.tema.titulo}».</>}
+          </p>
+          {pendiente && (
+            <Link to={rutaTema(pendiente)} viewTransition className={estilos.siguienteGuia}>
+              <span>
+                <span className={estilos.navRotulo}>Continúa con · {pendiente.etapa.titulo}</span>
+                <strong>{pendiente.tema.titulo}</strong>
+              </span>
+              <span className={estilos.navFlecha} aria-hidden="true">
+                <Icono nombre="flecha" tamano={24} />
+              </span>
+            </Link>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={estilos.pagina}>
@@ -98,7 +139,7 @@ export function TemaPage() {
         <h1 className={estilos.titulo}>{tema.titulo}</h1>
         {/* Estable: no cambia cuando llega la guía (evita desplazar el contenido). */}
         <p className={estilos.lead}>{tema.resumen}</p>
-        <MarcaTema variante="cabecera" marca={marca} onMarcar={(v) => marcarTema(tema.id, v)} deshabilitado={carga.estado !== 'listo'} />
+        <MarcaTema variante="cabecera" marca={marca} onMarcar={(v) => marcarTema(tema.id, v)} deshabilitado={carga.estado !== 'listo'} puedeTerminar={puedeTerminar} />
       </header>
 
       {cargaGuia.estado === 'cargando' ? (
@@ -144,20 +185,24 @@ export function TemaPage() {
             <section id="que-es" className={estilos.seccion}>
               <h2>Qué es</h2>
               <p className={estilos.parrafo}>{g.queEs}</p>
-            </section>
-
-            <section id="para-que" className={estilos.seccion}>
-              <h2>Para qué sirve</h2>
-              <p className={estilos.parrafo}>{g.paraQueSirve}</p>
+              <p className={estilos.paraQue}>
+                <strong>Para qué sirve.</strong> {g.paraQueSirve}
+              </p>
+              <Ilustracion tema={tema.id} />
             </section>
 
             <section id="incluye" className={estilos.seccion}>
               <h2>Qué debe incluir</h2>
-              <p className={estilos.nota}>Abre cada pieza para ver qué aporta.</p>
+              <p className={estilos.nota}>Abre cada pieza para ver qué aporta. Su color es el mismo que tiene en el ejemplo completo.</p>
               <div className={estilos.piezas}>
-                {g.queDebeIncluir.map((x) => (
-                  <details key={x.elemento} className={estilos.pieza}>
-                    <summary>{x.elemento}</summary>
+                {g.queDebeIncluir.map((x, k) => (
+                  <details key={x.elemento} className={estilos.pieza} style={{ '--h': tonoDe(partes, x.elemento) } as CSSProperties}>
+                    <summary>
+                      <span className={estilos.insignia} aria-hidden="true">
+                        {k + 1}
+                      </span>
+                      {x.elemento}
+                    </summary>
                     <p>{x.descripcion}</p>
                   </details>
                 ))}
@@ -177,8 +222,8 @@ export function TemaPage() {
             </section>
 
             <section id="ejemplo" className={estilos.seccion}>
-              <h2>Ejemplo explicado</h2>
-              <EjemploDesglosado ejemplo={g.ejemplo} />
+              <h2>Ejemplo completo</h2>
+              <EjemploDesglosado ejemplo={g.ejemplo} incluye={g.queDebeIncluir} titulo={tema.titulo} />
             </section>
 
             <section id="errores" className={estilos.seccion}>
@@ -186,8 +231,8 @@ export function TemaPage() {
               <ErroresFrecuentes errores={g.erroresFrecuentes} />
             </section>
 
-            <section id="recomendaciones" className={estilos.seccion}>
-              <h2>Recomendaciones</h2>
+            <section id="tener-en-cuenta" className={estilos.seccion}>
+              <h2>Ten en cuenta</h2>
               <ul className={estilos.recomendaciones}>
                 {g.recomendaciones.map((x) => (
                   <li key={x}>
@@ -196,86 +241,94 @@ export function TemaPage() {
                   </li>
                 ))}
               </ul>
-            </section>
-
-            <section id="depende" className={`${estilos.seccion} ${estilos.depende}`}>
-              <h2>Depende de tu institución</h2>
-              <p className={estilos.nota}>
-                Estas normas no son universales: cambian según la institución, la disciplina o el estilo de citación.
-                Consulta siempre la guía oficial de tu programa.
-              </p>
-              <ul>
-                {g.dependeDe.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              {g.orientativo.length > 0 && (
-                <dl className={estilos.orientativo}>
-                  {g.orientativo.map((o) => (
-                    <div key={o.dato}>
-                      <dt>{o.dato} (orientativo)</dt>
-                      <dd>{o.valor}</dd>
-                    </div>
+              <div className={estilos.depende}>
+                <p className={estilos.dependeTitulo}>
+                  <Icono nombre="info" tamano={16} /> Confírmalo con tu asesor
+                </p>
+                <ul>
+                  {g.dependeDe.map((x) => (
+                    <li key={x}>{x}</li>
                   ))}
-                </dl>
-              )}
+                  {g.orientativo.map((o) => (
+                    <li key={o.dato}>
+                      <strong>{o.dato}:</strong> {o.valor}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
 
             <section id="practica" className={estilos.seccion}>
-              <h2>Actividad práctica</h2>
+              <h2>Practica</h2>
               {lab ? (
-                <Link to={rutaLaboratorio(lab.id)} viewTransition className={estilos.tarjetaLab}>
-                  <span className={estilos.rotulo}>Laboratorio</span>
-                  <strong>{lab.titulo}</strong>
-                  <span>{lab.descripcion}</span>
-                  <span className={estilos.labIr}>
-                    {lab.actividades.length} actividades <Icono nombre="flecha" tamano={18} />
-                  </span>
-                </Link>
+                <>
+                  <p className={estilos.nota}>Terminaste la guía: ahora escribe tu versión. {lab.descripcion}</p>
+                  <Practica lab={lab} incrustada />
+                </>
               ) : (
-                <p className={estilos.nota}>El laboratorio de este tema está en preparación.</p>
+                <p className={estilos.nota}>La práctica de este tema está en preparación.</p>
               )}
             </section>
           </div>
         </div>
       )}
 
-      {/* Lo que va después de la guía espera a que llegue: así no se desplaza (CLS). */}
-      {cargaGuia.estado !== 'cargando' && video && (
-        <section className={estilos.seccionVideo} aria-labelledby="video-tema">
-          <h2 id="video-tema">En un minuto</h2>
-          <p className={estilos.nota}>{video.descripcion}</p>
-          {fuentes ? (
-            <ReproductorVideo key={video.id} titulo={video.titulo} fuentes={fuentes} duracion={video.duracionSegundos ?? undefined} onProgreso={(f) => registrarAvance(video.id, f)} />
-          ) : (
-            <VideoPendiente />
-          )}
-        </section>
+      {cargaGuia.estado !== 'cargando' && (
+        <MarcaTema variante="cierre" marca={marca} onMarcar={(v) => marcarTema(tema.id, v)} deshabilitado={carga.estado !== 'listo'} puedeTerminar={puedeTerminar} />
       )}
 
       {cargaGuia.estado !== 'cargando' && (
-        <MarcaTema variante="cierre" marca={marca} onMarcar={(v) => marcarTema(tema.id, v)} deshabilitado={carga.estado !== 'listo'} />
+        <details className={estilos.notas}>
+          <summary>Tus notas sobre este tema</summary>
+          <AvancesTema temaId={tema.id} titulo={tema.titulo} />
+        </details>
       )}
 
-      {cargaGuia.estado !== 'cargando' && <AvancesTema temaId={tema.id} titulo={tema.titulo} />}
-
-      {g && g.relacionados.length > 0 && (
-        <section aria-labelledby="relacionados" className={estilos.relacionados}>
-          <h2 id="relacionados">Contenidos relacionados</h2>
-          <ul>
-            {g.relacionados.map((id) => {
-              const t = temaPorId(id);
-              return t ? (
-                <li key={id}>
-                  <Link to={rutaTema(t)} viewTransition>
-                    {t.tema.titulo}
-                    <span>{t.etapa.titulo}</span>
-                  </Link>
-                </li>
-              ) : null;
-            })}
-          </ul>
-        </section>
+      {cargaGuia.estado !== 'cargando' && (
+        <nav className={estilos.navegacion} aria-label="Guías">
+          {anterior ? (
+            <Link to={rutaTema(anterior)} viewTransition className={estilos.anterior}>
+              <Icono nombre="flecha" tamano={18} className={estilos.flechaAtras} />
+              <span>
+                <span className={estilos.navRotulo}>Anterior</span>
+                {anterior.tema.titulo}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {siguiente && AVANCE_OBLIGATORIO && !terminado ? (
+            <div className={estilos.siguienteCerrada}>
+              <span>
+                <span className={estilos.navRotulo}>Siguiente · {siguiente.tema.titulo}</span>
+                <strong>{puedeTerminar ? 'Marca esta sección como terminada para continuar' : 'Haz la práctica y marca la sección como terminada'}</strong>
+              </span>
+              <span className={estilos.navFlecha} aria-hidden="true">
+                🔒
+              </span>
+            </div>
+          ) : siguiente ? (
+            <Link to={rutaTema(siguiente)} viewTransition className={estilos.siguienteGuia}>
+              <span>
+                <span className={estilos.navRotulo}>Siguiente guía · {siguiente.etapa.titulo}</span>
+                <strong>{siguiente.tema.titulo}</strong>
+              </span>
+              <span className={estilos.navFlecha} aria-hidden="true">
+                <Icono nombre="flecha" tamano={24} />
+              </span>
+            </Link>
+          ) : (
+            <Link to="/academica/tesis" viewTransition className={estilos.siguienteGuia}>
+              <span>
+                <span className={estilos.navRotulo}>Llegaste a la meta</span>
+                <strong>Revisar mi tesis completa</strong>
+              </span>
+              <span className={estilos.navFlecha} aria-hidden="true">
+                <Icono nombre="flecha" tamano={24} />
+              </span>
+            </Link>
+          )}
+        </nav>
       )}
     </div>
   );

@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "id": "alcance",
+  "titulo": "Restricciones, recursos y viabilidad",
+  "queEs": "Son las últimas subsecciones del capítulo 1. Restricciones presenta, con una frase de entrada y una lista con el nombre en negrita, los límites técnicos, físicos, de recursos y legales. Recursos y Viabilidad Técnica abre con un párrafo que anuncia lo que contiene; en Identificación de Recursos la tabla de herramientas se anuncia antes de mostrarse, y el Análisis de Viabilidad abre con su propio párrafo y desarrolla la viabilidad técnica, económica, operativa y legal, cada una con su subtítulo en negrita.",
+  "paraQueSirve": "Deja claro desde el principio qué limita el proyecto y demuestra, con evidencia, que lo propuesto es realizable. Protege tu trabajo: el jurado evalúa contra lo que delimitaste.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Restricciones",
+      "descripcion": "Una frase de entrada y una lista con el nombre de cada restricción en negrita y su explicación."
+    },
+    {
+      "elemento": "Párrafo de apertura",
+      "descripcion": "Al abrir Recursos y Viabilidad: qué se presenta (recursos y viabilidad) y, en una frase, qué se encontró."
+    },
+    {
+      "elemento": "Tabla de recursos",
+      "descripcion": "Los recursos por componente (herramientas, tecnologías y su propósito), anunciados en el texto antes de la tabla."
+    },
+    {
+      "elemento": "Apertura del análisis de viabilidad",
+      "descripcion": "Las cuatro perspectivas que se analizan, en qué se sustentan y qué se encontró."
+    },
+    {
+      "elemento": "Viabilidad técnica",
+      "descripcion": "Por qué es realizable con esas tecnologías, idealmente con evidencia (resultados preliminares)."
+    },
+    {
+      "elemento": "Viabilidad económica",
+      "descripcion": "Costos (licencias, nube, APIs, hardware) y cómo se cubren, apoyados en la tabla de recursos."
+    },
+    {
+      "elemento": "Viabilidad operativa",
+      "descripcion": "Si los usuarios pueden adoptar la herramienta y qué exige su operación y mantenimiento."
+    },
+    {
+      "elemento": "Viabilidad legal",
+      "descripcion": "Cumplimiento de las normas aplicables: datos personales (Ley 1581 de 2012), licencias de software y de datos, términos de servicios externos."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Restricciones",
+      "descripcion": "Frase de entrada y lista de restricciones con nombre en negrita."
+    },
+    {
+      "paso": "Apertura de Recursos y Viabilidad",
+      "descripcion": "Qué contiene la sección y qué se encontró."
+    },
+    {
+      "paso": "Identificación de Recursos",
+      "descripcion": "Anuncia la tabla («La Tabla I describe…») y muéstrala."
+    },
+    {
+      "paso": "Análisis de Viabilidad",
+      "descripcion": "Su propio párrafo de apertura y luego técnica, económica, operativa y legal, cada una con subtítulo en negrita."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de Restricciones y de Recursos y Viabilidad Técnica de ECOS, con la estructura de un trabajo real del programa.",
+    "seccion": "1.6 Restricciones · 1.7 Recursos y Viabilidad Técnica",
+    "fragmentos": [
+      {
+        "elemento": "Restricciones",
+        "texto": "El desarrollo y ejecución del proyecto está sujeto a las siguientes limitaciones técnicas, físicas y de recursos:",
+        "explicacion": "Frase de entrada y lista con el nombre de cada restricción en negrita, como en los trabajos del programa.",
+        "puntos": [
+          "Dependencia de la calidad de la imagen: la clasificación estará condicionada a la luz, el ángulo y el enfoque de la foto tomada por cada persona.",
+          "Capacidad de cómputo: el modelo se entrenará con GPU gratuita en la nube y se servirá en un servidor sin GPU, lo que limita su tamaño.",
+          "Privacidad de los datos: la aplicación no almacenará datos personales y las fotografías se eliminarán automáticamente a los 30 días."
+        ]
+      },
+      {
+        "elemento": "Párrafo de apertura",
+        "texto": "Esta sección presenta, en primer lugar, el inventario de recursos requeridos para el desarrollo de ECOS y, en segundo lugar, el análisis de su viabilidad técnica, económica, operativa y legal. Se encontró que el proyecto es viable dentro del alcance de un trabajo de grado, principalmente porque emplea herramientas de código abierto y servicios gratuitos de cómputo en la nube.",
+        "explicacion": "Anuncia lo que contiene la sección y adelanta lo que se encontró.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Tabla de recursos",
+        "subtitulo": "Identificación de Recursos",
+        "texto": "La Tabla I describe el conjunto de herramientas y tecnologías empleadas en el desarrollo del sistema, organizadas por componente funcional.",
+        "explicacion": "La tabla se anuncia en el texto antes de mostrarse.",
+        "parrafo": true,
+        "tabla": {
+          "numero": "I",
+          "titulo": "Herramientas y tecnologías del proyecto por componente",
+          "columnas": [
+            "Componente",
+            "Herramientas / tecnología y propósito"
+          ],
+          "filas": [
+            [
+              "Clasificación de residuos",
+              "PyTorch: entrenamiento y evaluación de los modelos. ONNX Runtime: inferencia en CPU."
+            ],
+            [
+              "Entrenamiento",
+              "Google Colab (GPU T4): cómputo acelerado para entrenar los modelos."
+            ],
+            [
+              "Backend",
+              "FastAPI: API REST de clasificación y registro. PostgreSQL: persistencia de las consultas."
+            ],
+            [
+              "Frontend",
+              "React y Vite: interfaz web que se usa desde el navegador del celular."
+            ],
+            [
+              "Despliegue",
+              "Docker Compose y nginx: contenedores y proxy inverso con TLS."
+            ]
+          ]
+        }
+      },
+      {
+        "elemento": "Apertura del análisis de viabilidad",
+        "subtitulo": "Análisis de Viabilidad",
+        "texto": "A continuación se analiza la viabilidad del proyecto desde cuatro perspectivas complementarias: técnica, económica, operativa y legal. Cada una se sustenta en los recursos de la Tabla I y, cuando es posible, en evidencia obtenida durante el desarrollo. Se encontró que el proyecto es viable en las cuatro dimensiones, aunque la viabilidad legal exige mantener las restricciones de privacidad declaradas.",
+        "explicacion": "El análisis de viabilidad abre con su propio párrafo: perspectivas, sustento y lo encontrado.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Viabilidad técnica",
+        "subtitulo": "Viabilidad Técnica",
+        "texto": "La viabilidad técnica se sustenta en la evidencia obtenida durante la evaluación de los modelos (Capítulo 3): el modelo seleccionado alcanza un F1 macro de 0,89 y responde en menos de un segundo en CPU, lo que confirma que el componente central de la herramienta es alcanzable con las tecnologías de la Tabla I.",
+        "explicacion": "Viabilidad con evidencia concreta y referencia a la tabla.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Viabilidad económica",
+        "subtitulo": "Viabilidad Económica",
+        "texto": "Como se observa en la Tabla I, todas las herramientas son de código abierto. El único costo directo es el servidor y el dominio, estimado en $480.000 COP por seis meses, asumible para un prototipo académico.",
+        "explicacion": "Costos con cifras y su origen.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Viabilidad operativa",
+        "subtitulo": "Viabilidad Operativa",
+        "texto": "La aplicación no requiere instalación y se usa en segundos desde el navegador; su operación se limita a revisar los reportes y a reentrenar el modelo cada semestre, tarea que se documenta en el Anexo C.",
+        "explicacion": "Adopción por los usuarios y lo que exige operar el sistema.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Viabilidad legal",
+        "subtitulo": "Viabilidad Legal",
+        "texto": "Desde el punto de vista legal, ECOS no recoge datos personales en el sentido de la Ley 1581 de 2012 y elimina las fotografías a los 30 días; las imágenes del conjunto público TrashNet se usan bajo licencia MIT.",
+        "explicacion": "Datos personales y licencias, cada uno con su norma.",
+        "parrafo": true
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Restricciones genéricas («tiempo limitado»).",
+      "prueba": "Restricciones concretas con su consecuencia («la clasificación depende de la luz de la foto»).",
+      "porque": "Las restricciones concretas explican decisiones que tomarás después."
+    },
+    {
+      "enLugarDe": "Poner la tabla de recursos sin mencionarla.",
+      "prueba": "«La Tabla I describe…» y después la tabla.",
+      "porque": "Toda tabla se anuncia antes de mostrarse."
+    },
+    {
+      "enLugarDe": "Afirmar que el proyecto es viable sin argumentos.",
+      "prueba": "Analizar cada tipo de viabilidad con datos o evidencia.",
+      "porque": "La viabilidad es un análisis, no una declaración."
+    }
+  ],
+  "recomendaciones": [
+    "Revisa la tabla de recursos al final: suele quedar desactualizada frente al stack real.",
+    "Si procesas imágenes de personas, explica en la viabilidad legal cómo cumples la Ley 1581 de 2012.",
+    "Las restricciones de hoy serán limitaciones y trabajo futuro en el capítulo 4."
+  ],
+  "dependeDe": [
+    "El nivel de detalle del análisis económico lo acuerdas con tu asesor."
+  ],
+  "orientativo": [
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "Capítulo 1: Restricciones, y Recursos y Viabilidad Técnica (Identificación de Recursos y Análisis de Viabilidad)."
+    }
+  ],
+  "laboratorio": "alcance",
+  "relacionados": [
+    "objetivos",
+    "propuesta",
+    "conclusiones"
+  ]
+}

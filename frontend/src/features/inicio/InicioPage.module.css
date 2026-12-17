@@ -321,7 +321,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: var(--espacio-4) var(--espacio-8);
-  align-items: end;
+  align-items: center;
   padding-block-start: var(--espacio-6);
   border-block-start: 1px solid color-mix(in srgb, var(--tinta-900) 18%, transparent);
   opacity: var(--r);
@@ -345,6 +345,100 @@
 .academicaCuerpo p {
   font-size: var(--texto-lg);
   max-width: 40ch;
+}
+
+/* Índice del cuaderno: pestañas escalonadas que entran una tras otra con la tinta */
+.indice {
+  display: grid;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 0 var(--espacio-4);
+  padding: 0;
+  list-style: none;
+}
+
+.indice li {
+  --tono: var(--papel-100);
+  --entra: clamp(0, calc(var(--r) * 1.8 - var(--k) * 0.12), 1);
+  display: grid;
+  grid-template-columns: 2.4ch 1fr auto;
+  align-items: baseline;
+  gap: var(--espacio-3);
+  margin-block-start: -0.4rem;
+  margin-inline-start: calc(var(--k) * 3.5%);
+  padding: 0.7rem 1.1rem 0.85rem;
+  border-radius: var(--radio-lg) var(--radio-lg) var(--radio-sm) var(--radio-sm);
+  background: var(--tono);
+  color: var(--tinta-900);
+  box-shadow:
+    0 -1px 0 color-mix(in srgb, var(--tinta-900) 8%, transparent),
+    0 14px 28px -20px color-mix(in srgb, var(--morado-900) 60%, transparent);
+  opacity: var(--entra);
+  transform: translate3d(calc((1 - var(--entra)) * 48px), 0, 0) rotate(calc((1 - var(--entra)) * -3deg));
+  transition:
+    translate var(--dur-rapida) var(--ease-salida),
+    background-color var(--dur-rapida) var(--ease-salida);
+}
+
+.indice li:first-child {
+  margin-block-start: 0;
+}
+
+.indice li[data-tono='1'] {
+  --tono: var(--ocre-200);
+}
+
+.indice li[data-tono='2'] {
+  --tono: var(--morado-100);
+}
+
+.indice li[data-tono='final'] {
+  --tono: var(--morado-600);
+  color: var(--blanco);
+}
+
+.indiceNumero {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-md);
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.indiceTitulo {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-lg);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.indiceTemas {
+  font-size: var(--texto-sm);
+  opacity: 0.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .indice li:hover {
+    translate: -8px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indice li {
+    transform: none;
+  }
+}
+
+/* Pantallas bajas o angostas: la portada mide una pantalla, así que el índice se compacta */
+@media (max-height: 50rem), (max-width: 47.99rem) {
+  .indice li {
+    padding-block: 0.5rem 0.65rem;
+    margin-block-start: -0.3rem;
+    grid-template-columns: 2.4ch 1fr;
+  }
+
+  .indiceTemas {
+    display: none;
+  }
 }
 
 .enlaceFuerte {
@@ -520,12 +614,6 @@
   letter-spacing: -0.04em;
 }
 
-.paginaTexto {
-  max-width: 44ch;
-  font-size: var(--texto-lg);
-  color: var(--color-texto-suave);
-}
-
 /* Un solo enlace por etapa: el primer tema (la lista completa vive en AURA académica) */
 .paginaEnlace {
   display: inline-flex;
@@ -551,13 +639,21 @@
 }
 
 /* ——— 3 · Emocional ——————————————————————————————————————————— */
+/* Registrado para que el giro del anillo se anime con una transición */
+@property --giro {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
 .emocional {
   --p: 0;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto minmax(11rem, 1fr) auto auto;
   justify-items: center;
+  gap: var(--espacio-4);
   height: 100%;
-  padding: calc(var(--espacio-8) + 20px) var(--margen-pagina) var(--espacio-6);
+  padding: calc(var(--espacio-8) + 20px) var(--margen-pagina) var(--espacio-5);
   text-align: center;
   overflow: hidden;
 }
@@ -576,16 +672,21 @@
   place-items: center;
   width: 100%;
   perspective: 1500px;
+  /* El gesto vertical sigue siendo scroll; el horizontal gira el anillo */
+  touch-action: pan-y;
+  user-select: none;
 }
 
 .anillo {
-  --giro: 0deg;
   --radio: min(36vw, 30rem);
   position: relative;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
+  /* La inclinación baja la esfera del frente; se compensa para que quede centrada */
+  translate: 0 calc(var(--radio) * -0.17);
   transform: rotateX(-10deg);
+  transition: --giro 800ms var(--ease-salida);
 }
 
 .emocion {
@@ -618,6 +719,12 @@
   font-size: var(--texto-xl);
   font-weight: 500;
   white-space: nowrap;
+  transition: opacity var(--dur-media) var(--ease-salida);
+}
+
+/* El nombre de la del frente se lee abajo, en el mando: así nunca pisa la descripción */
+.emocion[data-frente] .emocionNombre {
+  opacity: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -626,11 +733,107 @@
   }
 }
 
-.emocionDescripcion {
-  max-width: 46ch;
-  min-height: 3lh;
-  font-size: var(--texto-lg);
+.emocion:focus-visible {
+  outline: none;
+}
+
+.emocion:focus-visible .emocionOrbe {
+  outline: 2px solid var(--color-texto);
+  outline-offset: 8px;
+  border-radius: 50%;
+}
+
+/* Mando: flecha · nombre y descripción de la del frente · flecha */
+.mando {
+  display: grid;
+  grid-template-columns: auto minmax(0, 46ch) auto;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  justify-content: center;
+}
+
+.flechaMando {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--color-texto) 28%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-texto) 6%, transparent);
+  color: var(--color-texto);
+  cursor: pointer;
+  transition:
+    background var(--dur-media) var(--ease-salida),
+    transform var(--dur-media) var(--ease-salida);
+}
+
+.flechaMando[data-sentido='atras'] svg {
+  transform: scaleX(-1);
+}
+
+.flechaMando:active {
+  transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flechaMando:hover {
+    background: color-mix(in srgb, var(--color-texto) 16%, transparent);
+  }
+}
+
+.frenteTexto {
+  display: grid;
+  gap: var(--espacio-2);
+  min-height: calc(var(--texto-xl) * 1.2 + 3lh);
   animation: subir 600ms var(--ease-entrada) both;
+}
+
+.frenteNombre {
+  font-family: var(--fuente-display);
+  font-size: var(--texto-xl);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.emocionDescripcion {
+  font-size: var(--texto-lg);
+}
+
+.pie {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-2);
+}
+
+.puntos {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puntos li {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-texto) 30%, transparent);
+  transition:
+    width var(--dur-media) var(--ease-salida),
+    background var(--dur-media) var(--ease-salida);
+}
+
+.puntos li[data-actual] {
+  width: 22px;
+  background: hsl(var(--matiz) 78% 68%);
+}
+
+.pistaGiro {
+  font-size: var(--texto-sm);
+  color: var(--color-texto-suave);
 }
 
 .privacidad {
@@ -872,9 +1075,9 @@
     width: 140px;
   }
 
-  /* En el teléfono solo se nombra la emoción del frente */
-  .emocion:not([data-frente]) .emocionNombre {
-    opacity: 0;
+  /* En el teléfono los nombres solo se leen en el mando, bajo el anillo */
+  .emocionNombre {
+    display: none;
   }
 
   .emocionOrbe {
@@ -882,8 +1085,27 @@
     height: 96px !important;
   }
 
-  .emocionNombre {
+  .emocional {
+    grid-template-rows: auto minmax(9rem, 1fr) auto auto;
+    gap: var(--espacio-3);
+    padding-block-start: var(--espacio-7);
+  }
+
+  .mando {
+    gap: var(--espacio-2);
+  }
+
+  .flechaMando {
+    width: 44px;
+    height: 44px;
+  }
+
+  .frenteNombre {
     font-size: var(--texto-lg);
+  }
+
+  .emocionDescripcion {
+    font-size: var(--texto-md);
   }
 
   .cierreEscena {
@@ -913,8 +1135,12 @@
   .acciones,
   .bajar,
   .detalleTexto,
-  .emocionDescripcion {
+  .frenteTexto {
     animation: none;
+  }
+
+  .anillo {
+    transition: none;
   }
 
   .bajar span::after {

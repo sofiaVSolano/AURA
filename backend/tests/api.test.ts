@@ -6,20 +6,29 @@ import { leerConfig } from '../src/config.ts';
 import { cargarContenido } from '../src/contenido.ts';
 
 const ORIGEN = 'http://localhost:4046';
+/**
+ * Con AURA_PRUEBA_PG=<url de PostgreSQL> las mismas pruebas corren contra PostgreSQL, en un
+ * esquema temporal que se borra al final (nunca en public). Sin ella, SQLite en memoria.
+ */
+const PG = process.env.AURA_PRUEBA_PG?.trim();
+const ESQUEMA_PRUEBA = `aura_prueba_${process.pid}`;
+const baseDeDatos = (): Record<string, string> => (PG ? { DATABASE_URL: PG, ESQUEMA_BD: ESQUEMA_PRUEBA } : { RUTA_BD: ':memory:' });
 let servidor: Server;
 let base = '';
 let app: ReturnType<typeof crearApp>;
 
 before(async () => {
-  app = crearApp(leerConfig({ RUTA_BD: ':memory:', ORIGENES_PERMITIDOS: ORIGEN, COOKIE_SEGURA: 'false', LIMITE_REGISTRO: '1000' } as NodeJS.ProcessEnv));
+  app = crearApp(leerConfig({ ...baseDeDatos(), ORIGENES_PERMITIDOS: ORIGEN, COOKIE_SEGURA: 'false', LIMITE_REGISTRO: '1000' } as NodeJS.ProcessEnv));
+  await app.listo;
   servidor = createServer((req, res) => void app.manejar(req, res));
   await new Promise<void>((ok) => servidor.listen(0, '127.0.0.1', ok));
   const dir = servidor.address();
   base = `http://127.0.0.1:${typeof dir === 'object' && dir ? dir.port : 0}`;
 });
-after(() => {
+after(async () => {
   servidor.close();
-  app.cerrar();
+  if (PG) await app.db.ejecutar(`DROP SCHEMA ${ESQUEMA_PRUEBA} CASCADE`);
+  await app.cerrar();
 });
 
 interface Opciones {
@@ -159,8 +168,8 @@ test('exportar, cerrar sesión y borrar cuenta (con todos sus datos)', async () 
   assert.equal((await pedir('DELETE', '/api/cuenta', { contrasena: 'una-clave-larga-123' }, { cookie, csrf })).estado, 204);
   assert.equal((await pedir('GET', '/api/auth/yo', undefined, { cookie })).cuerpo.usuario, null);
   assert.equal((await pedir('POST', '/api/auth/ingreso', { correo: 'borrar@aura.test', contrasena: 'una-clave-larga-123' })).estado, 401);
-  const restos = app.db.prepare("SELECT (SELECT COUNT(*) FROM experiencias e JOIN usuarios u ON u.id = e.usuario_id WHERE u.correo = 'borrar@aura.test') n").get() as { n: number };
-  assert.equal(restos.n, 0);
+  const restos = await app.db.uno<{ n: number }>("SELECT CAST(COUNT(*) AS INTEGER) AS n FROM experiencias e JOIN usuarios u ON u.id = e.usuario_id WHERE u.correo = 'borrar@aura.test'");
+  assert.equal(restos?.n, 0);
 
   const otra = await cuenta('salida@aura.test');
   assert.equal((await pedir('POST', '/api/auth/salida', undefined, otra)).estado, 204);
@@ -168,6 +177,7 @@ test('exportar, cerrar sesión y borrar cuenta (con todos sus datos)', async () 
 });
 
 test('límite de registros por IP (frena la creación masiva de cuentas)', async () => {
+  // Siempre SQLite: este caso prueba el limitador, no la base
   const limitada = crearApp(leerConfig({ RUTA_BD: ':memory:', ORIGENES_PERMITIDOS: ORIGEN, COOKIE_SEGURA: 'false', LIMITE_REGISTRO: '2' } as NodeJS.ProcessEnv));
   const s = createServer((req, res) => void limitada.manejar(req, res));
   await new Promise<void>((ok) => s.listen(0, '127.0.0.1', ok));
@@ -179,7 +189,7 @@ test('límite de registros por IP (frena la creación masiva de cuentas)', async
     estados.push(r.status);
   }
   s.close();
-  limitada.cerrar();
+  await limitada.cerrar();
   assert.deepEqual(estados, [201, 201, 429]);
 });
 

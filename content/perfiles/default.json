@@ -1,14 +1,14 @@
 {
   "version": 1,
   "id": "default",
-  "nombre": "AURA · perfil general",
-  "institucion": null,
+  "nombre": "AURA · Ingeniería de Sistemas (USB Cali)",
+  "institucion": "Universidad de San Buenaventura Cali",
   "recursos": {
     "introduccion": null,
     "contactos": []
   },
   "proyecto": {
-    "nombreTrabajo": null,
+    "nombreTrabajo": "trabajo de grado",
     "ruta": "general"
   }
 }

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "id": "manejo-del-tiempo",
+  "titulo": "Manejo del tiempo",
+  "queEs": "Es repartir el tiempo de tu sustentación entre los pasos de la estructura para que alcance para lo importante: el problema, cómo construiste la solución, la demostración y los resultados, dejando margen para imprevistos. Se planea sobre la agenda de la presentación.",
+  "paraQueSirve": "Pasarse del tiempo obliga a cortar justo lo más valioso (resultados y conclusiones). Terminar a tiempo muestra dominio del trabajo.",
+  "queDebeIncluir": [
+    { "elemento": "Tiempo total asignado", "descripcion": "Cuánto tienes para presentar y cuánto dura la ronda de preguntas." },
+    { "elemento": "Reparto por pasos", "descripcion": "Minutos para cada paso de la agenda." },
+    { "elemento": "Tiempo de la demo", "descripcion": "Una duración fija y ensayada, con plan B." },
+    { "elemento": "Margen y puntos de control", "descripcion": "Un minuto libre y en qué diapositiva deberías estar a mitad del tiempo." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Confirma el tiempo", "descripcion": "Pregunta a tu asesor cuánto dura la presentación y la ronda de preguntas." },
+    { "paso": "Reparte por pasos", "descripcion": "Asigna minutos a cada paso de la agenda." },
+    { "paso": "Ensaya con cronómetro", "descripcion": "Anota cuánto dura cada paso y ajusta." },
+    { "paso": "Marca los puntos de control", "descripcion": "Dónde deberías estar a mitad del tiempo y qué recortar si vas atrasado." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado): la agenda de ECOS con el tiempo de cada paso, como diapositivas de planeación.",
+    "formato": "diapositivas",
+    "fragmentos": [
+      { "elemento": "Tiempo total asignado", "subtitulo": "PLAN DE TIEMPO", "texto": "20 minutos para presentar y 15 para preguntas", "explicacion": "El punto de partida, confirmado con el asesor.", "cifra": { "valor": "20 min", "texto": "de presentación + 15 de preguntas" } },
+      { "elemento": "Reparto por pasos", "subtitulo": "PLAN DE TIEMPO", "texto": "El paso más largo es la metodología", "explicacion": "Minutos por paso de la agenda.", "puntos": ["Contexto, estado del arte y pregunta: 5 min.", "Objetivos: 1 min.", "Metodología: 6 min.", "Resultados: 3 min.", "Conclusiones y recomendaciones: 1 min."] },
+      { "elemento": "Tiempo de la demo", "subtitulo": "PLAN DE TIEMPO", "texto": "La demo tiene 3 minutos fijos", "explicacion": "Tiempo fijo y plan B listo.", "puntos": ["Video de respaldo abierto en otra pestaña.", "Entrada a la demo ensayada."] },
+      { "elemento": "Margen y puntos de control", "subtitulo": "PLAN DE TIEMPO", "texto": "Minuto 10: debería estar en la arquitectura", "explicacion": "Un minuto de margen y una decisión preparada si vas atrasado.", "puntos": ["Margen: 1 min.", "Si voy atrasado, resumo el estado del arte en una diapositiva."] }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Ensayar solo mentalmente.", "prueba": "Ensayar en voz alta con cronómetro.", "porque": "En voz alta siempre se tarda más." },
+    { "enLugarDe": "Dejar la demo sin tiempo asignado.", "prueba": "Darle minutos fijos y ensayarla.", "porque": "Las demos se alargan si no se controlan." },
+    { "enLugarDe": "Correr al final para alcanzar las conclusiones.", "prueba": "Recortar antes, según los puntos de control.", "porque": "Las conclusiones son lo que el jurado más quiere oír." }
+  ],
+  "recomendaciones": [
+    "Pon un reloj visible o pide a alguien que te haga señas.",
+    "Ensaya también la entrada a la demo.",
+    "Termina un minuto antes: nadie se queja de una presentación puntual."
+  ],
+  "dependeDe": [
+    "La duración de la presentación y de la ronda de preguntas la define el programa: confírmala con tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ritmo", "valor": "Alrededor de una diapositiva por minuto." }
+  ],
+  "laboratorio": "manejo-del-tiempo",
+  "relacionados": ["estructura", "diapositivas", "preguntas"]
+}

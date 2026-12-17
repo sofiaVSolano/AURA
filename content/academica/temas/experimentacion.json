@@ -1,0 +1,226 @@
+{
+  "version": 1,
+  "id": "experimentacion",
+  "titulo": "Ciclo de vida y evaluación de modelos",
+  "queEs": "Es la subsección 3.1.3 Ciclo de Vida del Software (Ejecución). Abre presentando el modelo de ciclo de vida (por ejemplo, CRISP-ML(Q)), por qué se eligió y sus fases en una figura anunciada antes; luego explica la armonización con el marco de gestión y desarrolla cada fase bajo su propio título: comprensión del negocio y de los datos (objetivo de negocio, objetivo de ML y criterios de éxito), preparación, modelado, evaluación (comparación de todos los modelos con métricas, épocas y curvas de pérdida de entrenamiento y prueba), despliegue y monitoreo.",
+  "paraQueSirve": "Demuestra que el modelo de tu herramienta salió de un proceso ordenado: se definieron criterios de éxito, se compararon alternativas en igualdad de condiciones, se revisó el sobreajuste y se eligió con un criterio explícito.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Párrafo de apertura",
+      "descripcion": "Qué modelo de ciclo de vida se usó, por qué, sus fases (en una figura anunciada antes) y dónde están los detalles extensos (Anexo)."
+    },
+    {
+      "elemento": "Armonización con la gestión",
+      "descripcion": "Cómo se combinan el ciclo de vida y el marco de gestión: qué define cada uno y dónde se unen (por ejemplo, cada fase se descompone en tarjetas del tablero)."
+    },
+    {
+      "elemento": "Comprensión del negocio y de los datos",
+      "descripcion": "Objetivo de negocio, objetivo de ML, criterios de éxito del negocio y del modelo (en lista), y el origen y cantidad de los datos."
+    },
+    {
+      "elemento": "Preparación de los datos",
+      "descripcion": "Limpieza, etiquetado, aumento de datos y partición en entrenamiento, validación y prueba."
+    },
+    {
+      "elemento": "Modelado",
+      "descripcion": "Los modelos que se entrenaron y sus hiperparámetros (épocas, tasa de aprendizaje, lote, optimizador, función de pérdida)."
+    },
+    {
+      "elemento": "Evaluación: comparación de modelos",
+      "descripcion": "Tabla con todos los modelos: métricas, épocas, pérdida y tiempo de inferencia, anunciada antes de mostrarse."
+    },
+    {
+      "elemento": "Curvas de pérdida y elección",
+      "descripcion": "La pérdida de entrenamiento y la de prueba por época en una figura anunciada antes, su lectura (convergencia o sobreajuste) y el modelo elegido con su criterio."
+    },
+    {
+      "elemento": "Despliegue y monitoreo",
+      "descripcion": "Cómo el modelo elegido pasó a la herramienta y cómo se vigilará o reentrenará."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Apertura con la figura del ciclo",
+      "descripcion": "El modelo elegido, por qué y la figura de sus fases."
+    },
+    {
+      "paso": "Una subsección por fase",
+      "descripcion": "Cada fase con su propio título y, si aplica, su párrafo de apertura."
+    },
+    {
+      "paso": "En evaluación, compara",
+      "descripcion": "Tabla de todos los modelos y figura de las curvas de pérdida, anunciadas antes."
+    },
+    {
+      "paso": "Elige y justifica",
+      "descripcion": "El modelo elegido y su criterio."
+    },
+    {
+      "paso": "Despliegue y monitoreo",
+      "descripcion": "Cómo llega a la herramienta y qué queda pendiente."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) del ciclo de vida del componente de IA de ECOS. Las tablas y figuras se anuncian antes de mostrarse.",
+    "seccion": "3.1.2 Ciclo de Vida del Software (Ejecución)",
+    "fragmentos": [
+      {
+        "elemento": "Párrafo de apertura",
+        "texto": "Para el componente de inteligencia artificial se aplicó CRISP-ML(Q) [23], porque incorpora aseguramiento de la calidad en cada fase y contempla el monitoreo del modelo en producción. Su proceso se estructura en seis fases, presentadas en la Figura 5; las visualizaciones complementarias de cada experimento se encuentran en el Anexo F.",
+        "explicacion": "Modelo, razón, figura anunciada y dónde están los detalles.",
+        "figura": {
+          "numero": "5",
+          "titulo": "Fases de CRISP-ML(Q) aplicadas al proyecto.",
+          "descripcion": "Comprensión → Preparación → Modelado → Evaluación → Despliegue → Monitoreo, con retroalimentación hacia la comprensión del negocio.",
+          "dibujo": "ecos-crisp"
+        }
+      },
+      {
+        "elemento": "Armonización con la gestión",
+        "subtitulo": "Armonización de CRISP-ML(Q) y Scrumban",
+        "texto": "Los dos marcos se aplicaron en niveles complementarios: CRISP-ML(Q) define qué se hace con el modelo y en qué orden, y Scrumban define cómo y cuándo se ejecuta ese trabajo. El punto de unión es la tarjeta del tablero: cada fase de CRISP-ML(Q) se descompuso en tarjetas del frente correspondiente.",
+        "explicacion": "Explica cómo conviven el ciclo de vida y la gestión, como en los trabajos del programa.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Comprensión del negocio y de los datos",
+        "subtitulo": "Comprensión del negocio y de los datos",
+        "texto": "Para estructurar esta fase se definieron los objetivos y los criterios de éxito siguiendo la taxonomía de CRISP-ML(Q); se dispuso de 4.200 imágenes (2.527 de TrashNet y 1.673 propias).",
+        "explicacion": "Objetivos de negocio y de ML y criterios de éxito en lista, como en los trabajos del programa.",
+        "parrafo": true,
+        "puntos": [
+          "Objetivo de negocio: reducir el material aprovechable que llega contaminado a los puntos ecológicos.",
+          "Objetivo de ML: clasificar fotografías de residuos en seis clases.",
+          "Criterio de éxito del negocio: aumentar la proporción de residuos en la caneca correcta.",
+          "Criterio de éxito del modelo: F1 macro mayor o igual a 0,85 en prueba y respuesta menor a un segundo."
+        ]
+      },
+      {
+        "elemento": "Preparación de los datos",
+        "subtitulo": "Preparación de los datos",
+        "texto": "Se revisaron las etiquetas, se redimensionaron las imágenes a 224 × 224 píxeles, se aplicó aumento de datos y se dividieron en 70 % entrenamiento, 15 % validación y 15 % prueba, estratificando por clase.",
+        "explicacion": "Limpieza, aumento y partición.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Modelado",
+        "subtitulo": "Modelado",
+        "texto": "Se entrenaron ResNet-50, MobileNetV3 y EfficientNet-B0 con transferencia de aprendizaje, entropía cruzada como función de pérdida, optimizador Adam, tasa de 0,0001, lotes de 32 y hasta 50 épocas con parada temprana.",
+        "explicacion": "Modelos e hiperparámetros, incluida la función de pérdida.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Evaluación: comparación de modelos",
+        "subtitulo": "Evaluación",
+        "texto": "Esta fase contrasta cada modelo con los criterios de éxito. La Tabla VI presenta las métricas en prueba de los tres modelos junto con el número de épocas entrenadas y la pérdida final.",
+        "explicacion": "Párrafo de la fase y la tabla anunciada antes.",
+        "parrafo": true,
+        "tabla": {
+          "numero": "VI",
+          "titulo": "Métricas en prueba de los modelos evaluados",
+          "columnas": [
+            "Modelo",
+            "Exactitud",
+            "F1 macro",
+            "Épocas",
+            "Pérdida de prueba",
+            "ms por imagen"
+          ],
+          "filas": [
+            [
+              "ResNet-50",
+              "0,88",
+              "0,86",
+              "31",
+              "0,35",
+              "61"
+            ],
+            [
+              "MobileNetV3",
+              "0,84",
+              "0,81",
+              "50",
+              "0,47",
+              "19"
+            ],
+            [
+              "EfficientNet-B0",
+              "0,91",
+              "0,89",
+              "42",
+              "0,29",
+              "38"
+            ]
+          ]
+        }
+      },
+      {
+        "elemento": "Curvas de pérdida y elección",
+        "texto": "La Figura 6 muestra la pérdida de entrenamiento y de prueba por época: la de ResNet-50 en prueba aumenta desde la época 23 mientras la de entrenamiento sigue bajando, señal de sobreajuste, y EfficientNet-B0 mantiene ambas curvas cercanas.",
+        "explicacion": "La figura se anuncia y se interpreta.",
+        "parrafo": true,
+        "figura": {
+          "numero": "6",
+          "titulo": "Curvas de pérdida de entrenamiento y prueba de los tres modelos.",
+          "descripcion": "Una gráfica por modelo con la pérdida de entrenamiento y la de prueba por época.",
+          "dibujo": "ecos-perdidas"
+        }
+      },
+      {
+        "elemento": "Curvas de pérdida y elección",
+        "texto": "Se eligió EfficientNet-B0 porque supera el criterio de éxito con el mejor F1 y un tiempo compatible con la meta de un segundo; sus resultados finales se reportan en el Capítulo 4.",
+        "explicacion": "Elección con criterio explícito y remisión al capítulo 4.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Despliegue y monitoreo",
+        "subtitulo": "Despliegue y monitoreo",
+        "texto": "El modelo se exportó a ONNX y se sirve con FastAPI en un contenedor; cada predicción con confianza menor a 0,6 se registra para su revisión y para un reentrenamiento semestral.",
+        "explicacion": "Cómo llega a la herramienta y cómo se vigila.",
+        "parrafo": true
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Mostrar solo el modelo ganador en la evaluación.",
+      "prueba": "Comparar todos los modelos con las mismas métricas, épocas y curvas.",
+      "porque": "Sin la comparación no se sostiene la elección."
+    },
+    {
+      "enLugarDe": "Mostrar solo la pérdida de entrenamiento.",
+      "prueba": "Entrenamiento y prueba en la misma figura.",
+      "porque": "La distancia entre ambas revela el sobreajuste."
+    },
+    {
+      "enLugarDe": "Pegar capturas de la consola de entrenamiento.",
+      "prueba": "Tablas y figuras propias, anunciadas antes y con rótulo.",
+      "porque": "Las capturas no se leen impresas y no siguen el formato."
+    },
+    {
+      "enLugarDe": "Repetir estas tablas y gráficas en el capítulo 4.",
+      "prueba": "Dejarlas aquí; en el capítulo 4 describir solo el mejor modelo.",
+      "porque": "La comparación va en la metodología y el resultado final en el capítulo 4."
+    }
+  ],
+  "recomendaciones": [
+    "Usa la misma partición y las mismas métricas para todos los modelos.",
+    "Registra los experimentos desde el primer día (hoja de cálculo, MLflow o Weights & Biases).",
+    "Si el proyecto no tiene IA, describe aquí las fases del ciclo de vida del software que seguiste."
+  ],
+  "dependeDe": [
+    "Si las figuras extensas de cada experimento van en el capítulo o en un anexo lo acuerdas con tu asesor."
+  ],
+  "orientativo": [
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "Capítulo 3: Ciclo de Vida del Software (Ejecución), una subsección por fase."
+    }
+  ],
+  "laboratorio": "experimentacion",
+  "relacionados": [
+    "metodologia",
+    "datos-y-resultados",
+    "discusion"
+  ]
+}

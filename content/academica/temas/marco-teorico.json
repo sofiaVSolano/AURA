@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "marco-teorico",
+  "titulo": "Fundamentos teóricos",
+  "queEs": "Es la subsección 2.1 del capítulo 2 (Fundamentos Teóricos). Abre con un párrafo que anuncia los temas que se van a tratar y en qué orden, y luego desarrolla cada tema bajo un subtítulo en negrita y cursiva. En cada tema se explica el concepto, se apoya en lo que han hecho otros autores (con su cita y sus cifras) y se cierra con una frase que lo conecta con tu propuesta.",
+  "paraQueSirve": "Le da al lector la base para entender tu solución y muestra que cada componente de tu herramienta (el modelo, la técnica, la tecnología) tiene respaldo en la literatura.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué temas se van a desarrollar, en qué orden y con qué fin (sustentar la propuesta)." },
+    { "elemento": "Tema general", "descripcion": "El fundamento más amplio de tu problema, bajo su propio subtítulo en negrita y cursiva." },
+    { "elemento": "Tema tecnológico", "descripcion": "La tecnología o técnica que aplicas (por ejemplo, visión por computadora), explicada con trabajos y cifras." },
+    { "elemento": "Tema específico", "descripcion": "El concepto más cercano a tu solución (por ejemplo, el tipo de modelo o arquitectura que usas)." },
+    { "elemento": "Conexión con la propuesta", "descripcion": "Al cerrar cada tema, una frase que diga para qué sirve en tu trabajo o qué vacío deja." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Haz el mapa de temas", "descripcion": "Lista los conceptos de tu problema, objetivos y solución y agrúpalos en tres a cinco temas." },
+    { "paso": "Escribe el párrafo de apertura", "descripcion": "Anuncia los temas en el orden en que aparecerán." },
+    { "paso": "Un subtítulo por tema", "descripcion": "En negrita y cursiva, de lo general a lo específico." },
+    { "paso": "Concepto + trabajos + cifras", "descripcion": "Explica el concepto y apóyalo en lo que otros hicieron, con su cita IEEE." },
+    { "paso": "Cierra cada tema", "descripcion": "Una frase que lo conecte con tu propuesta." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de los Fundamentos Teóricos de ECOS. Cada tema va con su subtítulo en negrita y cursiva, como en los trabajos del programa.",
+    "seccion": "2.1 Fundamentos Teóricos",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "El presente marco teórico establece los fundamentos que sustentan la aplicación propuesta para apoyar la separación de residuos en la fuente. En primer lugar, se presenta la separación en la fuente como condición del aprovechamiento de residuos. A partir de allí, se abordan la visión por computadora aplicada a la clasificación de residuos y los modelos de aprendizaje profundo ligeros que permiten llevar esa clasificación a dispositivos de uso cotidiano, con el fin de identificar el vacío que sustenta la herramienta propuesta.", "explicacion": "Anuncia los temas y su orden antes de desarrollarlos." },
+      { "elemento": "Tema general", "subtitulo": "Separación en la fuente como fundamento del aprovechamiento de residuos", "texto": "La separación en la fuente consiste en clasificar los residuos en el lugar donde se generan, y de ella depende que el material aprovechable llegue limpio a los procesos de reciclaje. En [5] se revisaron programas de separación en instituciones educativas y se encontró que la contaminación del material aprovechable supera el 30 % cuando las personas no reciben orientación en el momento de botar el residuo.", "explicacion": "Concepto general con un trabajo citado y su cifra.", "parrafo": true },
+      { "elemento": "Tema tecnológico", "subtitulo": "Visión por computadora para la clasificación de residuos", "texto": "La visión por computadora permite que un sistema reconozca objetos a partir de imágenes. En [12] se entrenó una red convolucional sobre el conjunto TrashNet y se alcanzó un F1 de 0,94 en seis categorías de residuos; sin embargo, las fotografías tienen fondo blanco y condiciones de luz controladas, lo que no refleja el uso real frente a una caneca.", "explicacion": "Técnica aplicada, con trabajo, cifra y limitación.", "parrafo": true },
+      { "elemento": "Tema específico", "subtitulo": "Modelos ligeros de aprendizaje profundo", "texto": "Las arquitecturas ligeras, como MobileNet y EfficientNet, reducen el número de parámetros para ejecutarse en dispositivos con pocos recursos. En [14] se desplegó MobileNetV2 en un teléfono para clasificar residuos con un F1 de 0,83 y una respuesta de 120 ms, lo que demuestra que la clasificación puede llevarse al momento de la decisión.", "explicacion": "El concepto más cercano a la solución, con evidencia.", "parrafo": true },
+      { "elemento": "Conexión con la propuesta", "texto": "En conjunto, estos trabajos evidencian que la clasificación automática de residuos es técnicamente viable, pero ninguno la integra en una herramienta validada con usuarios en un entorno real, vacío que sustenta la aplicación propuesta en este trabajo.", "explicacion": "Cierra conectando los temas con la propuesta y el vacío.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Una lista de definiciones sueltas, sin subtítulos.", "prueba": "Un subtítulo en negrita y cursiva por tema, de lo general a lo específico.", "porque": "Los subtítulos muestran el recorrido y facilitan la lectura." },
+    { "enLugarDe": "Explicar conceptos que no usas.", "prueba": "Incluir solo lo necesario para entender tu solución.", "porque": "El marco teórico sostiene tu trabajo; no es un capítulo de libro." },
+    { "enLugarDe": "Definiciones de Wikipedia o blogs.", "prueba": "Libros, artículos y documentación oficial, citados en IEEE.", "porque": "La calidad de las fuentes es parte de la evaluación." },
+    { "enLugarDe": "Terminar un tema sin decir para qué sirve.", "prueba": "Cerrar cada tema con su conexión con la propuesta.", "porque": "Así el lector ve por qué ese concepto está en tu trabajo." }
+  ],
+  "recomendaciones": [
+    "Empieza por el mapa de temas: te evita escribir de más.",
+    "Revisa que todo concepto que uses en el capítulo 3 esté explicado aquí.",
+    "Los trabajos que cites aquí pueden reaparecer en el estado del arte, pero allá se comparan."
+  ],
+  "dependeDe": [
+    "La profundidad esperada en cada tema la acuerdas con tu asesor según el alcance del proyecto."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 2: Fundamentos Teóricos, con párrafo de apertura y un subtítulo por tema." }
+  ],
+  "laboratorio": "marco-teorico",
+  "relacionados": ["revision-sistematica", "antecedentes", "referencias"]
+}

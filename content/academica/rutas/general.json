@@ -1,68 +1,77 @@
 {
   "version": 1,
   "id": "general",
-  "nombre": "Ruta general del proyecto de grado",
-  "nota": "Esta ruta es orientativa. Cada institución, disciplina y modalidad organiza el proyecto a su manera, y casi ningún proyecto avanza en línea recta: puedes empezar por donde lo necesites y volver cuando quieras.",
+  "nombre": "Trabajo de grado · Ingeniería de Sistemas (USB Cali)",
+  "nota": "La ruta sigue el orden de la plantilla oficial del programa (GHS & PADIA, 2026-2): capítulos 1 a 4, después el resumen, las referencias y los anexos, y al final la sustentación. Cada sección se desbloquea cuando haces su práctica y la marcas como terminada. Ante cualquier duda, manda lo que diga tu asesor.",
   "etapas": [
     {
-      "id": "planteamiento",
-      "titulo": "Planteamiento",
-      "descripcion": "Dar forma a la idea: qué te inquieta, qué problema hay detrás y qué quieres preguntar.",
+      "id": "capitulo-1",
+      "titulo": "Introducción",
+      "descripcion": "Capítulo 1: el contexto, el problema y su pregunta, por qué vale la pena, qué propones, qué vas a lograr y con qué límites.",
       "temas": [
-        { "id": "idea", "titulo": "La idea", "resumen": "De una inquietud o interés a un tema que se pueda trabajar." },
-        { "id": "problema", "titulo": "Planteamiento del problema", "resumen": "Describir la situación, sus causas, sus consecuencias y sus límites." },
-        { "id": "pregunta", "titulo": "Pregunta de investigación", "resumen": "Convertir el problema en una pregunta clara y abordable." },
-        { "id": "justificacion", "titulo": "Justificación", "resumen": "Explicar por qué vale la pena y para quién." }
+        { "id": "idea", "titulo": "Contexto", "resumen": "Cap. 1 · De lo general a tu caso: el entorno donde está el problema, con cifras." },
+        { "id": "problema", "titulo": "Planteamiento del problema", "resumen": "Cap. 1 · El problema, sus causas y efectos, con su figura y la pregunta al cierre." },
+        { "id": "pregunta", "titulo": "Pregunta de investigación", "resumen": "Cap. 1 · La pregunta que guía el trabajo y que tu herramienta debe responder." },
+        { "id": "justificacion", "titulo": "Justificación", "resumen": "Cap. 1 · Por qué vale la pena: pertinencia, impacto y beneficiarios." },
+        { "id": "propuesta", "titulo": "Propuesta de solución", "resumen": "Cap. 1 · La herramienta que propones, sus módulos y sus aspectos fundamentales." },
+        { "id": "objetivos", "titulo": "Objetivos", "resumen": "Cap. 1 · Un general y específicos en orden: caracterizar, diseñar, implementar y validar." },
+        { "id": "alcance", "titulo": "Restricciones, recursos y viabilidad", "resumen": "Cap. 1 · Límites del proyecto, tabla de recursos y viabilidad técnica, económica, operativa y legal." }
       ]
     },
     {
-      "id": "diseno",
-      "titulo": "Diseño",
-      "descripcion": "Decidir qué vas a lograr, hasta dónde llegarás y cómo lo harás.",
+      "id": "capitulo-2",
+      "titulo": "Marco de referencia",
+      "descripcion": "Capítulo 2: la teoría que sostiene tu solución, cómo buscaste la literatura, qué se ha hecho y los estándares que aplicas.",
       "temas": [
-        { "id": "objetivos", "titulo": "Objetivos", "resumen": "Qué vas a lograr, expresado de forma observable y coherente." },
-        { "id": "alcance", "titulo": "Alcance", "resumen": "Qué incluye y qué no incluye tu proyecto." },
-        { "id": "antecedentes", "titulo": "Antecedentes", "resumen": "Qué se ha hecho antes y en qué se diferencia tu trabajo." },
-        { "id": "marco-teorico", "titulo": "Marco teórico", "resumen": "Los conceptos y teorías que sostienen tu trabajo." },
-        { "id": "metodologia", "titulo": "Metodología", "resumen": "Cómo vas a obtener y analizar la información." }
+        { "id": "marco-teorico", "titulo": "Fundamentos teóricos", "resumen": "Cap. 2 · Los temas que sostienen tu solución, uno por subtítulo, de lo general a lo específico." },
+        { "id": "revision-sistematica", "titulo": "Revisión sistemática de literatura", "resumen": "Cap. 2 · El método para encontrar los trabajos: cadenas, bases de datos, criterios y PRISMA." },
+        { "id": "antecedentes", "titulo": "Estado del arte", "resumen": "Cap. 2 · Qué hicieron otros, comparado por categorías, con sus tendencias y la brecha." },
+        { "id": "estandares", "titulo": "Estándares de ingeniería", "resumen": "Cap. 2 · Los estándares que guían tu proyecto y cómo aplicas cada uno." }
       ]
     },
     {
-      "id": "desarrollo",
-      "titulo": "Desarrollo",
-      "descripcion": "Llevar el plan a la práctica y obtener resultados.",
+      "id": "capitulo-3",
+      "titulo": "Diseño y desarrollo",
+      "descripcion": "Capítulo 3: cómo gestionaste y ejecutaste el proyecto, cómo evaluaste los modelos y cómo diseñaste y construiste la herramienta.",
       "temas": [
-        { "id": "planificacion", "titulo": "Planificación", "resumen": "Organizar tareas, tiempos y entregas de forma realista." },
-        { "id": "implementacion", "titulo": "Implementación o trabajo de campo", "resumen": "Construir, aplicar o recoger lo que planeaste." },
-        { "id": "experimentacion", "titulo": "Experimentación", "resumen": "Probar, medir y ajustar con método." },
-        { "id": "datos-y-resultados", "titulo": "Datos y resultados", "resumen": "Organizar lo obtenido y presentarlo con claridad." }
+        { "id": "metodologia", "titulo": "Enfoque metodológico", "resumen": "Cap. 3 · Qué marcos usaste para gestionar el proyecto y para el ciclo de vida, y por qué." },
+        { "id": "planificacion", "titulo": "Gestión del proyecto", "resumen": "Cap. 3 · Cómo se planeó y siguió el trabajo: marco, prácticas, cronograma y tableros." },
+        { "id": "experimentacion", "titulo": "Ciclo de vida y evaluación de modelos", "resumen": "Cap. 3 · Las fases de CRISP y, en evaluación, la comparación de modelos con métricas, épocas y pérdidas." },
+        { "id": "implementacion", "titulo": "Requisitos y arquitectura", "resumen": "Cap. 3 · Stakeholders, SRS, arquitectura con sus vistas y ADRs, diseño detallado y amenazas." },
+        { "id": "despliegue", "titulo": "Construcción y plan de verificación", "resumen": "Cap. 3 · Cómo se construyó y desplegó la herramienta y cómo se va a verificar y validar." }
       ]
     },
     {
-      "id": "documento",
-      "titulo": "Documento",
-      "descripcion": "Escribir el trabajo para que otras personas lo entiendan y lo valoren.",
+      "id": "capitulo-4",
+      "titulo": "Resultados",
+      "descripcion": "Capítulo 4: lo que obtuviste, cómo se compara con lo que ya existía y qué concluyes.",
       "temas": [
-        { "id": "resumen", "titulo": "Resumen", "resumen": "El trabajo completo en pocas líneas: propósito, método, resultados y conclusión." },
-        { "id": "abstract", "titulo": "Abstract", "resumen": "La versión en inglés del resumen, con sus particularidades." },
-        { "id": "introduccion", "titulo": "Introducción", "resumen": "Situar al lector y anticipar el recorrido del documento." },
-        { "id": "capitulos", "titulo": "Capítulos", "resumen": "Organizar el contenido para que avance con lógica." },
-        { "id": "discusion", "titulo": "Discusión", "resumen": "Interpretar los resultados y conversar con otros trabajos." },
-        { "id": "conclusiones", "titulo": "Conclusiones", "resumen": "Responder a los objetivos con lo que realmente encontraste." },
-        { "id": "referencias", "titulo": "Referencias", "resumen": "Reconocer las fuentes con el estilo que pide tu institución." },
-        { "id": "anexos", "titulo": "Anexos", "resumen": "Material de apoyo que no cabe en el cuerpo del documento." }
+        { "id": "datos-y-resultados", "titulo": "Resultados", "resumen": "Cap. 4 · El mejor modelo con sus métricas, la herramienta integrada, sus pruebas y su validación." },
+        { "id": "discusion", "titulo": "Discusión", "resumen": "Cap. 4 · Tu herramienta frente a los trabajos del estado del arte." },
+        { "id": "conclusiones", "titulo": "Conclusiones y trabajo futuro", "resumen": "Cap. 4 · La respuesta a la pregunta y a cada objetivo, recomendaciones y trabajos futuros." }
+      ]
+    },
+    {
+      "id": "cierre",
+      "titulo": "Resumen y cierre",
+      "descripcion": "Lo que se escribe al final aunque una parte vaya al inicio del documento: resumen, abstract, referencias y anexos.",
+      "temas": [
+        { "id": "resumen", "titulo": "Resumen", "resumen": "Va al inicio, pero se escribe al final: contexto general, contexto específico, metodología, resultados y conclusiones." },
+        { "id": "abstract", "titulo": "Abstract", "resumen": "La traducción al inglés del resumen, con la misma estructura y keywords." },
+        { "id": "referencias", "titulo": "Referencias (IEEE)", "resumen": "Citas numeradas en estilo IEEE con biblatex: solo aparecen las que citas." },
+        { "id": "anexos", "titulo": "Anexos", "resumen": "Anexos A a E: SRS, datos, manual, repositorios y la tabla de extracción de la revisión sistemática." }
       ]
     },
     {
       "id": "sustentacion",
       "titulo": "Sustentación",
-      "descripcion": "Presentar y conversar sobre lo que construiste.",
+      "descripcion": "Presentar la herramienta y defender tus decisiones de ingeniería ante el jurado.",
       "temas": [
-        { "id": "estructura", "titulo": "Estructura de la presentación", "resumen": "Un hilo que lleve de la pregunta a los aportes." },
-        { "id": "diapositivas", "titulo": "Diapositivas", "resumen": "Apoyos visuales que acompañan, no que repiten." },
-        { "id": "argumentacion", "titulo": "Argumentación", "resumen": "Sostener tus decisiones con evidencia." },
+        { "id": "estructura", "titulo": "Estructura de la presentación", "resumen": "La historia de tu trabajo en pasos: de la pregunta a las recomendaciones." },
+        { "id": "diapositivas", "titulo": "Diapositivas", "resumen": "Sección numerada, un título que afirma, bloques y cifras: apoyos que acompañan." },
+        { "id": "argumentacion", "titulo": "Argumentación", "resumen": "Sostener cada decisión técnica con evidencia: métricas, ADRs y pruebas." },
         { "id": "preguntas", "titulo": "Preguntas del jurado", "resumen": "Prepararte para conversar, no para defenderte." },
-        { "id": "manejo-del-tiempo", "titulo": "Manejo del tiempo", "resumen": "Distribuir el tiempo para decir lo importante." }
+        { "id": "manejo-del-tiempo", "titulo": "Manejo del tiempo", "resumen": "Distribuir el tiempo para decir lo importante y dejar espacio a la demo." }
       ]
     }
   ]

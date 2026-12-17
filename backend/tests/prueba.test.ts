@@ -33,10 +33,10 @@ before(async () => {
   conPrueba = await levantar({ CUENTA_PRUEBA_CORREO: CORREO, CUENTA_PRUEBA_CLAVE: CLAVE });
   sinPrueba = await levantar({});
 });
-after(() => {
+after(async () => {
   for (const i of instancias) {
     i.servidor.close();
-    i.app.cerrar();
+    await i.app.cerrar();
   }
 });
 

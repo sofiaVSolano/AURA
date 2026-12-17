@@ -60,6 +60,9 @@ export function validarMetadatosVideo(datos: unknown, carpeta: string): Result<E
     if (a.videoMovil !== undefined && a.videoMovil !== null && (!esNombreArchivo(a.videoMovil) || !/\.mp4$/i.test(String(a.videoMovil)))) {
       e.push('archivos.videoMovil debe ser null o un archivo .mp4 simple (sin carpetas)');
     }
+    if (a.youtube !== undefined && a.youtube !== null && !(typeof a.youtube === 'string' && /^[A-Za-z0-9_-]{11}$/.test(a.youtube))) {
+      e.push('archivos.youtube debe ser null o el id de 11 caracteres de un video de YouTube');
+    }
     if (typeof a.poster === 'string' && !/\.(webp|avif|jpg)$/i.test(a.poster)) e.push('archivos.poster debe ser .webp, .avif o .jpg');
     if (
       !esRegistro(a.subtitulos) ||
@@ -78,7 +81,7 @@ export function validarMetadatosVideo(datos: unknown, carpeta: string): Result<E
 
   // Un video solo puede publicarse completo, accesible y dentro de la duración.
   if (d.estado === 'publicado' && esRegistro(a)) {
-    if (a.video === null) e.push('publicado: falta archivos.video');
+    if (a.video === null && !a.youtube) e.push('publicado: falta archivos.video o archivos.youtube');
     if (a.poster === null) e.push('publicado: falta archivos.poster');
     if (a.transcripcion === null) e.push('publicado: falta archivos.transcripcion');
     if (!esRegistro(a.subtitulos) || !('es' in a.subtitulos)) e.push('publicado: faltan subtítulos en español');

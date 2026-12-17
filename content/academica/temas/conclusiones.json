@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "id": "conclusiones",
+  "titulo": "Conclusiones y trabajo futuro",
+  "queEs": "Son las secciones finales del capítulo 4. Las Conclusiones abren respondiendo la pregunta de investigación, explican cómo se cerró la brecha identificada, dedican un párrafo a cada objetivo específico (OE1 a OE4), anuncian una tabla que resume lo realizado por objetivo y cierran con las limitaciones y el hallazgo principal. Recomendaciones abre con una frase y lista recomendaciones numeradas por prioridad; Trabajos Futuros abre con una frase y se organiza por frentes; la Declaración de Uso Responsable de IA separa la redacción del documento y el desarrollo del sistema.",
+  "paraQueSirve": "Cierran el trabajo diciendo qué se logró, con evidencia, y qué queda abierto. Muchos lectores solo leen el resumen y las conclusiones.",
+  "queDebeIncluir": [
+    {
+      "elemento": "Respuesta a la pregunta",
+      "descripcion": "Abre citando la pregunta de investigación y respondiéndola de forma explícita."
+    },
+    {
+      "elemento": "Brecha cerrada",
+      "descripcion": "Cómo y en qué medida se cerró la brecha identificada en el marco de referencia."
+    },
+    {
+      "elemento": "Conclusión por objetivo",
+      "descripcion": "Un párrafo por objetivo específico (OE1 a OE4): qué se hizo para cumplirlo, con su evidencia."
+    },
+    {
+      "elemento": "Tabla resumen por objetivo",
+      "descripcion": "Una tabla, anunciada antes, con cada objetivo, lo realizado, la evidencia (secciones) y su estado."
+    },
+    {
+      "elemento": "Limitaciones y hallazgo principal",
+      "descripcion": "Las limitaciones que condicionan la lectura de los resultados y el hallazgo más relevante del trabajo."
+    },
+    {
+      "elemento": "Recomendaciones de operación",
+      "descripcion": "Frase de apertura y recomendaciones numeradas por prioridad, cada una con su nombre en negrita."
+    },
+    {
+      "elemento": "Trabajos futuros",
+      "descripcion": "Frase de apertura y líneas de trabajo organizadas por frentes (por ejemplo, modelos de IA, seguridad, producto, proceso)."
+    },
+    {
+      "elemento": "Uso responsable de IA",
+      "descripcion": "Frase de apertura y cómo se usó la IA en la redacción del documento y en el desarrollo del sistema, y cómo se verificó."
+    }
+  ],
+  "comoSeOrganiza": [
+    {
+      "paso": "Responde la pregunta",
+      "descripcion": "Cítala y respóndela al abrir."
+    },
+    {
+      "paso": "La brecha",
+      "descripcion": "Cómo se cerró la brecha del capítulo 2."
+    },
+    {
+      "paso": "OE1 a OE4",
+      "descripcion": "Un párrafo por objetivo y la tabla resumen, anunciada antes."
+    },
+    {
+      "paso": "Limitaciones",
+      "descripcion": "Con su nombre en negrita y el hallazgo principal."
+    },
+    {
+      "paso": "Recomendaciones, trabajos futuros e IA",
+      "descripcion": "Cada sección con su frase de apertura."
+    }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de las conclusiones y secciones finales de ECOS, con la estructura de un trabajo real del programa.",
+    "seccion": "4.6 Conclusiones",
+    "fragmentos": [
+      {
+        "elemento": "Respuesta a la pregunta",
+        "texto": "Este trabajo de grado responde a la pregunta «¿cómo puede una aplicación web basada en clasificación de imágenes aumentar la proporción de residuos depositados en la caneca correcta en la sede Cali?» (Sección 1.2) mediante el desarrollo de ECOS, que orienta a la persona en el momento de la decisión y que, en la validación, aumentó del 52 % al 85 % la separación correcta.",
+        "explicacion": "Cita la pregunta con su sección y la responde."
+      },
+      {
+        "elemento": "Brecha cerrada",
+        "texto": "La brecha identificada en el marco de referencia (Sección 2.2), es decir, la ausencia de herramientas que lleven la clasificación al punto ecológico y se validen con usuarios, se cierra en este trabajo a nivel de prototipo funcional.",
+        "explicacion": "Retoma la brecha del capítulo 2 y dice en qué medida se cerró.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Conclusión por objetivo",
+        "texto": "Frente a los objetivos específicos (Sección 1.5.2), el primero, caracterizar el estado de la clasificación de residuos con visión por computadora, se cumple mediante la revisión sistemática de 28 estudios (Sección 2.2 y Anexo E). El segundo, diseñar la arquitectura, se cumple con las vistas documentadas en la Sección 3.2.",
+        "explicacion": "OE1 y OE2, cada uno con la sección que lo evidencia.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Conclusión por objetivo",
+        "texto": "El tercer objetivo, implementar la aplicación, se cumple con EfficientNet-B0 integrado en producción (F1 = 0,89; respuesta de 0,8 s). El cuarto, validar ECOS con usuarios, se cumple con la prueba en dos puntos ecológicos y una usabilidad de 81 puntos SUS (Sección 4.2).",
+        "explicacion": "OE3 y OE4 con su evidencia.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Tabla resumen por objetivo",
+        "texto": "La Tabla XII resume lo realizado para cada objetivo, la evidencia que lo respalda y su estado.",
+        "explicacion": "La tabla se anuncia antes, como en los trabajos del programa.",
+        "parrafo": true,
+        "tabla": {
+          "numero": "XII",
+          "titulo": "Resumen de lo realizado para cada objetivo del proyecto",
+          "columnas": [
+            "Objetivo",
+            "Lo realizado",
+            "Evidencia",
+            "Estado"
+          ],
+          "filas": [
+            [
+              "OE1: caracterizar",
+              "Revisión sistemática con 28 estudios",
+              "Sección 2.2; Anexo E",
+              "Cumplido"
+            ],
+            [
+              "OE2: diseñar",
+              "Arquitectura de tres contenedores con sus vistas",
+              "Sección 3.2",
+              "Cumplido"
+            ],
+            [
+              "OE3: implementar",
+              "Aplicación desplegada con EfficientNet-B0",
+              "Sección 3.3",
+              "Cumplido"
+            ],
+            [
+              "OE4: validar",
+              "Validación con 20 usuarios en dos puntos",
+              "Secciones 4.1 y 4.2",
+              "Cumplido; validación de corta duración"
+            ]
+          ]
+        }
+      },
+      {
+        "elemento": "Limitaciones y hallazgo principal",
+        "texto": "Limitaciones. La que más condiciona la lectura de los resultados es que la validación duró dos semanas; además, la clase «vidrio» sigue siendo la más débil. El hallazgo más relevante es que la orientación en el momento de la decisión mejora la separación más que la precisión del modelo por sí sola.",
+        "explicacion": "Limitaciones con su nombre en negrita y el hallazgo principal.",
+        "parrafo": true
+      },
+      {
+        "elemento": "Recomendaciones de operación",
+        "subtitulo": "4.7 Recomendaciones de Operación y Mantenibilidad",
+        "texto": "A partir de la operación de ECOS se formulan las siguientes recomendaciones, ordenadas de mayor a menor prioridad:",
+        "explicacion": "Frase de apertura y lista numerada con el nombre de cada recomendación en negrita.",
+        "parrafo": true,
+        "puntos": [
+          "Respaldo periódico de la base de datos: programar copias de seguridad automáticas semanales.",
+          "Reentrenamiento semestral: reentrenar el modelo con las imágenes de baja confianza registradas.",
+          "Auditoría de dependencias: repetir la auditoría antes de cada despliegue."
+        ]
+      },
+      {
+        "elemento": "Trabajos futuros",
+        "subtitulo": "4.8 Trabajos Futuros",
+        "texto": "Esta sección consolida las líneas de trabajo futuro que quedaron señaladas como pendientes, organizadas en tres frentes:",
+        "explicacion": "Frase de apertura y líneas organizadas por frentes.",
+        "parrafo": true,
+        "puntos": [
+          "Modelos de inteligencia artificial: mejorar la clase «vidrio» con más imágenes de envases transparentes.",
+          "Producto: ejecutar el modelo en el teléfono sin conexión.",
+          "Proceso de ingeniería: automatizar el despliegue y ampliar la suite de pruebas."
+        ]
+      },
+      {
+        "elemento": "Uso responsable de IA",
+        "subtitulo": "4.9 Declaración de Uso Responsable de IA",
+        "texto": "En cumplimiento de la buena práctica de transparencia, se declara cómo se emplearon asistentes de IA. En la redacción del documento, se usaron solo para mejorar la claridad de textos ya escritos por la tesista. En el desarrollo del sistema, apoyaron componentes puntuales de la interfaz; todo el código fue revisado y probado antes de integrarse.",
+        "explicacion": "Apertura y la separación entre redacción y desarrollo, como en los trabajos del programa.",
+        "parrafo": true
+      }
+    ]
+  },
+  "erroresFrecuentes": [
+    {
+      "enLugarDe": "Conclusiones que narran lo que se hizo.",
+      "prueba": "Decir qué se logró y qué significa, con evidencia.",
+      "porque": "Las conclusiones responden; no narran el proceso."
+    },
+    {
+      "enLugarDe": "Afirmar que todos los objetivos se cumplieron sin evidencia.",
+      "prueba": "Decir en qué medida se cumplió cada OE, también si fue parcial.",
+      "porque": "El jurado contrasta cada afirmación con el capítulo 4."
+    },
+    {
+      "enLugarDe": "Introducir datos nuevos.",
+      "prueba": "Usar solo evidencia ya presentada.",
+      "porque": "Las conclusiones se apoyan en lo demostrado."
+    }
+  ],
+  "recomendaciones": [
+    "Ten los cuatro objetivos específicos al lado mientras escribes.",
+    "Las cifras deben coincidir con las de resultados y resumen.",
+    "Las limitaciones de la discusión son la fuente natural del trabajo futuro."
+  ],
+  "dependeDe": [
+    "Si las conclusiones van en párrafos o enumeradas por objetivo lo acuerdas con tu asesor."
+  ],
+  "orientativo": [
+    {
+      "dato": "Ubicación en la plantilla",
+      "valor": "Capítulo 4: Conclusiones, Recomendaciones, Trabajos Futuros y Declaración de Uso Responsable de IA."
+    }
+  ],
+  "laboratorio": "conclusiones",
+  "relacionados": [
+    "objetivos",
+    "discusion",
+    "datos-y-resultados"
+  ]
+}

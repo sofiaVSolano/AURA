@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "revision-sistematica",
+  "titulo": "Revisión sistemática de literatura",
+  "queEs": "Es el método con el que encuentras y seleccionas los trabajos que vas a analizar. No es el estado del arte: la revisión sistemática describe el procedimiento (cadenas de búsqueda, bases de datos, criterios de inclusión y exclusión, y el proceso de selección con PRISMA 2020); el estado del arte, en cambio, analiza lo que dicen esos trabajos. En la plantilla va al inicio de Antecedentes, antes del estado del arte, y su tabla de extracción completa va en el Anexo E.",
+  "paraQueSirve": "Hace que tu búsqueda sea verificable y repetible: cualquiera puede ver cómo llegaste a los trabajos que comparas y por qué dejaste otros por fuera.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Que se hizo una revisión sistemática con PRISMA 2020, qué áreas abarca y las fases del cribado." },
+    { "elemento": "Cadenas de búsqueda y bases de datos", "descripcion": "Los ejes temáticos, las cadenas por eje (en una tabla anunciada antes), las bases consultadas y la fecha de búsqueda." },
+    { "elemento": "Criterios de inclusión y exclusión", "descripcion": "Temática, tipo de publicación, idioma, años, entorno y métricas, en una tabla anunciada antes." },
+    { "elemento": "Proceso de selección PRISMA", "descripcion": "El diagrama de flujo (figura anunciada antes) con los números de cada fase: identificados, duplicados, cribados, elegibles e incluidos." },
+    { "elemento": "Alcance y fecha de corte", "descripcion": "A qué fuentes aplican los criterios, dónde está la tabla de extracción (Anexo E) y hasta qué fecha es válida la revisión." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Declara el protocolo (PRISMA 2020), las áreas y las fases." },
+    { "paso": "Cadenas y bases", "descripcion": "Subtítulo en negrita, texto que anuncia la tabla y la tabla de cadenas por eje." },
+    { "paso": "Criterios", "descripcion": "Subtítulo, texto que anuncia la tabla y la tabla de inclusión y exclusión." },
+    { "paso": "Selección", "descripcion": "Subtítulo, texto con los números que anuncia la figura, y el diagrama PRISMA." },
+    { "paso": "Alcance y corte", "descripcion": "Precisa el alcance de los criterios y la fecha de la búsqueda." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la revisión sistemática de ECOS, con la estructura de un trabajo real del programa. Las tablas y la figura se anuncian antes de mostrarse.",
+    "seccion": "2.2 Antecedentes · Revisión sistemática de literatura",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Para garantizar la cobertura en la identificación del estado del arte, se llevó a cabo una revisión sistemática de literatura siguiendo las guías del protocolo PRISMA 2020 [8]. Esta revisión abarca la clasificación de residuos con visión por computadora, los modelos ligeros para dispositivos móviles y las herramientas de apoyo a la separación en la fuente; para ello se construyeron cadenas de búsqueda, se definieron criterios de inclusión y exclusión y se aplicó un cribado en cuatro fases: identificación, cribado, elegibilidad e inclusión.", "explicacion": "Declara el protocolo, las áreas y las fases; aquí todavía no se analizan trabajos." },
+      { "elemento": "Cadenas de búsqueda y bases de datos", "subtitulo": "Cadenas de búsqueda y bases de datos", "texto": "La búsqueda se ejecutó en agosto de 2026 en IEEE Xplore, Scopus y ScienceDirect, organizada en tres ejes temáticos. La Tabla II presenta las cadenas de búsqueda empleadas en cada eje.", "explicacion": "Ejes, bases, fecha y la tabla anunciada antes de mostrarse.", "parrafo": true, "tabla": { "numero": "II", "titulo": "Cadenas de búsqueda empleadas en la revisión sistemática de literatura", "columnas": ["Eje temático", "Cadena de búsqueda"], "filas": [["Clasificación de residuos con visión", "\"waste classification\" AND \"deep learning\""], ["Modelos ligeros en dispositivos", "\"waste\" AND (\"mobile\" OR \"edge\") AND \"CNN\""], ["Apoyo a la separación en la fuente", "\"source separation\" AND (\"application\" OR \"smart bin\")"]] } },
+      { "elemento": "Criterios de inclusión y exclusión", "subtitulo": "Criterios de inclusión y exclusión", "texto": "Una vez recuperados los registros, se aplicaron los criterios de la Tabla III, definidos según su relevancia para el desarrollo de ECOS y su alineación con los objetivos del proyecto.", "explicacion": "Criterios en tabla, anunciada antes.", "parrafo": true, "tabla": { "numero": "III", "titulo": "Criterios de inclusión y exclusión aplicados en la revisión sistemática", "columnas": ["Criterio", "Inclusión", "Exclusión"], "filas": [["Temática", "Clasificación de residuos o apoyo a su separación", "Sin relación con residuos sólidos"], ["Tipo", "Artículos arbitrados y revisiones", "Resúmenes sin texto completo, reportes no arbitrados"], ["Años", "2019–2026", "Anteriores a 2019"], ["Métricas", "Al menos una métrica cuantitativa (F1, exactitud)", "Sin métricas reportadas"]] } },
+      { "elemento": "Proceso de selección PRISMA", "subtitulo": "Proceso de selección de artículos – PRISMA 2020", "texto": "La Figura 2 presenta el diagrama de flujo resultante. Se identificaron 214 registros, de los cuales 52 eran duplicados; tras el cribado por título y resumen se excluyeron 109, quedando 53 textos completos evaluados, y finalmente 28 estudios fueron incluidos en la revisión.", "explicacion": "Los números de cada fase y la figura anunciada antes.", "parrafo": true, "figura": { "numero": "2", "titulo": "Diagrama de flujo PRISMA 2020 para la selección de estudios.", "descripcion": "Identificados 214 → sin duplicados 162 → cribados por título y resumen 53 → incluidos 28.", "dibujo": "ecos-prisma" } },
+      { "elemento": "Alcance y fecha de corte", "texto": "Los criterios de la Tabla III rigen solo sobre los 28 estudios incluidos, que se relacionan uno a uno en la tabla de extracción del Anexo E; las fuentes de contexto y las normas citadas en el documento no están sujetas a ellos. La búsqueda tiene como fecha de corte agosto de 2026, por lo que las afirmaciones sobre el estado del arte son válidas hasta esa fecha.", "explicacion": "Precisa el alcance de los criterios y la fecha de corte.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Llamar «estado del arte» a la descripción de la búsqueda.", "prueba": "Separar el método (revisión sistemática) del análisis de los trabajos (estado del arte).", "porque": "Son cosas distintas: una dice cómo buscaste; la otra, qué encontraste." },
+    { "enLugarDe": "Dar los números de PRISMA sin la figura, o la figura sin anunciarla.", "prueba": "«La Figura 2 presenta el diagrama…» y después el diagrama.", "porque": "Toda figura se anuncia antes de mostrarse." },
+    { "enLugarDe": "Criterios que luego no se cumplen en las fuentes citadas.", "prueba": "Aclarar a qué corpus aplican los criterios.", "porque": "El jurado revisa si tus propias reglas se respetan." }
+  ],
+  "recomendaciones": [
+    "Guarda los registros exportados de cada base: los necesitarás para el diagrama PRISMA.",
+    "Lleva una hoja de extracción (autor, año, eje, técnica, datos, métrica, limitación): será el Anexo E.",
+    "Declara la fecha de corte; la búsqueda envejece rápido en temas de IA."
+  ],
+  "dependeDe": [
+    "Si se exige una revisión sistemática formal o basta una revisión narrativa lo define tu asesor."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 2: inicio de Antecedentes. Tabla de extracción completa: Anexo E." }
+  ],
+  "laboratorio": "revision-sistematica",
+  "relacionados": ["antecedentes", "marco-teorico", "anexos"]
+}

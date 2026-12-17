@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "id": "argumentacion",
+  "titulo": "Argumentación",
+  "queEs": "Es sostener cada decisión de tu trabajo con evidencia: por qué ese modelo, esa arquitectura, esa metodología o esos datos. En la sustentación se ve en las diapositivas de decisión (como la de comparación de modelos) y en las respuestas al jurado; en Ingeniería de Sistemas los argumentos se apoyan en métricas, ADRs, pruebas y comparaciones con el estado del arte.",
+  "paraQueSirve": "El jurado no evalúa solo lo que hiciste, sino tu juicio de ingeniería: si sabes por qué lo hiciste así y qué alternativas consideraste.",
+  "queDebeIncluir": [
+    { "elemento": "Afirmación", "descripcion": "La decisión que defiendes, en el título de la diapositiva o en la primera frase." },
+    { "elemento": "Evidencia", "descripcion": "La métrica, la prueba, el ADR o la comparación que la respalda." },
+    { "elemento": "Alternativas consideradas", "descripcion": "Qué otras opciones evaluaste y por qué no las elegiste." },
+    { "elemento": "Límites", "descripcion": "Bajo qué condiciones la decisión dejaría de ser la mejor." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Lista tus decisiones clave", "descripcion": "Modelo, arquitectura, base de datos, metodología, despliegue, datos." },
+    { "paso": "Una diapositiva por decisión importante", "descripcion": "Título que afirma, evidencia y alternativas." },
+    { "paso": "Prepara los límites", "descripcion": "Decirlos antes de que te los pregunten muestra dominio." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado): la diapositiva con que ECOS defiende la elección del modelo, desglosada en sus partes.",
+    "formato": "diapositivas",
+    "fragmentos": [
+      { "elemento": "Afirmación", "subtitulo": "05 · METODOLOGÍA", "texto": "Elegido: EfficientNet-B0", "explicacion": "La decisión, sin rodeos, en el título.", "puntos": ["Tres arquitecturas × un mismo conjunto de prueba.", "Criterio de éxito: F1 macro ≥ 0,85 y < 1 s."] },
+      { "elemento": "Evidencia", "subtitulo": "05 · METODOLOGÍA", "texto": "Mejor F1 en prueba y respuesta en CPU", "explicacion": "Métricas comparables que respaldan la decisión.", "cifra": { "valor": "0,89", "texto": "F1 macro en prueba · 38 ms por imagen" } },
+      { "elemento": "Alternativas consideradas", "subtitulo": "05 · METODOLOGÍA", "texto": "Por qué se descartaron las otras dos", "explicacion": "Opciones evaluadas y por qué se descartaron.", "puntos": ["MobileNetV3: más rápido, pero F1 de 0,81.", "ResNet-50: F1 de 0,86, pero se sobreajusta desde la época 23 y tarda 61 ms."] },
+      { "elemento": "Límites", "subtitulo": "05 · METODOLOGÍA", "texto": "Cuándo cambiaría la decisión", "explicacion": "Reconoce cuándo la decisión dejaría de ser la mejor.", "puntos": ["Sin conexión en el teléfono: MobileNetV3 sería mejor opción.", "Con más imágenes de vidrio, podría reevaluarse ResNet-50."] }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "«Lo elegí porque es el más usado».", "prueba": "Justificar con métricas, requisitos o restricciones del proyecto.", "porque": "La popularidad no es un argumento de ingeniería." },
+    { "enLugarDe": "Defender una decisión que el documento contradice.", "prueba": "Revisar que documento, código y presentación digan lo mismo.", "porque": "Las contradicciones son lo primero que detecta el jurado." },
+    { "enLugarDe": "Negar una limitación evidente.", "prueba": "Reconocerla y explicar cómo se mitigaría.", "porque": "Admitir límites con criterio da credibilidad." }
+  ],
+  "recomendaciones": [
+    "Repasa tus ADRs antes de sustentar: son tus argumentos ya escritos.",
+    "Ten a mano las cifras clave de memoria.",
+    "Practica con alguien que te contradiga."
+  ],
+  "dependeDe": [
+    "Qué tan técnica es la conversación depende del jurado; pregúntale a tu asesor quién lo conforma."
+  ],
+  "orientativo": [],
+  "laboratorio": "argumentacion",
+  "relacionados": ["preguntas", "diapositivas", "experimentacion"]
+}

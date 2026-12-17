@@ -2,45 +2,51 @@
   "version": 1,
   "id": "objetivos",
   "titulo": "Objetivos",
-  "queEs": "Son los logros que tu proyecto se compromete a alcanzar. Hay un objetivo general, que responde a la pregunta de investigación, y varios específicos, que son los pasos para lograrlo.",
-  "paraQueSirve": "Orientan todo el trabajo y se convierten en el criterio con el que se evalúa: al final, las conclusiones deben dar cuenta de cada objetivo. Unos objetivos claros evitan que el proyecto crezca sin control.",
+  "queEs": "Es la subsección del capítulo 1 con el Objetivo General y los Objetivos Específicos. En Ingeniería de Sistemas los específicos siguen siempre el mismo orden: primero caracterizar (entender lo que se venía haciendo, el estado del arte o la situación actual), después diseñar, luego implementar y por último validar. No lleva párrafo de apertura: va directo a los objetivos.",
+  "paraQueSirve": "Son el compromiso del trabajo: el jurado evalúa si se cumplieron. Cada específico tendrá su resultado en el capítulo 4 y su conclusión, y en la sustentación suelen mostrarse como OE1 a OE4.",
   "queDebeIncluir": [
-    { "elemento": "Verbo en infinitivo", "descripcion": "Una acción que se pueda observar o verificar (analizar, diseñar, comparar, evaluar)." },
-    { "elemento": "Qué", "descripcion": "El objeto sobre el que actúas." },
-    { "elemento": "Para qué o en qué contexto", "descripcion": "La finalidad o el ámbito, cuando aporta precisión." },
-    { "elemento": "Coherencia", "descripcion": "Los específicos, juntos, deben permitir alcanzar el general." }
+    { "elemento": "Objetivo general", "descripcion": "Un solo objetivo: verbo en infinitivo + qué se desarrolla + con qué + para qué y dónde. Responde la pregunta de investigación." },
+    { "elemento": "OE1 · Caracterizar", "descripcion": "Entender lo que se venía haciendo: caracterizar o identificar el estado del arte o la situación actual del problema." },
+    { "elemento": "OE2 · Diseñar", "descripcion": "Diseñar la solución: la arquitectura, el modelo o los componentes que la conforman." },
+    { "elemento": "OE3 · Implementar", "descripcion": "Implementar la herramienta: construir e integrar lo diseñado." },
+    { "elemento": "OE4 · Validar", "descripcion": "Validar o evaluar la herramienta con datos o usuarios reales, frente a sus requisitos y atributos de calidad." }
   ],
   "comoSeOrganiza": [
-    { "paso": "Parte de la pregunta", "descripcion": "El objetivo general es la pregunta de investigación convertida en propósito." },
-    { "paso": "Divide en pasos", "descripcion": "Cada objetivo específico es una etapa necesaria para llegar al general." },
-    { "paso": "Ordena con lógica", "descripcion": "Normalmente van del diagnóstico o la caracterización, al diseño o análisis, a la evaluación." },
-    { "paso": "Verifica", "descripcion": "Pregúntate cómo sabrás que lograste cada uno." }
+    { "paso": "El objetivo general", "descripcion": "Convierte la pregunta de investigación en una meta en infinitivo." },
+    { "paso": "OE1: caracterizar", "descripcion": "Siempre primero: lo que se ha hecho o la situación actual." },
+    { "paso": "OE2 y OE3: diseñar e implementar", "descripcion": "Lo que vas a diseñar y lo que vas a construir." },
+    { "paso": "OE4: validar", "descripcion": "Cómo y con qué vas a comprobar que funciona." },
+    { "paso": "Prueba de coherencia", "descripcion": "Si cumples los cuatro, ¿cumples el general? Si no, falta algo." }
   ],
   "ejemplo": {
-    "contexto": "Ejemplo ilustrativo (inventado). Selecciona cada fragmento para ver qué función cumple.",
+    "contexto": "Ejemplo completo (inventado) de los objetivos de ECOS, con el orden que pide el programa. Sin párrafo de apertura.",
+    "seccion": "1.5 Objetivos",
     "fragmentos": [
-      { "elemento": "Objetivo general", "texto": "Evaluar el efecto de una guía audiovisual en la entrega de tareas de estudiantes de noveno grado de dos colegios rurales.", "explicacion": "El verbo «evaluar» es verificable, y el objeto y el contexto están delimitados." },
-      { "elemento": "Específico 1", "texto": "Caracterizar las condiciones de acceso a dispositivos de los estudiantes.", "explicacion": "Diagnóstico: necesario para diseñar algo adecuado." },
-      { "elemento": "Específico 2", "texto": "Diseñar una guía audiovisual sobre el uso de la plataforma de tareas.", "explicacion": "Producción: responde a las necesidades halladas en el paso anterior." },
-      { "elemento": "Específico 3", "texto": "Comparar la entrega de tareas antes y después de usar la guía.", "explicacion": "Evaluación: es lo que permite alcanzar el objetivo general." }
+      { "elemento": "Objetivo general", "subtitulo": "Objetivo General", "texto": "Desarrollar una aplicación web basada en visión por computadora que clasifique residuos a partir de fotografías para apoyar la separación en la fuente en los puntos ecológicos de la sede Cali de la universidad.", "explicacion": "Un verbo verificable, qué se desarrolla, con qué, para qué y dónde. Responde la pregunta de investigación." },
+      { "elemento": "OE1 · Caracterizar", "subtitulo": "Objetivos Específicos", "texto": "Caracterizar el estado actual del uso de la visión por computadora para la clasificación de residuos y del apoyo tecnológico a la separación en la fuente.", "explicacion": "Primero se entiende lo que se venía haciendo; se cumple con la revisión sistemática y el estado del arte.", "parrafo": true },
+      { "elemento": "OE2 · Diseñar", "texto": "Diseñar una arquitectura que integre la captura de la imagen, el modelo de clasificación y la orientación al usuario hacia la caneca correcta.", "explicacion": "Diseñar la solución; se cumple en el capítulo 3 (requisitos y arquitectura).", "parrafo": true },
+      { "elemento": "OE3 · Implementar", "texto": "Implementar una aplicación web que integre el modelo de clasificación con mejor desempeño, seleccionado mediante la comparación de distintas arquitecturas.", "explicacion": "Construir lo diseñado; incluye la comparación de modelos de la metodología.", "parrafo": true },
+      { "elemento": "OE4 · Validar", "texto": "Validar ECOS con usuarios en puntos ecológicos de la sede, considerando el cumplimiento de sus requisitos y la proporción de residuos depositados en la caneca correcta.", "explicacion": "Comprobar que funciona, con usuarios reales y criterios explícitos; se reporta en el capítulo 4.", "parrafo": true }
     ]
   },
   "erroresFrecuentes": [
-    { "enLugarDe": "«Conocer…», «Entender…», «Aprender sobre…»", "prueba": "«Identificar…», «Describir…», «Comparar…»", "porque": "Conocer o entender ocurren en tu mente y no se pueden verificar desde fuera." },
-    { "enLugarDe": "Objetivos específicos que son actividades («Hacer encuestas»).", "prueba": "Expresar el logro («Caracterizar las condiciones de acceso…»).", "porque": "La encuesta es un medio; el objetivo es lo que obtienes con ella." },
-    { "enLugarDe": "Un específico que va más allá del general.", "prueba": "Revisar que cada específico contribuya al general y no lo supere.", "porque": "Si un específico no aporta al general, sobra o el general está mal formulado." }
+    { "enLugarDe": "Empezar los específicos por «Desarrollar la aplicación».", "prueba": "Empezar por caracterizar lo que se ha hecho y seguir con diseñar, implementar y validar.", "porque": "El orden refleja el proceso real del trabajo y el del documento." },
+    { "enLugarDe": "Objetivos que son tareas («instalar Python», «hacer el informe»).", "prueba": "Objetivos que son logros con un producto que se puede mostrar.", "porque": "Las tareas van en el cronograma; los objetivos son lo que se entrega." },
+    { "enLugarDe": "Verbos que no se pueden verificar (conocer, entender, fomentar).", "prueba": "Caracterizar, diseñar, implementar, validar o evaluar.", "porque": "Cada objetivo debe poder comprobarse en el capítulo 4." },
+    { "enLugarDe": "Un objetivo general que promete más que la suma de los específicos.", "prueba": "Verificar que cumplir los cuatro implique cumplir el general.", "porque": "Si falta una etapa, el jurado lo nota en las conclusiones." }
   ],
   "recomendaciones": [
-    "Un verbo por objetivo: dos verbos suelen esconder dos objetivos.",
-    "Si al leer un objetivo no puedes imaginar cómo comprobarlo, reformúlalo.",
-    "Revisa tus objetivos cada vez que cambie tu pregunta: deben moverse juntos."
+    "Numera los específicos como OE1 a OE4: así los citarás en las conclusiones y en la sustentación.",
+    "Relaciona cada OE con una sección: OE1 con el capítulo 2, OE2 y OE3 con el capítulo 3, OE4 con el capítulo 4.",
+    "Revisa los objetivos al final del proyecto: deben describir lo que realmente se hizo."
   ],
   "dependeDe": [
-    "El número de objetivos específicos esperado varía según la institución y la modalidad (con frecuencia, entre 3 y 5).",
-    "Algunas disciplinas usan hipótesis además de objetivos; otras, preguntas orientadoras.",
-    "Ciertas instituciones piden taxonomías de verbos concretas (por ejemplo, la de Bloom): revisa su guía."
+    "Si se usa «validar» o «evaluar» en el último objetivo lo acuerdas con tu asesor; ambos son verificables."
   ],
-  "orientativo": [{ "dato": "Objetivos específicos", "valor": "Con frecuencia entre 3 y 5, según la institución." }],
+  "orientativo": [
+    { "dato": "Cantidad", "valor": "Un objetivo general y cuatro específicos: caracterizar, diseñar, implementar y validar." },
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 1: Objetivos, con Objetivo General y Objetivos Específicos (sin párrafo de apertura)." }
+  ],
   "laboratorio": "objetivos",
-  "relacionados": ["pregunta", "problema", "metodologia", "conclusiones"]
+  "relacionados": ["pregunta", "problema", "conclusiones"]
 }

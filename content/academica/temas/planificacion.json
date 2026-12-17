@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "planificacion",
+  "titulo": "Gestión del proyecto",
+  "queEs": "Es la subsección «Gestión del Proyecto (Planeación)» del capítulo 3. Abre con un párrafo que anuncia lo que contiene, justifica el marco elegido frente a las alternativas y describe cómo se aplicó en concreto: prácticas, cronograma o tableros, roles y seguimiento. Sirve para cualquier marco: si usaste cascada o RUP, describes fases, hitos y entregables; si usaste Scrum o Kanban, sprints, tableros y ceremonias.",
+  "paraQueSirve": "Muestra que el proyecto se gestionó con método y deja evidencia verificable del proceso, que el jurado puede contrastar con el tablero o el repositorio del Anexo D.",
+  "queDebeIncluir": [
+    { "elemento": "Párrafo de apertura", "descripcion": "Qué describe la subsección y, en una frase, qué se encontró al aplicar el marco." },
+    { "elemento": "Marco y justificación", "descripcion": "El marco elegido, con su cita, y por qué frente a las alternativas." },
+    { "elemento": "Prácticas de gestión", "descripcion": "Cómo se aplicó en el día a día (columnas del tablero, ceremonias, hitos, entregables), con una tabla anunciada antes si ayuda." },
+    { "elemento": "Tableros o cronograma", "descripcion": "Figuras de los tableros o el cronograma real, anunciadas en el texto antes de mostrarse." },
+    { "elemento": "Roles y seguimiento", "descripcion": "Quién hizo qué (en un trabajo individual, cómo se adaptaron los roles) y cómo se hizo el seguimiento con el asesor." }
+  ],
+  "comoSeOrganiza": [
+    { "paso": "Apertura", "descripcion": "Qué contiene la subsección y qué se encontró." },
+    { "paso": "Marco y justificación", "descripcion": "Con subtítulo propio." },
+    { "paso": "Prácticas", "descripcion": "Con subtítulo propio y una tabla anunciada antes." },
+    { "paso": "Tableros o cronograma", "descripcion": "Figuras anunciadas antes de mostrarse." },
+    { "paso": "Roles y seguimiento", "descripcion": "Cierra con quién y cómo se siguió el avance." }
+  ],
+  "ejemplo": {
+    "contexto": "Ejemplo completo (inventado) de la Gestión del Proyecto de ECOS, con la estructura de un trabajo real del programa.",
+    "seccion": "3.1.1 Gestión del Proyecto (Planeación)",
+    "fragmentos": [
+      { "elemento": "Párrafo de apertura", "texto": "Esta subsección describe cómo se gestionó el proyecto en su dimensión de planeación: el marco adoptado para coordinar el desarrollo de software y la experimentación con modelos, y la forma concreta en que se aplicó. Se encontró que un marco con iteraciones fijas resultaba rígido frente a la duración variable de los entrenamientos.", "explicacion": "Anuncia la subsección y adelanta lo encontrado." },
+      { "elemento": "Marco y justificación", "subtitulo": "Scrumban para la gestión del proyecto", "texto": "Se seleccionó Scrumban [22], un marco híbrido que conserva la planificación quincenal de Scrum y añade los límites de trabajo en curso de Kanban. Frente a un modelo en cascada, permite reordenar el trabajo cuando un experimento obliga a volver a una fase anterior.", "explicacion": "Marco, cita y justificación frente a una alternativa tradicional.", "parrafo": true },
+      { "elemento": "Prácticas de gestión", "subtitulo": "Uso de Scrumban en el desarrollo del proyecto", "texto": "El trabajo se organizó en un tablero con cinco columnas y un límite de tres tareas en curso. La Tabla V describe el propósito de cada columna.", "explicacion": "La práctica concreta y la tabla anunciada antes.", "parrafo": true, "tabla": { "numero": "V", "titulo": "Columnas del tablero del proyecto", "columnas": ["Columna", "Propósito"], "filas": [["Pendiente", "Historias priorizadas que aún no se inician"], ["En desarrollo", "Tareas en curso (máximo tres)"], ["En revisión", "Métricas o código en verificación"], ["En pruebas", "Pruebas funcionales y de integración"], ["Finalizado", "Tareas con resultado comprobado"]] } },
+      { "elemento": "Tableros o cronograma", "texto": "La Figura 4 muestra el tablero del frente de clasificación al cierre del cuarto sprint, con las tarjetas organizadas según las fases del ciclo de vida.", "explicacion": "La figura se anuncia antes de mostrarse.", "parrafo": true, "figura": { "numero": "4", "titulo": "Tablero Kanban del frente de clasificación de residuos (sprint 4).", "descripcion": "Columnas Pendiente → Finalizado con tarjetas US-01 a US-12 coloreadas por fase de CRISP-ML(Q).", "dibujo": "ecos-kanban" } },
+      { "elemento": "Roles y seguimiento", "texto": "Al tratarse de un trabajo individual, la tesista asumió el desarrollo y la gestión del tablero, mientras el asesor revisó el avance cada dos semanas; las desviaciones, como la extensión del sprint 6 por la integración del modelo, se registraron como tarjetas nuevas.", "explicacion": "Roles adaptados y seguimiento real, incluidas las desviaciones.", "parrafo": true }
+    ]
+  },
+  "erroresFrecuentes": [
+    { "enLugarDe": "Explicar el marco con definiciones de libro.", "prueba": "Contar cómo lo aplicaste: columnas, iteraciones, hitos, entregables.", "porque": "La teoría va en el marco teórico; aquí se evalúa tu proceso." },
+    { "enLugarDe": "Tableros con columnas vacías o tarjetas que no coinciden con el documento.", "prueba": "Revisar que el tablero refleje el estado real al cierre.", "porque": "El jurado contrasta el tablero con el documento." },
+    { "enLugarDe": "Figuras de tableros sin mencionarlas.", "prueba": "«La Figura 4 muestra…» y después la figura.", "porque": "Toda figura se anuncia antes de mostrarse." }
+  ],
+  "recomendaciones": [
+    "Toma capturas del tablero al cerrar cada iteración: después no se pueden reconstruir.",
+    "Usa los mismos ids (US-01, RF-01) en el tablero, el SRS y el documento.",
+    "Si usaste un marco tradicional, muestra el cronograma con sus hitos y entregables."
+  ],
+  "dependeDe": [
+    "El marco de gestión lo eliges con tu asesor; lo importante es aplicarlo y evidenciarlo."
+  ],
+  "orientativo": [
+    { "dato": "Ubicación en la plantilla", "valor": "Capítulo 3: Enfoque Metodológico, Gestión del Proyecto (Planeación)." }
+  ],
+  "laboratorio": "planificacion",
+  "relacionados": ["metodologia", "experimentacion", "anexos"]
+}
